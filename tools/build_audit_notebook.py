@@ -19,9 +19,9 @@ All outputs go to `/kaggle/working/audit/`. Download that folder and commit `spl
 code("""# Setup: get the project code
 import os, sys, subprocess
 REPO = "https://github.com/mdnafijulislam/bean-paper.git"
-BRANCH = "main"   # change if the code is on another branch
+BRANCH = None     # None = repository default branch
 if not os.path.exists("bean-paper"):
-    subprocess.run(["git", "clone", "--depth", "1", "-b", BRANCH, REPO], check=True)
+    subprocess.run(["git", "clone", "--depth", "1"] + (["-b", BRANCH] if BRANCH else []) + [REPO], check=True)
 sys.path.insert(0, "bean-paper/src")
 from beanpaper import audit, audit_plots
 from beanpaper.config import CLASSES"""),
