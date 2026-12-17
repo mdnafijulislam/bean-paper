@@ -223,6 +223,23 @@ def _colour_vec(thumb: np.ndarray, side: int = 16) -> np.ndarray:
                       dtype=np.float32).ravel()
 
 
+def _fg_colour_dist(a: np.ndarray, b: np.ndarray, bg: float = 235.0) -> np.ndarray:
+    """Mean absolute RGB difference over pixels where either thumbnail is not background.
+
+    Averaging over the whole thumbnail let a large white background dilute the
+    difference between a small brown pod and a small green pod (audit re-run:
+    191 false Bacterial_Pathogen / Bean_No_Disease matches). Only pixels that hold
+    the plant in at least one of the two images count now.
+    """
+    a3 = a.reshape(len(a), -1, 3)
+    b3 = b.reshape(len(b), -1, 3)
+    fg = (a3.min(-1) < bg) | (b3.min(-1) < bg)
+    d = np.abs(a3 - b3).mean(-1)
+    n = fg.sum(1)
+    out = (d * fg).sum(1) / np.maximum(n, 1)
+    return np.where(n > 0, out, 0.0)
+
+
 def near_duplicate_pairs(inv: pd.DataFrame, thumbs: dict, max_phash: int = 6, max_dhash: int = 8,
                          max_colour: float = 10.0, report_up_to: int = 14,
                          chunk: int = 512) -> pd.DataFrame:
@@ -231,7 +248,8 @@ def near_duplicate_pairs(inv: pd.DataFrame, thumbs: dict, max_phash: int = 6, ma
     ``is_near_dup`` needs pHash, dHash AND colour to agree. Hashes are computed on
     grayscale shape, so on plain white backgrounds two different pods of similar shape
     (one green and healthy, one brown and diseased) can hash alike; the colour distance
-    (mean absolute difference of 16 x 16 RGB thumbnails, 0-255) separates them.
+    (mean absolute difference of 16 x 16 RGB thumbnails over plant pixels only, 0-255)
+    separates them.
     """
     ok = inv[inv["ok"]].reset_index(drop=True)
     ph = ok["phash"].astype(np.uint64).to_numpy()
@@ -247,7 +265,7 @@ def near_duplicate_pairs(inv: pd.DataFrame, thumbs: dict, max_phash: int = 6, ma
             continue
         x = np.bitwise_xor(dh[ii + s], dh[jj])
         ddh = _POP8[x.view(np.uint8).reshape(-1, 8)].sum(-1, dtype=np.uint16)
-        cd = np.abs(col[ii + s] - col[jj]).mean(1)
+        cd = _fg_colour_dist(col[ii + s], col[jj])
         rows.append(pd.DataFrame({"i": ii + s, "j": jj, "phash_d": dp[ii, jj], "dhash_d": ddh,
                                   "colour_d": cd.round(2)}))
     cols = ["a", "b", "label_a", "label_b", "phash_d", "dhash_d", "colour_d", "is_near_dup",
