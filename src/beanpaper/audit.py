@@ -218,12 +218,25 @@ def _hamming_matrix(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return _POP8[by].sum(-1, dtype=np.uint16)
 
 
-def near_duplicate_pairs(inv: pd.DataFrame, max_phash: int = 8, max_dhash: int = 10,
-                         report_up_to: int = 14, chunk: int = 512) -> pd.DataFrame:
-    """All pairs with pHash distance <= ``report_up_to``; ``is_near_dup`` uses both thresholds."""
+def _colour_vec(thumb: np.ndarray, side: int = 16) -> np.ndarray:
+    return np.asarray(Image.fromarray(thumb).resize((side, side), Image.Resampling.BOX),
+                      dtype=np.float32).ravel()
+
+
+def near_duplicate_pairs(inv: pd.DataFrame, thumbs: dict, max_phash: int = 6, max_dhash: int = 8,
+                         max_colour: float = 10.0, report_up_to: int = 14,
+                         chunk: int = 512) -> pd.DataFrame:
+    """Candidate pairs (pHash distance <= ``report_up_to``) with three distances.
+
+    ``is_near_dup`` needs pHash, dHash AND colour to agree. Hashes are computed on
+    grayscale shape, so on plain white backgrounds two different pods of similar shape
+    (one green and healthy, one brown and diseased) can hash alike; the colour distance
+    (mean absolute difference of 16 x 16 RGB thumbnails, 0-255) separates them.
+    """
     ok = inv[inv["ok"]].reset_index(drop=True)
     ph = ok["phash"].astype(np.uint64).to_numpy()
     dh = ok["dhash"].astype(np.uint64).to_numpy()
+    col = np.stack([_colour_vec(thumbs[p]) for p in ok["path"]])
     rows = []
     for s in range(0, len(ok), chunk):
         dp = _hamming_matrix(ph[s:s + chunk], ph)
@@ -234,18 +247,22 @@ def near_duplicate_pairs(inv: pd.DataFrame, max_phash: int = 8, max_dhash: int =
             continue
         x = np.bitwise_xor(dh[ii + s], dh[jj])
         ddh = _POP8[x.view(np.uint8).reshape(-1, 8)].sum(-1, dtype=np.uint16)
-        rows.append(pd.DataFrame({"i": ii + s, "j": jj, "phash_d": dp[ii, jj], "dhash_d": ddh}))
+        cd = np.abs(col[ii + s] - col[jj]).mean(1)
+        rows.append(pd.DataFrame({"i": ii + s, "j": jj, "phash_d": dp[ii, jj], "dhash_d": ddh,
+                                  "colour_d": cd.round(2)}))
+    cols = ["a", "b", "label_a", "label_b", "phash_d", "dhash_d", "colour_d", "is_near_dup",
+            "cross_class"]
     if not rows:
-        return pd.DataFrame(columns=["a", "b", "label_a", "label_b", "phash_d", "dhash_d",
-                                     "is_near_dup", "cross_class"])
+        return pd.DataFrame(columns=cols)
     pr = pd.concat(rows, ignore_index=True)
     pr["a"] = ok.loc[pr["i"], "image_id"].to_numpy()
     pr["b"] = ok.loc[pr["j"], "image_id"].to_numpy()
     pr["label_a"] = ok.loc[pr["i"], "label"].to_numpy()
     pr["label_b"] = ok.loc[pr["j"], "label"].to_numpy()
-    pr["is_near_dup"] = (pr["phash_d"] <= max_phash) & (pr["dhash_d"] <= max_dhash)
+    pr["is_near_dup"] = ((pr["phash_d"] <= max_phash) & (pr["dhash_d"] <= max_dhash)
+                         & (pr["colour_d"] <= max_colour))
     pr["cross_class"] = pr["label_a"] != pr["label_b"]
-    return pr.drop(columns=["i", "j"]).sort_values(["phash_d", "dhash_d"]).reset_index(drop=True)
+    return pr[cols].sort_values(["phash_d", "colour_d"]).reset_index(drop=True)
 
 
 class _UF:
@@ -264,14 +281,22 @@ class _UF:
             self.p[max(ra, rb)] = min(ra, rb)
 
 
-def build_groups(inv: pd.DataFrame, pairs: pd.DataFrame, burst_seconds: int = 10) -> pd.Series:
-    """Group = exact duplicates + near duplicates (same class) + burst shots (same class)."""
+def build_groups(inv: pd.DataFrame, pairs: pd.DataFrame, burst_seconds: int = 3,
+                 burst_max_phash: int = 16) -> pd.Series:
+    """Group = exact duplicates + near duplicates + burst shots.
+
+    Near duplicates across classes are grouped too (so they always land in the same
+    split) and listed for a manual label check instead of being deleted. A burst is two
+    phone shots of one class at most ``burst_seconds`` apart that also look broadly
+    alike (pHash distance <= ``burst_max_phash``); the extra check stops a fast walk
+    along a row of plants from chaining a whole session into one group.
+    """
     uf = _UF(inv["image_id"])
     for _, g in inv.groupby("md5"):
         ids = g["image_id"].tolist()
         for x in ids[1:]:
             uf.union(ids[0], x)
-    nd = pairs[pairs["is_near_dup"] & ~pairs["cross_class"]]
+    nd = pairs[pairs["is_near_dup"]]
     for a, b in zip(nd["a"], nd["b"]):
         uf.union(a, b)
     if burst_seconds and burst_seconds > 0:
@@ -279,9 +304,11 @@ def build_groups(inv: pd.DataFrame, pairs: pd.DataFrame, burst_seconds: int = 10
         for _, g in timed.groupby("label"):
             t = pd.to_datetime(g["name_time"]).to_numpy()
             ids = g["image_id"].to_numpy()
+            ph = g["phash"].astype(np.uint64).to_numpy()
             gaps = np.diff(t).astype("timedelta64[s]").astype(int)
             for k, gap in enumerate(gaps):
-                if gap <= burst_seconds:
+                alike = bin(int(ph[k]) ^ int(ph[k + 1])).count("1") <= burst_max_phash
+                if gap <= burst_seconds and alike:
                     uf.union(ids[k], ids[k + 1])
     roots = inv["image_id"].map(uf.find)
     codes = {r: f"g{n:05d}" for n, r in enumerate(pd.unique(roots))}

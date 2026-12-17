@@ -42,8 +42,9 @@ OUT = Path("/kaggle/working/audit") if os.path.exists("/kaggle/working") else Pa
 CLEAN = OUT.parent / "clean"          # standardized images
 OUT.mkdir(parents=True, exist_ok=True)
 
-MAX_PHASH, MAX_DHASH = 8, 10          # near-duplicate thresholds (check the pair sheet!)
-BURST_SECONDS = 10                    # phone shots this close in time = one group
+MAX_PHASH, MAX_DHASH = 6, 8           # shape thresholds (grayscale hashes)
+MAX_COLOUR = 10                       # colour distance (0-255); stops green vs brown pods matching
+BURST_SECONDS = 3                     # phone shots this close in time (and alike) = one group
 SEED = 42
 print("data:", DATA_ROOT, "| out:", OUT)"""),
 md("## 1 · Scan"),
@@ -72,31 +73,40 @@ code("""exact = audit.exact_duplicates(inv[inv.ok])
 print(f"exact duplicate sets: {len(exact)} | cross-class sets: {int(exact['cross_class'].sum()) if len(exact) else 0}")
 display(exact.head(20))
 
-pairs = audit.near_duplicate_pairs(inv, MAX_PHASH, MAX_DHASH)
+pairs = audit.near_duplicate_pairs(inv, arrays["thumb"], MAX_PHASH, MAX_DHASH, MAX_COLOUR)
 nd = pairs[pairs.is_near_dup]
 print(f"near-duplicate pairs: {len(nd)} | of which cross-class: {int(nd.cross_class.sum())}")
+shape_only = pairs[(pairs.phash_d <= MAX_PHASH) & (pairs.dhash_d <= MAX_DHASH) & ~pairs.is_near_dup]
+print(f"shape-alike but different colour (not duplicates): {len(shape_only)}, "
+      f"cross-class: {int(shape_only.cross_class.sum())}")
 display(nd[nd.cross_class].head(20))
 audit_plots.hamming_hist(pairs, MAX_PHASH, OUT / "fig_phash_distance")
-audit_plots.pair_sheet(nd, inv, arrays["thumb"], OUT / "near_duplicate_pairs.png", n=60)
-# Borderline pairs just above the threshold: check whether the threshold is too strict
-border = pairs[(pairs.phash_d > MAX_PHASH) & (pairs.phash_d <= MAX_PHASH + 3)]
-audit_plots.pair_sheet(border, inv, arrays["thumb"], OUT / "borderline_pairs.png", n=40)"""),
+audit_plots.colour_hist(pairs, MAX_PHASH, MAX_COLOUR, OUT / "fig_colour_distance")
+# Sheets to check by eye (p = pHash distance, c = colour distance, X = different classes)
+audit_plots.pair_sheet(nd.sort_values("colour_d", ascending=False), inv, arrays["thumb"],
+                       OUT / "near_duplicate_pairs.png", n=60)       # hardest accepted pairs first
+audit_plots.pair_sheet(shape_only.sort_values("colour_d"), inv, arrays["thumb"],
+                       OUT / "rejected_by_colour.png", n=60)         # closest rejected pairs
+audit_plots.pair_sheet(nd[nd.cross_class], inv, arrays["thumb"], OUT / "cross_class_pairs.png", n=60)"""),
 code("""from IPython.display import Image as IPImage
 display(IPImage(str(OUT / "near_duplicate_pairs.png")))"""),
 code("""inv["group"] = audit.build_groups(inv, pairs, BURST_SECONDS)
 gs = inv[inv.ok].groupby("group").size()
 print(f"images: {inv.ok.sum()} | groups: {len(gs)} | images in groups of 2+: {int(gs[gs > 1].sum())} "
       f"| largest group: {gs.max()}")
+print("largest groups:", gs.sort_values().tail(5).to_dict())
+if gs.max() > 0.02 * inv.ok.sum():
+    print("WARNING: a group holds >2% of all images; check near_duplicate_pairs.png and the thresholds")
 display(inv[inv.ok].groupby("label").agg(images=("path", "size"), groups=("group", "nunique")))"""),
 md("""### Cleaning decisions
-* Exact duplicates in the **same** class: keep one copy.
-* Any duplicate or near duplicate **across** classes: removed from both classes and listed for a manual label check.
-* Near duplicates and bursts in the same class: kept, but grouped (never split)."""),
+* Exact duplicates (identical bytes) in the **same** class: keep one copy.
+* Exact duplicates **across** classes (same file, two labels): removed from both; listed for a label check.
+* Near duplicates (shape **and** colour alike), within or across classes, and bursts: kept, but grouped, so they never sit in two splits. Cross-class ones are listed in `cross_class_pairs.png` for a label check."""),
 code("""cross_ids = set()
 if len(exact):
     for paths in exact.loc[exact.cross_class, "paths"]:
         cross_ids |= set(inv.loc[inv.path.isin(paths), "image_id"])
-cross_ids |= set(nd.loc[nd.cross_class, "a"]) | set(nd.loc[nd.cross_class, "b"])
+nd[nd.cross_class].to_csv(OUT / "cross_class_near_duplicates_to_check.csv", index=False)
 inv["drop_reason"] = None
 inv.loc[~inv.ok, "drop_reason"] = "unreadable"
 inv.loc[inv.image_id.isin(cross_ids), "drop_reason"] = "cross-class duplicate"
@@ -147,7 +157,10 @@ report = {
     "classes_with_mixed_sources": mix[(mix > 0).sum(axis=1) > 1].index.tolist(),
     "near_duplicate_pairs": int(len(nd)),
     "groups": int(kept.group.nunique()),
-    "thresholds": {"phash": MAX_PHASH, "dhash": MAX_DHASH, "burst_seconds": BURST_SECONDS},
+    "cross_class_near_duplicate_pairs": int(nd.cross_class.sum()),
+    "thresholds": {"phash": MAX_PHASH, "dhash": MAX_DHASH, "colour": MAX_COLOUR,
+                   "burst_seconds": BURST_SECONDS},
+    "largest_group": int(kept.groupby("group").size().max()),
     "split_counts": manifest.groupby(["label", "split"]).size().unstack(fill_value=0).to_dict("index"),
     "confound_tests": conf.to_dict("records"),
     "standardize": {"short_side": 768, "aspect": 1.25, "format": "JPEG q95, 4:4:4, no EXIF"},

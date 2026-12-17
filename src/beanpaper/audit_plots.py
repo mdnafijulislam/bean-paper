@@ -80,6 +80,24 @@ def hamming_hist(pairs: pd.DataFrame, max_phash: int, out_stem):
     plt.close(fig)
 
 
+def colour_hist(pairs: pd.DataFrame, max_phash: int, max_colour: float, out_stem):
+    """Colour distance of shape-alike pairs: true duplicates sit near 0."""
+    ps.apply()
+    d = pairs[pairs["phash_d"] <= max_phash]
+    fig, ax = plt.subplots(figsize=(ps.SINGLE_COL, 2.0))
+    bins = np.linspace(0, max(40, float(d["colour_d"].max()) if len(d) else 40), 41)
+    ax.hist(d.loc[~d["cross_class"], "colour_d"], bins=bins, color=ps.OKABE_ITO[0],
+            label="same class")
+    ax.hist(d.loc[d["cross_class"], "colour_d"], bins=bins, color=ps.OKABE_ITO[3], alpha=0.8,
+            label="different class")
+    ax.axvline(max_colour, color="black", lw=0.8, ls="--")
+    ax.set_xlabel(f"Colour distance (pairs with pHash distance \u2264 {max_phash})")
+    ax.set_ylabel("Image pairs")
+    ax.legend(frameon=False)
+    ps.save(fig, out_stem)
+    plt.close(fig)
+
+
 def _label(img: Image.Image, text: str) -> Image.Image:
     d = ImageDraw.Draw(img)
     d.rectangle([0, img.height - 12, img.width, img.height], fill=(255, 255, 255))
@@ -101,7 +119,8 @@ def pair_sheet(pairs: pd.DataFrame, inv: pd.DataFrame, thumbs: dict, out_png, n=
         x, y = (k % cols) * (2 * T + 8), (k // cols) * (T + 4)
         for m, iid in enumerate((r.a, r.b)):
             im = Image.fromarray(thumbs[path_of[iid]]).copy()
-            sheet.paste(_label(im, f"d={r.phash_d}" + (" X" if r.cross_class else "")),
+            tag = f"p{r.phash_d} c{getattr(r, 'colour_d', float('nan')):.0f}"
+            sheet.paste(_label(im, tag + (" X" if r.cross_class else "")),
                         (x + m * T, y))
     sheet.save(out_png)
 
