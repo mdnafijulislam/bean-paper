@@ -40,3 +40,33 @@ What the audit checks:
 * Grouped stratified 70/15/15 split (20 folds: 3 test, 3 val, 14 train), seed 42.
 
 Local run: put the class folders in `data/raw/` and execute the notebook from the repo root.
+
+## Step 2: train and evaluate all models on Kaggle GPU
+
+Notebook: `notebooks/02_train_models.ipynb` (built by `tools/build_train_notebook.py`).
+
+1. Import the notebook in Kaggle. **Session options → Accelerator: GPU T4 x2**, **Internet: On**.
+2. **Add Input → Your Work →** the output of the audit notebook (`audit/split_manifest.csv` + `clean/`).
+3. First time: set `SMOKE = True` and run (about 5 minutes) to check the setup. Then `SMOKE = False`.
+4. Set `MODELS` and **Save Version → Save & Run All**. The list is split over the two GPUs.
+5. Split the 10 models over two sessions; add the first session's output as input to the second and its finished runs are reused.
+
+One recipe for every model (`src/beanpaper/train.py`, `models.py`, `data.py`):
+
+| Item | Setting |
+| --- | --- |
+| Backbones | timm, ImageNet-1k weights (DINOv2 = self-supervised comparison) |
+| Head | backbone's own pooling → Dropout 0.3 → Linear(10) |
+| Input | 224 px; mean, std, interpolation and crop_pct read from each model's config |
+| Train augmentation | RandomResizedCrop (0.7-1.0), h/v flip, rotation ±20°, colour jitter |
+| Loss | cross-entropy, balanced class weights (train split), label smoothing 0.1 |
+| Stage 1 | backbone frozen (BN fixed), head only, AdamW 1e-3, 5 epochs → "before fine-tuning" snapshot on test |
+| Stage 2 | all layers, AdamW, backbone LR from {1e-5, 3e-5, 1e-4} chosen on val, head LR ×10, cosine + 1 epoch warm-up, wd 0.05, ≤30 epochs, early stop on val macro-F1 (patience 7) |
+| Custom CNN | from scratch, one stage, ≤60 epochs |
+| DINOv2 | linear probe (frozen) |
+| Seeds | 42, 123, 2025 |
+| Selection | validation only; the test split is used once, at the end |
+
+Aggregation (`src/beanpaper/aggregate.py`): seed mean ± sample SD, stratified bootstrap 95% CI
+(2,000 resamples), exact McNemar (per seed and seed-majority) with Holm correction, paired
+bootstrap CI of the macro-F1 difference, before/after fine-tuning table, compute table.

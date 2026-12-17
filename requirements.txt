@@ -4,3 +4,6 @@ pillow
 scipy
 scikit-learn
 matplotlib
+torch>=2.3
+torchvision
+timm>=1.0
