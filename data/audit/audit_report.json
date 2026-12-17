@@ -1,0 +1,153 @@
+{
+  "files_found": 4154,
+  "readable": 4154,
+  "dropped": {
+    "exact duplicate (same class)": 32
+  },
+  "kept": 4122,
+  "classes_with_mixed_sources": [
+    "Bean_Healthy"
+  ],
+  "near_duplicate_pairs": 2586,
+  "groups": 2970,
+  "cross_class_near_duplicate_pairs": 0,
+  "thresholds": {
+    "phash": 6,
+    "dhash": 8,
+    "colour": 10,
+    "burst_seconds": 3
+  },
+  "largest_group": 17,
+  "split_counts": {
+    "Bacterial_Pathogen": {
+      "test": 62,
+      "train": 291,
+      "val": 61
+    },
+    "Bean_Halo_Blight": {
+      "test": 42,
+      "train": 149,
+      "val": 40
+    },
+    "Bean_Healthy": {
+      "test": 120,
+      "train": 726,
+      "val": 145
+    },
+    "Bean_No_Disease": {
+      "test": 65,
+      "train": 292,
+      "val": 63
+    },
+    "Bean_Yellow_Mosaic": {
+      "test": 56,
+      "train": 277,
+      "val": 60
+    },
+    "Gourd_Blossom_Rot": {
+      "test": 48,
+      "train": 213,
+      "val": 42
+    },
+    "Gourd_Downy_Mildew": {
+      "test": 57,
+      "train": 296,
+      "val": 51
+    },
+    "Gourd_Gray_Mold": {
+      "test": 59,
+      "train": 277,
+      "val": 63
+    },
+    "Gourd_Healthy": {
+      "test": 23,
+      "train": 105,
+      "val": 33
+    },
+    "Gourd_Healthy_Leaf": {
+      "test": 58,
+      "train": 290,
+      "val": 58
+    }
+  },
+  "confound_tests": [
+    {
+      "images": "original",
+      "name": "metadata_only (size, bytes, format, EXIF)",
+      "target": "label",
+      "balanced_accuracy": 0.4631,
+      "accuracy": 0.5036,
+      "chance_balanced": 0.1,
+      "n": 4122
+    },
+    {
+      "images": "original",
+      "name": "border_only (background colour)",
+      "target": "label",
+      "balanced_accuracy": 0.5774,
+      "accuracy": 0.6247,
+      "chance_balanced": 0.1,
+      "n": 4122
+    },
+    {
+      "images": "original",
+      "name": "metadata_only (size, bytes, format, EXIF)",
+      "target": "source_guess",
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "chance_balanced": 0.5,
+      "n": 4122
+    },
+    {
+      "images": "original",
+      "name": "border_only (background colour)",
+      "target": "source_guess",
+      "balanced_accuracy": 0.9588,
+      "accuracy": 0.9566,
+      "chance_balanced": 0.5,
+      "n": 4122
+    },
+    {
+      "images": "standardized",
+      "name": "metadata_only (size, bytes, format, EXIF)",
+      "target": "label",
+      "balanced_accuracy": 0.2228,
+      "accuracy": 0.2562,
+      "chance_balanced": 0.1,
+      "n": 4122
+    },
+    {
+      "images": "standardized",
+      "name": "border_only (background colour)",
+      "target": "label",
+      "balanced_accuracy": 0.586,
+      "accuracy": 0.6327,
+      "chance_balanced": 0.1,
+      "n": 4122
+    },
+    {
+      "images": "standardized",
+      "name": "metadata_only (size, bytes, format, EXIF)",
+      "target": "source_guess",
+      "balanced_accuracy": 0.6362,
+      "accuracy": 0.6378,
+      "chance_balanced": 0.5,
+      "n": 4122
+    },
+    {
+      "images": "standardized",
+      "name": "border_only (background colour)",
+      "target": "source_guess",
+      "balanced_accuracy": 0.9586,
+      "accuracy": 0.9563,
+      "chance_balanced": 0.5,
+      "n": 4122
+    }
+  ],
+  "standardize": {
+    "short_side": 768,
+    "aspect": 1.25,
+    "format": "JPEG q95, 4:4:4, no EXIF"
+  },
+  "manifest_md5": "1561db6476f2aaaad3ae6b75dbaf1b5a"
+}
