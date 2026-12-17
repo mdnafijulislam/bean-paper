@@ -1,0 +1,106 @@
+{
+  "images": 4154,
+  "thresholds": {
+    "noise_sigma_max": 5.0,
+    "blur_lapvar_min": 100.0,
+    "clip_max": 0.05
+  },
+  "median_by_source": {
+    "authors_phone": {
+      "noise_sigma": 0.384,
+      "blur_lapvar": 194.91,
+      "brightness": 169.484,
+      "contrast": 42.554,
+      "clip_low": 0.0,
+      "clip_high": 0.002,
+      "fg_frac": 0.611
+    },
+    "public_[37]": {
+      "noise_sigma": 1.809,
+      "blur_lapvar": 713.734,
+      "brightness": 128.189,
+      "contrast": 26.978,
+      "clip_low": 0.0,
+      "clip_high": 0.0,
+      "fg_frac": 0.277
+    }
+  },
+  "flagged": {
+    "flag_noisy": 15,
+    "flag_blurry": 779,
+    "flag_exposure": 239,
+    "flag_outlier": 255
+  },
+  "flagged_by_class": {
+    "Bacterial_Pathogen": {
+      "flag_noisy": 0,
+      "flag_blurry": 0,
+      "flag_exposure": 0,
+      "flag_outlier": 7,
+      "n": 418
+    },
+    "Bean_Halo_Blight": {
+      "flag_noisy": 0,
+      "flag_blurry": 15,
+      "flag_exposure": 0,
+      "flag_outlier": 20,
+      "n": 250
+    },
+    "Bean_Healthy": {
+      "flag_noisy": 0,
+      "flag_blurry": 147,
+      "flag_exposure": 36,
+      "flag_outlier": 29,
+      "n": 1000
+    },
+    "Bean_No_Disease": {
+      "flag_noisy": 12,
+      "flag_blurry": 0,
+      "flag_exposure": 0,
+      "flag_outlier": 5,
+      "n": 420
+    },
+    "Bean_Yellow_Mosaic": {
+      "flag_noisy": 0,
+      "flag_blurry": 27,
+      "flag_exposure": 3,
+      "flag_outlier": 112,
+      "n": 393
+    },
+    "Gourd_Blossom_Rot": {
+      "flag_noisy": 0,
+      "flag_blurry": 75,
+      "flag_exposure": 141,
+      "flag_outlier": 44,
+      "n": 303
+    },
+    "Gourd_Downy_Mildew": {
+      "flag_noisy": 0,
+      "flag_blurry": 242,
+      "flag_exposure": 0,
+      "flag_outlier": 8,
+      "n": 404
+    },
+    "Gourd_Gray_Mold": {
+      "flag_noisy": 0,
+      "flag_blurry": 122,
+      "flag_exposure": 17,
+      "flag_outlier": 10,
+      "n": 399
+    },
+    "Gourd_Healthy": {
+      "flag_noisy": 0,
+      "flag_blurry": 129,
+      "flag_exposure": 4,
+      "flag_outlier": 3,
+      "n": 161
+    },
+    "Gourd_Healthy_Leaf": {
+      "flag_noisy": 3,
+      "flag_blurry": 22,
+      "flag_exposure": 38,
+      "flag_outlier": 17,
+      "n": 406
+    }
+  }
+}
