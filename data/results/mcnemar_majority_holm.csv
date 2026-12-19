@@ -1,0 +1,10 @@
+pair,seed_index,a_only_correct,b_only_correct,p,p_holm
+vgg16 vs custom_cnn,majority,1,0,1.0,1.0
+vgg16 vs swin_tiny,majority,0,0,1.0,1.0
+vgg16 vs efficientnetv2_b0,majority,0,0,1.0,1.0
+vgg16 vs convnext_tiny,majority,1,0,1.0,1.0
+vgg16 vs efficientnet_b0,majority,0,0,1.0,1.0
+vgg16 vs resnet50v2,majority,1,0,1.0,1.0
+vgg16 vs mobilenetv3_large,majority,2,0,0.5,1.0
+vgg16 vs dinov2_small,majority,2,0,0.5,1.0
+vgg16 vs mobilenetv2,majority,3,0,0.25,1.0
