@@ -1,0 +1,54 @@
+{
+  "model": "swin_tiny",
+  "seed": 42,
+  "mode": "finetune",
+  "img_size": 224,
+  "batch_size": 32,
+  "eval_batch_size": 64,
+  "workers": 2,
+  "amp": true,
+  "pretrained": true,
+  "drop_rate": 0.3,
+  "label_smoothing": 0.1,
+  "class_weighting": true,
+  "augment": true,
+  "weight_decay": 0.05,
+  "warmup_epochs": 1,
+  "stage1_epochs": 5,
+  "stage1_lr": 0.001,
+  "stage2_epochs": 30,
+  "lr_backbone": 3e-05,
+  "lr_head": 0.00030000000000000003,
+  "patience": 7,
+  "probe_epochs": 30,
+  "probe_lr": 0.001,
+  "scratch_epochs": 60,
+  "scratch_lr": 0.001,
+  "scratch_patience": 12,
+  "max_train_batches": null,
+  "max_eval_batches": null,
+  "cpu_latency_iters": 100,
+  "gpu_throughput": true,
+  "save_checkpoint": true,
+  "save_embeddings": true,
+  "data_config": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "interpolation": "bicubic",
+    "crop_pct": 0.9,
+    "input_size": [
+      3,
+      224,
+      224
+    ]
+  },
+  "timm_name": "swin_tiny_patch4_window7_224.ms_in1k"
+}

@@ -217,15 +217,45 @@ def evaluate_run(ckpt: Path, cache: pd.DataFrame, device, out_dir: Path, workers
     return pd.DataFrame(rows)
 
 
-def find_checkpoints(base="/kaggle/input") -> list[Path]:
+def find_checkpoints(bases=("/kaggle/input",), seed: int | None = None) -> list[Path]:
     """One best.pt per model/seed (several inputs may hold the same run)."""
-    seen = {}
     import glob
 
-    for p in sorted(glob.glob(f"{base}/**/runs/*/seed*/best.pt", recursive=True)):
-        f = Path(p)
-        seen.setdefault((f.parent.parent.name, f.parent.name), f)
+    if isinstance(bases, (str, Path)):
+        bases = (bases,)
+    seen = {}
+    for base in bases:
+        for p in sorted(glob.glob(f"{base}/**/runs/*/seed*/best.pt", recursive=True)):
+            f = Path(p)
+            if seed is not None and f.parent.name != f"seed{seed}":
+                continue
+            seen.setdefault((f.parent.parent.name, f.parent.name), f)
     return [seen[k] for k in sorted(seen)]
+
+
+# Settings that decide a run; read from the committed config of the original run.
+RETRAIN_KEYS = ["mode", "lr_backbone", "lr_head", "stage1_epochs", "stage1_lr", "stage2_epochs",
+                "patience", "probe_epochs", "probe_lr", "scratch_epochs", "scratch_lr",
+                "scratch_patience", "batch_size", "drop_rate", "label_smoothing", "weight_decay",
+                "warmup_epochs", "class_weighting", "augment", "img_size"]
+
+
+def retrain_plan(found: list[Path], config_dir, seed: int = 42) -> list[dict]:
+    """Models with no checkpoint for ``seed``: settings copied from the original run's config.
+
+    Used when a checkpoint is not reachable (Kaggle attaches only the latest version
+    of a notebook as input). Same code, split, seed and hyper-parameters; GPU
+    non-determinism means the copy is close to, not bit-identical with, the original.
+    """
+    have = {f.parent.parent.name for f in found}
+    plan = []
+    for f in sorted(Path(config_dir).glob(f"*_seed{seed}.json")):
+        c = json.loads(f.read_text())
+        if c["model"] in have:
+            continue
+        plan.append({"model": c["model"], "seed": seed,
+                     "overrides": {k: c[k] for k in RETRAIN_KEYS if k in c}})
+    return plan
 
 
 # --------------------------------------------------------------------------- #
