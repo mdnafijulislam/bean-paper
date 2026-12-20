@@ -9,11 +9,15 @@ md("""# 05 · Stress tests: background shortcut and robustness (Kaggle GPU)
 No training: every trained checkpoint (10 models × 3 seeds) is tested on changed copies of the **same 590 test images**.
 
 **Setup on Kaggle**
-1. Settings: **Accelerator → GPU T4 x2** (one GPU is used), **Internet → On** (installs `rembg` and downloads its segmentation model).
-2. **Add Input → Your Work → Notebooks**:
-   * the **data audit** notebook (for `clean/` and the split),
-   * the **model training** notebook, **every version that trained models** (Version 2, 3 and 4): the `best.pt` checkpoints are only in the version that trained them.
-3. **Save Version → Save & Run All**. About 1-2 hours. Output: `stress_outputs.zip`.
+1. Settings: **Accelerator → GPU T4 x2**, **Internet → On** (installs `rembg` and downloads its segmentation model).
+2. **Add Input → Your Work → Notebooks**: the **data audit** notebook and the **model training** notebook (its latest version).
+3. **Save Version → Save & Run All**. About 2-3 hours. Output: `stress_outputs.zip`.
+
+**Which models are tested.** Every checkpoint found in the inputs (all seeds). Kaggle attaches only the latest
+version of a notebook as input, so older training versions must come in as datasets (their downloaded output).
+Any architecture with **no** reachable checkpoint is **retrained here (seed 42) with exactly the settings of the
+original run** (committed in `data/results/run_configs/`: same code, split, seed, learning rate,
+epochs). Its clean test accuracy is compared with the original run in `retrained_vs_original.csv`.
 
 **What is tested**
 * **Background** (masks from rembg IS-Net, a general segmenter never trained on this data): plant on white, plant on grey, **background only** (plant and a 2% margin filled with the background colour) and **border only** (outer 12% frame, centre grey: no plant shape left). If the last two stay far above chance (10%), models use the background.
@@ -37,13 +41,32 @@ assert man, "Add the data audit notebook output as an input"
 MANIFEST = man[0]
 IMAGE_ROOT = Path(MANIFEST).parents[1] / "clean"
 test = load_manifest(MANIFEST).query("split == 'test'").reset_index(drop=True)
-CKPTS = stress.find_checkpoints("/kaggle/input")
-print(f"test images: {len(test)} | checkpoints: {len(CKPTS)}")
-for c in CKPTS: print("  ", c.parent.parent.name, c.parent.name)
-assert len(CKPTS) >= 1, "Add the model training notebook versions (2, 3, 4) as inputs"
+SEED = 42
+FOUND = stress.find_checkpoints("/kaggle/input")          # every seed that is reachable
+CONFIG_DIR = "bean-paper/data/results/run_configs"   # settings of the original training runs
+PLAN = stress.retrain_plan(FOUND, CONFIG_DIR, seed=SEED)
+print(f"test images: {len(test)} | checkpoints found: {len(FOUND)} | models to retrain (seed {SEED}): {len(PLAN)}")
+for c in FOUND: print("   found  ", c.parent.parent.name, c.parent.name)
+for p in PLAN: print("   retrain", p["model"], p["overrides"]["lr_backbone"])
 OUT = Path("/kaggle/working/stress"); OUT.mkdir(parents=True, exist_ok=True)
 WORK = Path("/kaggle/working/tmp_stress")"""),
-md("## 1 · Masks and test variants (made once, shared by all models)"),
+md("## 1 · Retrain missing seed-42 models (runs in the background on both GPUs)"),
+code("""import json
+RETRAIN = Path("/kaggle/working/retrain/runs")
+N_GPU = max(1, torch.cuda.device_count())
+def launch(items, gpu):
+    log = open(f"/kaggle/working/retrain_gpu{gpu}.log", "w")
+    dev = f"cuda:{gpu}" if torch.cuda.is_available() else "cpu"
+    script = ";".join(
+        f"from beanpaper.train import run_experiment as r; r(model={p['model']!r}, seed={SEED}, "
+        f"manifest={MANIFEST!r}, image_root={str(IMAGE_ROOT)!r}, out={str(RETRAIN)!r}, device={dev!r}, "
+        f"workers=2, save_embeddings=False, **{p['overrides']!r})" for p in items) or "pass"
+    env = {**os.environ, "PYTHONPATH": "bean-paper/src"}
+    return subprocess.Popen([sys.executable, "-u", "-c", script], stdout=log, stderr=subprocess.STDOUT, env=env)
+groups = [PLAN[i::N_GPU] for i in range(N_GPU)]
+procs = [launch(g, i) for i, g in enumerate(groups) if g]
+print("retraining:", [[p["model"] for p in g] for g in groups])"""),
+md("## 2 · Masks and test variants (made once, shared by all models; runs while the GPUs train)"),
 code("""t0 = time.time()
 fg = stress.make_masks(test, IMAGE_ROOT, WORK / "masks")
 print(f"masks: {len(fg)} in {time.time()-t0:.0f}s")
@@ -56,7 +79,27 @@ print(f"variants cached: {cache.variant.nunique()} × ~{len(test)} images in {ti
 stress.mask_sheet(test, cache, OUT / "mask_check.png")
 from IPython.display import Image as IPImage
 display(IPImage(str(OUT / "mask_check.png")))"""),
-md("## 2 · Evaluate every checkpoint on every variant"),
+md("## 3 · Wait for retraining, then evaluate every checkpoint on every variant"),
+code("""while any(p.poll() is None for p in procs):
+    time.sleep(120)
+    for g in range(len(procs)):
+        lines = open(f"/kaggle/working/retrain_gpu{g}.log").read().splitlines()
+        print(f"gpu{g}:", *[l for l in lines if l.startswith(("done", "  ["))][-1:])
+print("retrain exit codes:", [p.returncode for p in procs])
+CKPTS = stress.find_checkpoints(["/kaggle/input", "/kaggle/working/retrain"])
+print("checkpoints to test:", len(CKPTS))
+# Retrained vs original clean test accuracy (the original numbers are in the repo)
+orig = pd.read_csv("bean-paper/data/results/all_runs.csv").query("seed == @SEED").set_index("model")
+cmp = []
+for p in PLAN:
+    sj = RETRAIN / p["model"] / f"seed{SEED}" / "summary.json"
+    new = json.loads(sj.read_text())["test_accuracy"] if sj.exists() else np.nan
+    cmp.append({"model": p["model"], "original_test_acc": orig.loc[p["model"], "test_accuracy"],
+                "retrained_test_acc": new})
+cmp = pd.DataFrame(cmp, columns=["model", "original_test_acc", "retrained_test_acc"]); cmp["diff_pp"] = 100 * (cmp.retrained_test_acc - cmp.original_test_acc)
+cmp.to_csv(OUT / "retrained_vs_original.csv", index=False); display(cmp)
+n_models = len({c.parent.parent.name for c in CKPTS})
+assert n_models == 10, f"expected all 10 models, got {n_models}" """),
 code("""rows = []
 for k, ck in enumerate(CKPTS):
     t0 = time.time()
@@ -77,7 +120,7 @@ for ck in CKPTS:
                 "stress_original_acc": o, "diff_pp": 100 * (o - s["test_accuracy"])})
 chk = pd.DataFrame(chk); chk.to_csv(OUT / "sanity_original_vs_training.csv", index=False)
 print("max |diff| (percentage points):", round(chk.diff_pp.abs().max(), 2), "(small differences come from the 320-px cache)")"""),
-md("## 3 · Tables and figure"),
+md("## 4 · Tables and figure"),
 code("""agg = stress.tables(metrics, OUT)
 pd.set_option("display.width", 250)
 display(pd.read_csv(OUT / "stress_accuracy_wide.csv", index_col=0)[["original", "fg_white", "fg_grey", "bg_only", "border_only",
@@ -92,7 +135,7 @@ md("""**Reading it**
 * *Background only* / *border only* near 10% → no background shortcut. Clearly above 10% → the background carries class information; report it, per class, and show Grad-CAM.
 * Robustness curves: a slow fall is normal; a model that collapses at mild noise or blur is fragile."""),
 code("""import shutil
-stress.save_json({"checkpoints": len(CKPTS), "test_images": len(test), "variants": stress.variant_names(),
+stress.save_json({"checkpoints": len(CKPTS), "seed": SEED, "retrained": [p["model"] for p in PLAN], "test_images": len(test), "variants": stress.variant_names(),
                   "masks_under_2pct": int((fg.fg_frac < 0.02).sum()), "segmenter": "rembg isnet-general-use"},
                  OUT / "stress_report.json")
 shutil.make_archive("/kaggle/working/stress_outputs", "zip", OUT)
