@@ -142,7 +142,7 @@ def isnet_mask(sess, img: Image.Image) -> Image.Image:
 
 
 def make_masks(test: pd.DataFrame, image_root, out_dir, threshold: int = 127,
-               model_path=None) -> pd.DataFrame:
+               model_path=None, progress_every: int | None = None) -> pd.DataFrame:
     """Foreground mask per test image (PNG, 0/255). Returns area fraction per image.
 
     Segmenter: IS-Net general-use (DIS), run with onnxruntime only; it was never
@@ -156,7 +156,9 @@ def make_masks(test: pd.DataFrame, image_root, out_dir, threshold: int = 127,
     sess = ort.InferenceSession(str(model_path or isnet_model()), opts,
                                 providers=["CPUExecutionProvider"])
     rows = []
-    for r in test.itertuples():
+    for k, r in enumerate(test.itertuples()):
+        if progress_every and k % progress_every == 0:
+            print(f"  masks {k}/{len(test)}", flush=True)
         f = out_dir / f"{r.image_id}.png"
         if not f.exists():
             img = Image.open(Path(image_root) / r.clean_path).convert("RGB")
