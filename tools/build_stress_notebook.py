@@ -9,7 +9,7 @@ md("""# 05 · Stress tests: background shortcut and robustness (Kaggle GPU)
 No training: every trained checkpoint (10 models × 3 seeds) is tested on changed copies of the **same 590 test images**.
 
 **Setup on Kaggle**
-1. Settings: **Accelerator → GPU T4 x2**, **Internet → On** (installs `rembg` and downloads its segmentation model).
+1. Settings: **Accelerator → GPU T4 x2**, **Internet → On** (installs `onnxruntime` without touching numpy/scipy, and downloads the IS-Net segmentation model).
 2. **Add Input → Your Work → Notebooks**: the **data audit** notebook and the **model training** notebook (its latest version).
 3. **Save Version → Save & Run All**. About 2-3 hours. Output: `stress_outputs.zip`.
 
@@ -20,7 +20,7 @@ original run** (committed in `data/results/run_configs/`: same code, split, seed
 epochs). Its clean test accuracy is compared with the original run in `retrained_vs_original.csv`.
 
 **What is tested**
-* **Background** (masks from rembg IS-Net, a general segmenter never trained on this data): plant on white, plant on grey, **background only** (plant and a 2% margin filled with the background colour) and **border only** (outer 12% frame, centre grey: no plant shape left). If the last two stay far above chance (10%), models use the background.
+* **Background** (masks from IS-Net general-use, a general segmenter never trained on this data): plant on white, plant on grey, **background only** (plant and a 2% margin filled with the background colour) and **border only** (outer 12% frame, centre grey: no plant shape left). If the last two stay far above chance (10%), models use the background.
 * Check `mask_check.png`: on close-ups that fill the frame (e.g. some Gray Mold leaves) the segmenter may pick only the lesion; the per-class table shows where this matters.
 * **Robustness**: Gaussian noise σ 5-40, blur radius 1-8 px, brightness ×0.4-1.6, contrast ×0.4-0.8, JPEG quality 50-10.
 * **Sanity**: the unchanged variant must reproduce the training-time test accuracy."""),
@@ -30,7 +30,8 @@ REPO = "https://github.com/mdnafijulislam/bean-paper.git"
 if not os.path.exists("bean-paper"):
     subprocess.run(["git", "clone", "--depth", "1", REPO], check=True)
 sys.path.insert(0, "bean-paper/src")
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "rembg", "onnxruntime"], check=True)
+from beanpaper import pipsafe
+pipsafe.install("onnxruntime")   # pins every installed package: numpy/scipy/sklearn stay as Kaggle ships them
 import torch, pandas as pd, numpy as np
 from beanpaper import stress
 from beanpaper.data import load_manifest
@@ -136,7 +137,7 @@ md("""**Reading it**
 * Robustness curves: a slow fall is normal; a model that collapses at mild noise or blur is fragile."""),
 code("""import shutil
 stress.save_json({"checkpoints": len(CKPTS), "seed": SEED, "retrained": [p["model"] for p in PLAN], "test_images": len(test), "variants": stress.variant_names(),
-                  "masks_under_2pct": int((fg.fg_frac < 0.02).sum()), "segmenter": "rembg isnet-general-use"},
+                  "masks_under_2pct": int((fg.fg_frac < 0.02).sum()), "segmenter": "isnet-general-use (onnxruntime)"},
                  OUT / "stress_report.json")
 shutil.make_archive("/kaggle/working/stress_outputs", "zip", OUT)
 shutil.rmtree(WORK, ignore_errors=True)   # keep the output small
