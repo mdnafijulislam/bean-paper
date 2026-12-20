@@ -329,7 +329,13 @@ def plot(agg: pd.DataFrame, out_stem, chance: float = 0.1):
 
     ps.apply()
     labels = sorted(agg["label"].unique())
+    from matplotlib.lines import Line2D
+
+    # 8 Okabe-Ito colours; models 9-10 reuse a colour with a dashed line / hatched bar,
+    # and every model has its own marker, so no two models look the same.
     colors = {l: ps.OKABE_ITO[i % 8] for i, l in enumerate(labels)}
+    styles = {l: ("-" if i < 8 else "--") for i, l in enumerate(labels)}
+    hatch = {l: (None if i < 8 else "//////") for i, l in enumerate(labels)}
     markers = "osD^v<>phX"
     fig, axes = plt.subplots(2, 4, figsize=(ps.DOUBLE_COL, 4.2))
     # panel a: background variants
@@ -340,7 +346,7 @@ def plot(agg: pd.DataFrame, out_stem, chance: float = 0.1):
     for i, l in enumerate(labels):
         g = agg[agg.label == l].set_index("variant").reindex(vs)
         ax.bar(x + (i - len(labels) / 2) * w + w / 2, 100 * g["accuracy_mean"], w,
-               color=colors[l], label=l)
+               color=colors[l], hatch=hatch[l], edgecolor="white", linewidth=0)
     ax.axhline(100 * chance, color="black", lw=0.6, ls="--")
     ax.set_xticks(x)
     ax.set_xticklabels(["Orig.", "Plant\nwhite", "Plant\ngrey", "BG\nonly", "Border\nonly"], fontsize=5.5)
@@ -357,7 +363,7 @@ def plot(agg: pd.DataFrame, out_stem, chance: float = 0.1):
                                                          for v in levels]
             xs = list(range(len(levels) + 1))
             ax.plot(xs, 100 * np.array(ys), marker=markers[i % len(markers)], ms=2.5, lw=0.8,
-                    color=colors[l])
+                    color=colors[l], ls=styles[l])
         ax.set_xticks(range(len(levels) + 1))
         ax.set_xticklabels(["0" if kind in ("noise", "blur") else ("1" if kind != "jpeg" else "95")]
                            + [f"{v:g}" for v in levels], fontsize=6)
@@ -365,8 +371,9 @@ def plot(agg: pd.DataFrame, out_stem, chance: float = 0.1):
         ax.set_title(f"{'bcdefg'[k]}", loc="left", fontweight="bold")
         ax.axhline(100 * chance, color="black", lw=0.6, ls="--")
     axes[1, 3].axis("off")
-    h, l = axes[0, 0].get_legend_handles_labels()
-    axes[1, 3].legend(h, l, loc="center", frameon=False, fontsize=6)
+    h = [Line2D([], [], color=colors[l], ls=styles[l], marker=markers[i % len(markers)], ms=3,
+                lw=0.8) for i, l in enumerate(labels)]
+    axes[1, 3].legend(h, labels, loc="center", frameon=False, fontsize=6)
     fig.tight_layout()
     ps.save(fig, out_stem)
     plt.close(fig)
