@@ -13,10 +13,10 @@ No training: every trained checkpoint (10 models × 3 seeds) is tested on change
 2. **Add Input → Your Work → Notebooks**: the **data audit** notebook and the **model training** notebook (its latest version).
 3. **Save Version → Save & Run All**. About 2-3 hours. Output: `stress_outputs.zip`.
 
-**Which models are tested.** The stress tests use the **seed-42** model of each of the 10 architectures.
-Kaggle attaches only the latest version of a notebook as input, so checkpoints from older training versions
-cannot be reached. Any seed-42 model without a reachable checkpoint is **retrained here with exactly the
-settings of the original run** (committed in `data/results/run_configs/`: same code, split, seed, learning rate,
+**Which models are tested.** Every checkpoint found in the inputs (all seeds). Kaggle attaches only the latest
+version of a notebook as input, so older training versions must come in as datasets (their downloaded output).
+Any architecture with **no** reachable checkpoint is **retrained here (seed 42) with exactly the settings of the
+original run** (committed in `data/results/run_configs/`: same code, split, seed, learning rate,
 epochs). Its clean test accuracy is compared with the original run in `retrained_vs_original.csv`.
 
 **What is tested**
@@ -42,11 +42,11 @@ MANIFEST = man[0]
 IMAGE_ROOT = Path(MANIFEST).parents[1] / "clean"
 test = load_manifest(MANIFEST).query("split == 'test'").reset_index(drop=True)
 SEED = 42
-FOUND = stress.find_checkpoints("/kaggle/input", seed=SEED)
+FOUND = stress.find_checkpoints("/kaggle/input")          # every seed that is reachable
 CONFIG_DIR = "bean-paper/data/results/run_configs"   # settings of the original training runs
 PLAN = stress.retrain_plan(FOUND, CONFIG_DIR, seed=SEED)
-print(f"test images: {len(test)} | seed-{SEED} checkpoints found: {len(FOUND)} | to retrain: {len(PLAN)}")
-for c in FOUND: print("   found  ", c.parent.parent.name)
+print(f"test images: {len(test)} | checkpoints found: {len(FOUND)} | models to retrain (seed {SEED}): {len(PLAN)}")
+for c in FOUND: print("   found  ", c.parent.parent.name, c.parent.name)
 for p in PLAN: print("   retrain", p["model"], p["overrides"]["lr_backbone"])
 OUT = Path("/kaggle/working/stress"); OUT.mkdir(parents=True, exist_ok=True)
 WORK = Path("/kaggle/working/tmp_stress")"""),
@@ -86,7 +86,7 @@ code("""while any(p.poll() is None for p in procs):
         lines = open(f"/kaggle/working/retrain_gpu{g}.log").read().splitlines()
         print(f"gpu{g}:", *[l for l in lines if l.startswith(("done", "  ["))][-1:])
 print("retrain exit codes:", [p.returncode for p in procs])
-CKPTS = stress.find_checkpoints(["/kaggle/input", "/kaggle/working/retrain"], seed=SEED)
+CKPTS = stress.find_checkpoints(["/kaggle/input", "/kaggle/working/retrain"])
 print("checkpoints to test:", len(CKPTS))
 # Retrained vs original clean test accuracy (the original numbers are in the repo)
 orig = pd.read_csv("bean-paper/data/results/all_runs.csv").query("seed == @SEED").set_index("model")
@@ -96,9 +96,10 @@ for p in PLAN:
     new = json.loads(sj.read_text())["test_accuracy"] if sj.exists() else np.nan
     cmp.append({"model": p["model"], "original_test_acc": orig.loc[p["model"], "test_accuracy"],
                 "retrained_test_acc": new})
-cmp = pd.DataFrame(cmp); cmp["diff_pp"] = 100 * (cmp.retrained_test_acc - cmp.original_test_acc)
+cmp = pd.DataFrame(cmp, columns=["model", "original_test_acc", "retrained_test_acc"]); cmp["diff_pp"] = 100 * (cmp.retrained_test_acc - cmp.original_test_acc)
 cmp.to_csv(OUT / "retrained_vs_original.csv", index=False); display(cmp)
-assert len(CKPTS) == 10, f"expected 10 seed-{SEED} checkpoints, got {len(CKPTS)}" """),
+n_models = len({c.parent.parent.name for c in CKPTS})
+assert n_models == 10, f"expected all 10 models, got {n_models}" """),
 code("""rows = []
 for k, ck in enumerate(CKPTS):
     t0 = time.time()
