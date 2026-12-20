@@ -1,54 +1,69 @@
-"""Install a package without changing anything already installed.
+"""Install a package without letting pip touch anything already installed.
 
-Kaggle images ship a matched numpy/scipy/scikit-learn set. A plain ``pip install``
-can upgrade one of them on disk and break the others (e.g. numpy 2.5 with an older
-scipy gives ``cannot import name '_slice' from 'numpy._core.umath'``). Here every
-installed distribution is pinned through a pip constraints file, so pip may only
-add new packages; if that is impossible it fails instead of upgrading.
+Kaggle images ship a matched numpy/scipy/pandas/scikit-learn/torch set, and some
+of them also carry stale duplicate metadata (e.g. an old ``numpy-1.26.4.dist-info``
+further down ``sys.path``). So no resolver is used at all: each package is
+installed with ``pip --no-deps``, and a dependency is installed (again with
+``--no-deps``) only if it cannot be imported. pip therefore never changes an
+existing package. Versions are read with ``importlib.metadata.version``, which
+reports the copy Python actually imports.
 Standard library only, so it is safe to import before numpy.
 """
 from __future__ import annotations
 
+import importlib
 import importlib.metadata as md
-import re
+import importlib.util
 import subprocess
 import sys
-import tempfile
 
-_VALID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+!-]*$")
+GUARD = ("numpy", "scipy", "pandas", "scikit-learn", "torch", "pillow")
 
-
-def installed() -> dict[str, str]:
-    """{normalised name: version} of every installed distribution."""
-    out = {}
-    for d in md.distributions():
-        name, ver = d.metadata["Name"], d.version
-        if name and ver and _VALID.match(ver):
-            out[re.sub(r"[-_.]+", "-", name).lower()] = ver
-    return out
+# pip name -> (import name, its runtime deps as (pip name, import name)); deps that
+# the package can run without are left out.
+KNOWN = {
+    "onnxruntime": ("onnxruntime", [("flatbuffers", "flatbuffers"), ("packaging", "packaging"),
+                                    ("protobuf", "google.protobuf")]),
+}
 
 
-def constraints_text(pins: dict[str, str]) -> str:
-    return "".join(f"{n}=={v}\n" for n, v in sorted(pins.items()))
+def _version(dist: str):
+    try:
+        return md.version(dist)
+    except md.PackageNotFoundError:
+        return None
 
 
-def install(*packages: str, guard=("numpy", "scipy", "scikit-learn", "pandas", "torch")) -> None:
-    """pip install ``packages`` with every installed distribution pinned.
+def _importable(mod: str) -> bool:
+    try:
+        return importlib.util.find_spec(mod) is not None
+    except (ImportError, ValueError):
+        return False
 
-    Raises RuntimeError if any guarded package version changed afterwards.
-    """
-    before = installed()
-    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
-        f.write(constraints_text(before))
-        cfile = f.name
+
+def _pip_no_deps(*pkgs: str) -> None:
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-input",
-                    "-c", cfile, *packages], check=True)
-    after = installed()
-    changed = {n: (before[n], after.get(n)) for n in before if after.get(n) != before[n]}
-    bad = {n: v for n, v in changed.items() if n in guard}
-    if changed:
-        print("pip changed:", changed)
-    if bad:
-        raise RuntimeError(f"pip changed guarded packages: {bad}")
-    added = sorted(set(after) - set(before))
-    print("pip added:", added or "nothing")
+                    "--no-deps", *pkgs], check=True)
+
+
+def install(package: str) -> None:
+    """Install ``package`` (a key of KNOWN) and only its missing deps, all --no-deps.
+
+    Raises RuntimeError if any guarded package's version changed afterwards.
+    """
+    mod, deps = KNOWN[package]
+    before = {g: _version(g) for g in GUARD}
+    added = []
+    if not _importable(mod):
+        _pip_no_deps(package)
+        added.append(package)
+    for pip_name, imp in deps:
+        if not _importable(imp):
+            _pip_no_deps(pip_name)
+            added.append(pip_name)
+    importlib.invalidate_caches()
+    after = {g: _version(g) for g in GUARD}
+    if after != before:
+        raise RuntimeError(f"installed packages changed: {before} -> {after}")
+    print("pip added:", added or "nothing", "| unchanged:",
+          {k: v for k, v in after.items() if v})
