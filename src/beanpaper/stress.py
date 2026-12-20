@@ -5,7 +5,7 @@ Three questions a reviewer will ask about 99%+ accuracy:
 1. Background shortcut: does the model still work when only the plant is left
    (background replaced by white or grey), and can it guess the class from the
    background alone (plant blanked out)? Masks come from a general-purpose
-   salient-object segmenter (rembg, IS-Net), never trained on this data.
+   salient-object segmenter (IS-Net general-use, onnxruntime), never trained on this data.
 2. Robustness: accuracy under Gaussian noise, blur, brightness/contrast change and
    JPEG compression at increasing severity.
 3. Sanity: the "original" variant goes through the same cache and must reproduce
@@ -102,20 +102,65 @@ def _small(img: Image.Image, short: int) -> Image.Image:
     return img.resize((round(w * s), round(h * s)), Image.Resampling.LANCZOS)
 
 
-def make_masks(test: pd.DataFrame, image_root, out_dir, model_name: str = "isnet-general-use",
-               threshold: int = 127) -> pd.DataFrame:
-    """Foreground mask per test image (PNG, 0/255). Returns area fraction per image."""
-    from rembg import new_session, remove
+ISNET_URL = "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx"
+ISNET_MD5 = "fc16ebd8b0c10d971d3513d564d01e29"
+
+
+def isnet_model(cache_dir="~/.u2net") -> Path:
+    """Download the IS-Net general-use ONNX weights (as distributed by rembg), md5-checked."""
+    import hashlib
+    import urllib.request
+
+    f = Path(cache_dir).expanduser() / "isnet-general-use.onnx"
+    if not f.exists() or hashlib.md5(f.read_bytes()).hexdigest() != ISNET_MD5:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix(".part")
+        urllib.request.urlretrieve(ISNET_URL, tmp)
+        got = hashlib.md5(tmp.read_bytes()).hexdigest()
+        if got != ISNET_MD5:
+            raise RuntimeError(f"IS-Net download md5 {got} != {ISNET_MD5}")
+        tmp.replace(f)
+    return f
+
+
+def isnet_mask(sess, img: Image.Image) -> Image.Image:
+    """Soft foreground mask (L, image size), identical to rembg's IS-Net session.
+
+    Pre-processing as rembg ``BaseSession.normalize``: LANCZOS resize to 1024x1024,
+    divide by the image maximum, subtract 0.5 (std 1). Output channel 0 is
+    min-max scaled to 0-255 and resized back with LANCZOS.
+    """
+    im = img.convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS)
+    px = np.asarray(im)
+    levels = np.arange(256) / max(px.max(), 1e-6)
+    lut = (levels - 0.5).astype(np.float32)
+    x = np.ascontiguousarray(lut[px].transpose(2, 0, 1)[None])
+    pred = sess.run(None, {sess.get_inputs()[0].name: x})[0][:, 0, :, :]
+    pred = (pred - pred.min()) / (pred.max() - pred.min())
+    m = Image.fromarray((np.squeeze(pred) * 255).astype(np.uint8), mode="L")
+    return m.resize(img.size, Image.Resampling.LANCZOS)
+
+
+def make_masks(test: pd.DataFrame, image_root, out_dir, threshold: int = 127,
+               model_path=None) -> pd.DataFrame:
+    """Foreground mask per test image (PNG, 0/255). Returns area fraction per image.
+
+    Segmenter: IS-Net general-use (DIS), run with onnxruntime only; it was never
+    trained on this data.
+    """
+    import onnxruntime as ort
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    sess = new_session(model_name)
+    opts = ort.SessionOptions()
+    sess = ort.InferenceSession(str(model_path or isnet_model()), opts,
+                                providers=["CPUExecutionProvider"])
     rows = []
     for r in test.itertuples():
         f = out_dir / f"{r.image_id}.png"
         if not f.exists():
             img = Image.open(Path(image_root) / r.clean_path).convert("RGB")
-            m = np.asarray(remove(img, session=sess, only_mask=True)) > threshold
+            m = np.asarray(isnet_mask(sess, img)) > threshold
             Image.fromarray((m * 255).astype(np.uint8)).save(f)
         m = np.asarray(Image.open(f)) > 127
         rows.append({"image_id": r.image_id, "label": r.label, "fg_frac": float(m.mean())})
