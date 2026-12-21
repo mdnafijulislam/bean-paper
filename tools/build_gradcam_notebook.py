@@ -13,6 +13,13 @@ Grad-CAM maps (predicted class, seed 42) on all 590 test photos, with their real
 CNNs: last spatial feature map. Swin-T: final 7×7 stage. DINOv2: input of the last block, class token removed,
 16×16 patch tokens as a grid (standard ViT Grad-CAM). One method for all models keeps the maps comparable.
 
+**LayerCAM** (Jiang et al., IEEE TIP 2021) from the same pass: every position weighted by its own positive gradient,
+which gives sharp maps where Grad-CAM is diffuse (VGG16, EfficientNets, MobileNetV3-L).
+
+**Faithfulness (deletion metric, Petsiuk et al., BMVC 2018):** remove the most salient 10%, 20%, … of pixels and
+track the predicted-class probability; lower area = the map points at what the model really uses. A random map is
+the reference.
+
 *Energy on plant* = share of the positive Grad-CAM energy that lies inside the plant mask (energy-based
 pointing game). Compare it with *plant area*: a map that ignored the image would score the plant's area fraction.
 
@@ -22,7 +29,7 @@ pointing game). Compare it with *plant area*: a map that ignored the image would
    * **Your Work → Notebooks**: the **data audit** notebook, the **model training** notebook and the
      **background-free** notebook (06).
    * **Your Work → Datasets**: **bean-ckpt-v2** and **bean-ckpt-v3** (older training checkpoints), exactly as for notebook 05.
-3. **Save Version → Save & Run All**. About 30-45 minutes. Output: `gradcam_outputs.zip`."""),
+3. **Save Version → Save & Run All**. About 45-60 minutes. Output: `gradcam_outputs.zip`."""),
 code("""import os, sys, subprocess, glob, time, shutil
 from pathlib import Path
 REPO = "https://github.com/mdnafijulislam/bean-paper.git"
@@ -56,24 +63,37 @@ else:                                   # fallback: make the test masks here (sa
 print("test images:", len(test), "| masks:", MASKS)
 OUT = Path("/kaggle/working/gradcam"); OUT.mkdir(parents=True, exist_ok=True)"""),
 md("## 1 · Grad-CAM for every test image"),
-code("""tables, maps, tfs, sizes = [], {}, {}, {}
+code("""tables, maps, lmaps, tfs, sizes = [], {}, {}, {}, {}
 for key in need:
     t0 = time.time()
-    tab, mp = gradcam.run(RUNS[key], test, IMAGE_ROOT, MASKS, DEVICE)
-    tables.append(tab.assign(training=key[1])); maps[key] = mp
+    tab, mp, lmp = gradcam.run(RUNS[key], test, IMAGE_ROOT, MASKS, DEVICE)
+    tables.append(tab.assign(training=key[1])); maps[key] = mp; lmaps[key] = lmp
     _, dcfg = load_run(RUNS[key], "cpu"); tfs[key] = eval_transform(dcfg); sizes[key] = dcfg["input_size"][-1]
     print(f"{key[0]:18s} {key[1]:16s} layer {tab.layer.iloc[0]:18s} acc {(tab.pred == tab.label).mean():.4f} "
-          f"| energy on plant {tab.energy_on_plant.mean():.3f} (plant area {tab.plant_frac.mean():.3f}) {time.time()-t0:.0f}s")
+          f"| on plant: Grad-CAM {tab.energy_on_plant.mean():.3f}, LayerCAM {tab.energy_on_plant_layercam.mean():.3f} "
+          f"(area {tab.plant_frac.mean():.3f}) | deletion AUC G {tab.deletion_auc_gradcam.mean():.3f} "
+          f"L {tab.deletion_auc_layercam.mean():.3f} rand {tab.deletion_auc_random.mean():.3f} | {time.time()-t0:.0f}s")
 per_image = pd.concat(tables, ignore_index=True); per_image.to_csv(OUT / "gradcam_per_image.csv", index=False)"""),
 md("## 2 · Summary"),
 code("""from beanpaper.models import ZOO
 per_image["Model"] = per_image.model.map(lambda m: ZOO[m][1])
-summ = (per_image.groupby(["Model", "training"])[["energy_on_plant", "plant_frac"]]
-        .agg(["mean", "std"]).round(3))
+cols = ["plant_frac", "energy_on_plant", "energy_on_plant_layercam",
+        "deletion_auc_gradcam", "deletion_auc_layercam", "deletion_auc_random"]
+summ = per_image.groupby(["Model", "training"])[cols].agg(["mean", "std"]).round(3)
 summ.to_csv(OUT / "gradcam_summary.csv"); display(summ)
 cls = per_image.pivot_table(index="label", columns=["Model", "training"], values="energy_on_plant").round(2)
 cls.insert(0, "plant_area", per_image.groupby("label").plant_frac.mean().round(2))
-cls.to_csv(OUT / "gradcam_energy_per_class.csv"); display(cls)"""),
+cls.to_csv(OUT / "gradcam_energy_per_class.csv"); display(cls)
+lcls = per_image.pivot_table(index="label", columns=["Model", "training"], values="energy_on_plant_layercam").round(2)
+lcls.insert(0, "plant_area", per_image.groupby("label").plant_frac.mean().round(2))
+lcls.to_csv(OUT / "layercam_energy_per_class.csv"); display(lcls)
+from scipy.stats import wilcoxon
+fa = []
+for (mdl, tr), g in per_image.groupby(["Model", "training"]):
+    fa.append({"Model": mdl, "training": tr, **{f"deletion_{m}": g[f"deletion_auc_{m}"].mean() for m in ("gradcam", "layercam", "random")},
+               "p_gradcam_vs_random": wilcoxon(g.deletion_auc_gradcam, g.deletion_auc_random).pvalue,
+               "p_layercam_vs_random": wilcoxon(g.deletion_auc_layercam, g.deletion_auc_random).pvalue})
+fa = pd.DataFrame(fa).round(4); fa.to_csv(OUT / "faithfulness_deletion.csv", index=False); display(fa)"""),
 md("## 3 · Figures: one test photo per class (all 10 models; then original vs background-free)"),
 code("""m0 = per_image[per_image.training == "original"].groupby("image_id").plant_frac.first()
 t2 = test.assign(plant_frac=test.image_id.map(m0)).dropna(subset=["plant_frac"])
@@ -82,6 +102,9 @@ orig_cols = [(m, "original") for m in gradcam.MODELS]
 pair_cols = [(m, t) for m in gradcam.NOBG_MODELS for t in ("original", "background-free")]
 gradcam.figure(test, IMAGE_ROOT, maps, tfs, sizes, orig_cols, OUT / "fig_gradcam_all_models", pick=pick)
 gradcam.figure(test, IMAGE_ROOT, maps, tfs, sizes, pair_cols, OUT / "fig_gradcam_original_vs_nobg", pick=pick)
+gradcam.figure(test, IMAGE_ROOT, lmaps, tfs, sizes, orig_cols, OUT / "fig_layercam_all_models", pick=pick)
+gradcam.figure(test, IMAGE_ROOT, lmaps, tfs, sizes, pair_cols, OUT / "fig_layercam_original_vs_nobg", pick=pick)
+display(IPImage(str(OUT / "fig_layercam_all_models.png"), width=1000))
 display(IPImage(str(OUT / "fig_gradcam_all_models.png"), width=1000))
 display(IPImage(str(OUT / "fig_gradcam_original_vs_nobg.png"), width=900))"""),
 md("""**Reading it**

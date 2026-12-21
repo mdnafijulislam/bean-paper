@@ -7,6 +7,18 @@ DINOv2's last block input (norm1; the final patch tokens do not reach the class-
 reshaped to a grid, as is standard for ViT Grad-CAM (Chefer et al., CVPR 2021
 discuss alternatives). One method for every model keeps the maps comparable.
 
+LayerCAM (Jiang et al., IEEE TIP 2021) is computed from the same forward and
+backward pass: each spatial position is weighted by its own positive gradient
+instead of the channel-mean gradient, and, as in the LayerCAM paper, the
+last-layer map is fused with one from a stage earlier (twice the resolution; see
+LAYERCAM_EXTRA), which gives sharper, better-localised maps on architectures where Grad-CAM is diffuse (VGG, EfficientNet, MobileNetV3).
+
+Faithfulness: the deletion metric (Petsiuk et al., BMVC 2018, RISE). The most
+salient pixels are removed (set to the normalised mean, i.e. 0) in 10% steps
+and the probability of the predicted class is tracked; the area under that
+curve is lower when the map points at what the model really uses. A random map
+is the reference.
+
 Quantitative check: the share of positive CAM energy that falls on the plant
 (IS-Net mask), i.e. the energy-based pointing game of Score-CAM (Wang et al.,
 CVPR-W 2020). 1.0 = all attention on the plant; the plant's own area fraction
@@ -40,6 +52,14 @@ TARGETS = {"custom_cnn": "features.14",        # ReLU after the last conv (28x28
            "mobilenetv3_large": "blocks.6",    # last block output (BN+act), before global pooling
            "resnet50v2": "norm",               # final BN+ReLU (pre-activation ResNet)
            "convnext_tiny": "stages.3", "swin_tiny": "norm", "dinov2_small": "blocks.11.norm1"}
+
+
+# One stage earlier (2x the resolution) for LayerCAM. As in the LayerCAM paper, maps
+# from a shallower layer and the last layer are fused (mean of the normalised maps),
+# which sharpens them; Grad-CAM stays on the last layer only.
+LAYERCAM_EXTRA = {"custom_cnn": "features.10", "vgg16": "features.22", "mobilenetv2": "blocks.4",
+                  "efficientnet_b0": "blocks.4", "efficientnetv2_b0": "blocks.4", "mobilenetv3_large": "blocks.4",
+                  "resnet50v2": "stages.2", "convnext_tiny": "stages.2", "swin_tiny": "layers.2"}
 
 
 def to_nchw(t: torch.Tensor, key: str, model) -> torch.Tensor:
@@ -82,28 +102,65 @@ def target_layer(model: torch.nn.Module, img_size: int, device) -> torch.nn.Modu
 
 
 class GradCAM:
-    def __init__(self, model, layer, key: str):
-        self.model, self.key, self.act, self.grad = model, key, None, None
+    def __init__(self, model, layer, key: str, extra=None):
+        self.model, self.key = model, key
+        self.act, self.grad = {}, {}
         for m in model.modules():            # in-place ops break gradient hooks
             if hasattr(m, "inplace"):
                 m.inplace = False
-        layer.register_forward_hook(self._fwd)
+        layer.register_forward_hook(self._hook("last"))
+        self.has_extra = extra is not None
+        if extra is not None:
+            extra.register_forward_hook(self._hook("extra"))
 
-    def _fwd(self, m, i, o):
-        self.act = o
-        o.register_hook(lambda g: setattr(self, "grad", g))
+    def _hook(self, name):
+        def f(m, i, o):
+            self.act[name] = o
+            if o.requires_grad:              # not under no_grad (e.g. deletion metric)
+                o.register_hook(lambda g: self.grad.__setitem__(name, g))
+        return f
 
-    def __call__(self, x: torch.Tensor):
+    @staticmethod
+    def _norm(cam, size):
+        cam = F.interpolate(cam, size=size, mode="bilinear", align_corners=False)[:, 0]
+        return cam / cam.flatten(1).max(1).values.clamp_min(1e-8)[:, None, None]
+
+    def both(self, x: torch.Tensor):
+        """(Grad-CAM, LayerCAM, predicted class, confidence) from one forward/backward pass."""
         self.model.zero_grad(set_to_none=True)
         logits = self.model(x)
         pred = logits.argmax(1)
         logits.gather(1, pred[:, None]).sum().backward()
-        a, g = to_nchw(self.act, self.key, self.model), to_nchw(self.grad, self.key, self.model)
-        w = g.mean((2, 3), keepdim=True)
-        cam = F.relu((w * a).sum(1, keepdim=True))
-        cam = F.interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[:, 0]
-        cam = cam / cam.flatten(1).max(1).values.clamp_min(1e-8)[:, None, None]
-        return cam.detach().cpu().numpy(), pred.cpu().numpy(), logits.softmax(1).max(1).values.detach().cpu().numpy()
+        sz = x.shape[-2:]
+        a, g = to_nchw(self.act["last"], self.key, self.model), to_nchw(self.grad["last"], self.key, self.model)
+        grad_cam = self._norm(F.relu((g.mean((2, 3), keepdim=True) * a).sum(1, keepdim=True)), sz)
+        layer_cam = self._norm(F.relu((F.relu(g) * a).sum(1, keepdim=True)), sz)
+        if self.has_extra:
+            a2, g2 = (to_nchw(self.act["extra"], self.key, self.model),
+                      to_nchw(self.grad["extra"], self.key, self.model))
+            layer_cam = (layer_cam + self._norm(F.relu((F.relu(g2) * a2).sum(1, keepdim=True)), sz)) / 2
+            layer_cam = layer_cam / layer_cam.flatten(1).max(1).values.clamp_min(1e-8)[:, None, None]
+        return (grad_cam.detach().cpu().numpy(), layer_cam.detach().cpu().numpy(), pred.cpu().numpy(),
+                logits.softmax(1).max(1).values.detach().cpu().numpy())
+
+    def __call__(self, x: torch.Tensor):
+        gc, _, pred, conf = self.both(x)
+        return gc, pred, conf
+
+
+@torch.no_grad()
+def deletion_auc(model, x: torch.Tensor, pred: np.ndarray, sal: np.ndarray, steps: int = 10) -> np.ndarray:
+    """Area under the predicted-class probability curve as the top-salient pixels are removed."""
+    b, _, h, w = x.shape
+    order = torch.from_numpy(np.ascontiguousarray(sal.reshape(b, -1))).float().to(x.device)
+    rank = order.argsort(1, descending=True).argsort(1)          # 0 = most salient
+    p = torch.as_tensor(pred, device=x.device)[:, None]
+    probs = []
+    for k in range(steps + 1):
+        keep = (rank >= round(k / steps * h * w)).float().view(b, 1, h, w)
+        probs.append(model(x * keep).softmax(1).gather(1, p)[:, 0])
+    pr = torch.stack(probs, 1).cpu().numpy()
+    return np.trapezoid(pr, dx=1 / steps, axis=1) if hasattr(np, "trapezoid") else np.trapz(pr, dx=1 / steps, axis=1)
 
 
 def _geometry(img: Image.Image, tf, nearest: bool = False) -> Image.Image:
@@ -130,8 +187,11 @@ def _square_mask(mask: np.ndarray, tf, size: int) -> np.ndarray:
     return np.asarray(m) > 127
 
 
-def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int = 16):
-    """CAMs for every test image; returns (per-image table, {image_id: cam}) ."""
+def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int = 16, faithfulness: bool = True):
+    """Grad-CAM and LayerCAM for every test image.
+
+    Returns (per-image table, {image_id: Grad-CAM}, {image_id: LayerCAM}).
+    """
     model, dcfg = load_run(ckpt, device)
     size = dcfg["input_size"][-1]
     key = ckpt.parent.parent.name
@@ -140,25 +200,37 @@ def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int
         layer = dict(model.named_modules())[lname]
     else:
         layer, lname = target_layer(model, size, device)
-    cam = GradCAM(model, layer, key)
+    named = dict(model.named_modules())
+    cam = GradCAM(model, layer, key, named.get(LAYERCAM_EXTRA.get(key, ""), None) if key in LAYERCAM_EXTRA else None)
     tf = eval_transform(dcfg)
-    rows, maps = [], {}
+    rng = np.random.default_rng(0)
+    rows, maps_g, maps_l = [], {}, {}
     for s in range(0, len(test), batch):
         g = test.iloc[s:s + batch]
         imgs = [Image.open(Path(image_root) / p).convert("RGB") for p in g.clean_path]
         x = torch.stack([tf(i) for i in imgs]).to(device)
-        cams, pred, conf = cam(x)
+        gcam, lcam, pred, conf = cam.both(x)
+        if faithfulness:
+            rand = rng.random(gcam.shape).astype(np.float32)
+            dels = {n: deletion_auc(model, x, pred, m) for n, m in
+                    (("gradcam", gcam), ("layercam", lcam), ("random", rand))}
         for k, r in enumerate(g.itertuples()):
             mf = Path(mask_dir) / f"{r.image_id}.png"
             row = {"image_id": r.image_id, "label": r.label, "pred": CLASSES[pred[k]], "conf": float(conf[k])}
             if mf.exists():
                 m = _square_mask(np.asarray(Image.open(mf)) > 127, tf, size)
                 row["plant_frac"] = float(m.mean())
-                row["energy_on_plant"] = float(cams[k][m].sum() / max(cams[k].sum(), 1e-8)) if m.any() else np.nan
+                for n, c in (("energy_on_plant", gcam[k]), ("energy_on_plant_layercam", lcam[k])):
+                    row[n] = float(c[m].sum() / max(c.sum(), 1e-8)) if m.any() else np.nan
+            if faithfulness:
+                for n, v in dels.items():
+                    row[f"deletion_auc_{n}"] = float(v[k])
             rows.append(row)
-            maps[r.image_id] = cams[k].astype(np.float16)
+            maps_g[r.image_id] = gcam[k].astype(np.float16)
+            maps_l[r.image_id] = lcam[k].astype(np.float16)
     del model
-    return pd.DataFrame(rows).assign(model=key, layer=lname), maps
+    return (pd.DataFrame(rows).assign(model=key, layer=lname, layercam_extra=LAYERCAM_EXTRA.get(key, "")),
+            maps_g, maps_l)
 
 
 def overlay(img: Image.Image, cam: np.ndarray, tf, size: int, alpha: float = 0.45) -> Image.Image:
