@@ -1,0 +1,14 @@
+model,training,area,gc,lc,gc_ratio,lc_ratio,lc_pct_above
+convnext_tiny,original,0.402,0.713,0.684,1.758,1.683,94.068
+custom_cnn,background-free,0.402,0.633,0.595,1.489,1.412,92.203
+custom_cnn,original,0.402,0.602,0.558,1.425,1.329,87.119
+dinov2_small,original,0.326,0.503,0.638,1.451,2.047,95.593
+efficientnet_b0,original,0.402,0.421,0.491,1.061,1.294,66.949
+efficientnetv2_b0,original,0.402,0.453,0.51,1.082,1.385,70.169
+mobilenetv2,original,0.402,0.623,0.598,1.588,1.542,89.661
+mobilenetv3_large,background-free,0.402,0.424,0.44,1.046,1.2,60.339
+mobilenetv3_large,original,0.402,0.448,0.469,1.105,1.324,68.644
+resnet50v2,original,0.353,0.68,0.65,1.958,1.897,98.814
+swin_tiny,original,0.384,0.614,0.552,1.651,1.506,97.627
+vgg16,background-free,0.402,0.413,0.427,1.021,1.068,58.475
+vgg16,original,0.402,0.415,0.39,1.023,0.97,46.441

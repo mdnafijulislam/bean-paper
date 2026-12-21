@@ -35,3 +35,31 @@ Plant area differs between models because each model's eval crop differs (crop_p
 
   The original models were already looking mainly at the plant.
 - **Accuracy in this run matches the earlier results** (98.98–100%). The background-free Custom CNN scores 95.6% on raw photos, consistent with notebook 06.
+
+# LayerCAM (notebook 07, run after PR 21)
+
+LayerCAM (Jiang et al., IEEE TIP 2021) on the same 590 test photos. The last layer is fused with one stage earlier (`LAYERCAM_EXTRA` in `src/beanpaper/gradcam.py`); DINOv2 uses its single token layer. Source: `gradcam_vs_layercam_ratio.csv` (median ratio of energy on plant to plant area) and `layercam_energy_per_class.csv`.
+
+| Model (training) | Grad-CAM ratio | LayerCAM ratio | LayerCAM % of images above area |
+|---|---|---|---|
+| DINOv2 ViT-S/14 | 1.45 | 2.05 | 95.6 |
+| ResNet50V2 | 1.96 | 1.90 | 98.8 |
+| ConvNeXt-T | 1.76 | 1.68 | 94.1 |
+| MobileNetV2 | 1.59 | 1.54 | 89.7 |
+| Swin-T | 1.65 | 1.51 | 97.6 |
+| Custom CNN (background-free) | 1.49 | 1.41 | 92.2 |
+| EfficientNetV2-B0 | 1.08 | 1.39 | 70.2 |
+| Custom CNN | 1.43 | 1.33 | 87.1 |
+| MobileNetV3-L | 1.11 | 1.32 | 68.6 |
+| EfficientNet-B0 | 1.06 | 1.29 | 66.9 |
+| MobileNetV3-L (background-free) | 1.05 | 1.20 | 60.3 |
+| VGG16 (background-free) | 1.02 | 1.07 | 58.5 |
+| VGG16 | 1.02 | 0.97 | 46.4 |
+
+## Findings
+- **LayerCAM localises the EfficientNets and MobileNetV3-L** (ratio 1.06–1.11 with Grad-CAM, 1.29–1.39 with LayerCAM). Their diffuse Grad-CAM maps were a limitation of the method, as expected for deep compound-scaled networks.
+- **DINOv2 sharpens most** (1.45 → 2.05).
+- **VGG16 stays diffuse** with both methods (0.97–1.07). Its accuracy and its stress/background-free results are unchanged, so this is reported as a limitation of post-hoc saliency for VGG16, not as background use.
+
+## Faithfulness (deletion AUC): rerun pending
+The first run used a per-pixel random map as the reference. Removing scattered random pixels destroys the image faster than removing any contiguous region, so that reference is unfair and its numbers are not used. The reference is now a smooth random map (7×7 noise, bilinear up-sampled), which removes blobs like a real saliency map. `faithfulness_deletion.csv` will be added from the rerun. In the first run LayerCAM already had a lower (better) deletion AUC than Grad-CAM in 12 of 13 runs (Swin-T was the exception).

@@ -16,8 +16,8 @@ LAYERCAM_EXTRA), which gives sharper, better-localised maps on architectures whe
 Faithfulness: the deletion metric (Petsiuk et al., BMVC 2018, RISE). The most
 salient pixels are removed (set to the normalised mean, i.e. 0) in 10% steps
 and the probability of the predicted class is tracked; the area under that
-curve is lower when the map points at what the model really uses. A random map
-is the reference.
+curve is lower when the map points at what the model really uses. A smooth random
+map (7x7 noise up-sampled) is the reference, so both remove contiguous regions.
 
 Quantitative check: the share of positive CAM energy that falls on the plant
 (IS-Net mask), i.e. the energy-based pointing game of Score-CAM (Wang et al.,
@@ -211,7 +211,11 @@ def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int
         x = torch.stack([tf(i) for i in imgs]).to(device)
         gcam, lcam, pred, conf = cam.both(x)
         if faithfulness:
-            rand = rng.random(gcam.shape).astype(np.float32)
+            # Smooth random map (7x7 noise, bilinear up-sampled): removes contiguous blobs like a real
+            # saliency map does. A per-pixel random map would scatter removed pixels over the whole
+            # image, which destroys it far faster than any blob removal and is not a fair reference.
+            r7 = torch.from_numpy(rng.random((len(g), 1, 7, 7)).astype(np.float32))
+            rand = F.interpolate(r7, size=gcam.shape[-2:], mode="bilinear", align_corners=False)[:, 0].numpy()
             dels = {n: deletion_auc(model, x, pred, m) for n, m in
                     (("gradcam", gcam), ("layercam", lcam), ("random", rand))}
         for k, r in enumerate(g.itertuples()):

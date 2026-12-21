@@ -97,12 +97,12 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 - [ ] **Ratio table.** Energy on plant ÷ plant area: 1.43–1.96 for ResNet50V2, ConvNeXt-T, Swin-T, MobileNetV2, DINOv2 and Custom CNN; 1.02–1.11 (diffuse) for VGG16, the EfficientNets and MobileNetV3-L.
 - [ ] **Paired Wilcoxon, original vs background-free.** Change is ≤0.03 for all three models.
 - [ ] **Limitation.** Grad-CAM is coarse and diffuse for VGG16 and the EfficientNets, and VGG16 shows a border pattern. State this, with the bug-fixed layer list (post-activation maps).
-- [ ] **LayerCAM** (Jiang et al. 2021), last layer fused with one stage earlier: sharper maps for all 10 models plus the 3 background-free ones. Report energy on plant (per class) and both figures (`fig_layercam_*.pdf`). If LayerCAM localises VGG16 and the EfficientNets well, drop the limitation above.
-- [ ] **Faithfulness (deletion AUC, Petsiuk et al. 2018).** Grad-CAM vs LayerCAM vs a random map per model, with Wilcoxon p-values (`faithfulness_deletion.csv`).
+- [ ] **LayerCAM** (Jiang et al. 2021), last layer fused with one stage earlier, all 13 runs. Report energy on plant (per class) and both figures (`fig_layercam_*.pdf`). Result: EfficientNet-B0 1.06→1.29, EfficientNetV2-B0 1.08→1.39, MobileNetV3-L 1.11→1.32, DINOv2 1.45→2.05; VGG16 stays diffuse (0.97). Keep the limitation for VGG16 only.
+- [ ] **Faithfulness (deletion AUC, Petsiuk et al. 2018).** Grad-CAM vs LayerCAM vs a smooth random map (7×7 noise up-sampled) per model, with Wilcoxon p-values (`faithfulness_deletion.csv`, from the notebook 07 rerun). Explain in Methods why a per-pixel random map is not a fair reference.
 
 ## 9. Still to run (add results here when done)
 - [ ] Public benchmark (notebook 04): iBean plus a Bangladesh bean dataset, naive vs grouped split.
-- [ ] Grouped 5-fold cross-validation, **all 10 models** (notebooks 08a/08b): all 4,122 images, the same 20 group folds as the main split; each fold 20% test / 15% val / 65% train; original settings, seed 42. Report mean ± SD (and min) over folds per model; per-fold table in supplementary.
+- [x] Grouped 5-fold cross-validation, **all 10 models** (notebooks 08a/08b, results in `data/results/cv/`): all 4,122 images, the same 20 group folds as the main split; each fold 20% test / 15% val / 65% train (795–844 test images per fold); original settings, seed 42. Test accuracy mean ± SD: ConvNeXt-T 99.85 ± 0.13, VGG16 99.76 ± 0.01, Swin-T 99.73 ± 0.23, MobileNetV3-L 99.71 ± 0.14, ResNet50V2 99.66 ± 0.30, EfficientNetV2-B0 99.66 ± 0.13, EfficientNet-B0 99.56 ± 0.30, DINOv2 99.21 ± 0.54, MobileNetV2 99.20 ± 0.46, Custom CNN 98.12 ± 1.03 (min 96.70). Paper: main CV table (mean ± SD, min; accuracy, macro-F1, MCC from `cv_summary.csv`), per-fold table in supplementary (`cv_per_fold_accuracy.csv`). Point: the single-split ranking holds; only the Custom CNN varies across folds.
 - [ ] Date-held-out test (optional).
 - [ ] Web app (MobileNetV3-L): deployment section, latency from `table_compute.csv`.
 
