@@ -88,12 +88,15 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 - [ ] **Robustness of the background-free models.** Source: `stress_summary.csv`, `fig_stress_nobg.pdf`.
 - [ ] **Example sheet.** `nobg_examples.png` (supplementary).
 
-## 8. Grad-CAM (Results; `data/results/gradcam/` once run)
+## 8. Grad-CAM (Results; `data/results/gradcam/`, see its README for numbers)
 - [ ] **Setup.** All 10 models (original), plus VGG16, MobileNetV3-L and Custom CNN trained background-free. Seed 42, all 590 test photos.
   - Layers: CNNs use the last spatial map; Swin-T the final 7×7 stage.
   - DINOv2 uses the last-block input (norm1), with patch tokens arranged as a 16×16 grid.
 - [ ] **Energy on plant** vs plant area, overall and per class, for each model.
 - [ ] **Figures.** `fig_gradcam_all_models.pdf` (10 models) and `fig_gradcam_original_vs_nobg.pdf` (3 pairs).
+- [ ] **Ratio table.** Energy on plant ÷ plant area: 1.43–1.96 for ResNet50V2, ConvNeXt-T, Swin-T, MobileNetV2, DINOv2 and Custom CNN; 1.02–1.11 (diffuse) for VGG16, the EfficientNets and MobileNetV3-L.
+- [ ] **Paired Wilcoxon, original vs background-free.** Change is ≤0.03 for all three models.
+- [ ] **Limitation.** Grad-CAM is coarse and diffuse for VGG16 and the EfficientNets, and VGG16 shows a border pattern. State this, with the bug-fixed layer list (post-activation maps).
 
 ## 9. Still to run (add results here when done)
 - [ ] Public benchmark (notebook 04): iBean plus a Bangladesh bean dataset, naive vs grouped split.
