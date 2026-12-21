@@ -31,9 +31,14 @@ from .stress import load_run
 MODELS = list(ZOO)                                         # all 10 (original training)
 NOBG_MODELS = ["vgg16", "mobilenetv3_large", "custom_cnn"]  # also trained background-free (notebook 06)
 
-# Last spatial feature map per model (None = last Conv2d with output >= 7x7).
-TARGETS = {"custom_cnn": None, "vgg16": None, "mobilenetv2": "conv_head", "efficientnet_b0": "conv_head",
-           "efficientnetv2_b0": "conv_head", "mobilenetv3_large": "blocks.6", "resnet50v2": "norm",
+# Last spatial feature map per model, taken AFTER its activation (Grad-CAM needs the
+# non-negative feature maps; a pre-activation conv output is dominated by negative
+# values and gives near-empty maps). None = last Conv2d with output >= 7x7.
+TARGETS = {"custom_cnn": "features.14",        # ReLU after the last conv (28x28)
+           "vgg16": "features.29",             # ReLU after conv5_3 (14x14)
+           "mobilenetv2": "bn2", "efficientnet_b0": "bn2", "efficientnetv2_b0": "bn2",  # BN+act after conv_head
+           "mobilenetv3_large": "blocks.6",    # last block output (BN+act), before global pooling
+           "resnet50v2": "norm",               # final BN+ReLU (pre-activation ResNet)
            "convnext_tiny": "stages.3", "swin_tiny": "norm", "dinov2_small": "blocks.11.norm1"}
 
 
