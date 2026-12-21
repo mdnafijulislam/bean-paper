@@ -1,0 +1,111 @@
+# Paper checklist: every experiment and result that must be reported
+
+Rule: **every** item below goes into the paper (main text, table, figure or supplementary). When writing, tick each box and note where it went (section, table or figure number). Numbers are copied from the repo files named here, never retyped from memory.
+Status: `[ ]` not yet written · `[x]` in the paper (add the location).
+
+## 1. Dataset and provenance (Methods: Dataset)
+- [ ] **Classes and sources.** 10 classes; 4,154 files.
+  - The authors' own phone photos are JPG, including Bean Yellow Mosaic and the JPGs in Bean Healthy.
+  - Public images (Mojumdar et al., Mendeley 3km9d246z2) include Bacterial Pathogen.
+  - Bean_Healthy mixes both sources.
+  - Source: `data/audit/audit_report.json`.
+- [ ] **Capture dates** from the file names, Feb 2026. Source: `phone_dates_per_class.csv`.
+- [ ] **Gourd** is bottle gourd (lau), *Lagenaria siceraria*. The plant part (leaf, pod or fruit) is given per class.
+- [ ] **Bacterial Pathogen** is written as "as labelled in the source dataset" until the disease is confirmed by Mojumdar. Do not write "pod blight".
+- [ ] **Mendeley V3** has corrected sources (V2 swapped Bean Yellow Mosaic and Bacterial Pathogen). Cite the V3 DOI.
+
+## 2. Audit, deduplication and leak-free split (Methods + Results)
+- [ ] **Duplicate removal.** 32 exact duplicates (same class) dropped, leaving 4,122 images.
+- [ ] **Near-duplicate grouping.**
+  - Hashes: MD5, pHash (≤6), dHash (≤8).
+  - Colour distance (≤10) on plant pixels only.
+  - Photo bursts within 3 s.
+  - Union-find gives 2,970 groups (largest 17), with 0 cross-class near-duplicates.
+  - Report 2,586 near-duplicate pairs.
+- [ ] **Split.** StratifiedGroupKFold 70/15/15: train 2,916, val 616, test 590. Every class has 12–18% of its images in test. Frozen manifest md5 `1561db6476f2aaaad3ae6b75dbaf1b5a`.
+- [ ] **Confound test.** Border-only predicts the source at 0.96 balanced accuracy and the class at 0.59. Source: `confound_tests.csv`.
+- [ ] **Standardisation.** EXIF orientation, 768 px at 4:5, JPEG q95, EXIF removed. Raw images are kept unchanged.
+
+## 3. Image quality (Methods/Results; justifies no denoising)
+- [ ] **Noise.** Immerkær noise σ: median 0.38 for phone images, 1.81 for public images.
+- [ ] **Sharpness** (Laplacian variance). The 15 noisy images are flagged. The "blurry" flags are smooth gourd surfaces, not real blur. Source: `quality_*.csv`, `quality_report.json`.
+- [ ] **Source cue.** Public images are sharper but noisier, which is a possible source cue. Link this to §6.
+- [ ] **No denoising**, justified by the measured σ together with the robustness test in §6.
+
+## 4. Training protocol (Methods)
+- [ ] **Models.** 10: VGG16, ResNet50V2, MobileNetV2, MobileNetV3-L, EfficientNet-B0, EfficientNetV2-B0, ConvNeXt-T, Swin-T, DINOv2 ViT-S/14, Custom CNN. Justify each from published literature only.
+- [ ] **Schedule.** Two-stage fine-tuning (head, then full); the Custom CNN is trained from scratch.
+- [ ] **Loss and model selection.** Class-weighted CE with label smoothing 0.1; best epoch by val macro-F1; no oversampling or GAN.
+- [ ] **LR grid** {1e-5, 3e-5, 1e-4} chosen on val (seed 42). Picked: 1e-4, except Swin, Custom CNN and DINOv2 at 3e-5.
+- [ ] **Augmentation**, train only and on the fly:
+  - RandomResizedCrop 0.7–1.0;
+  - horizontal and vertical flips;
+  - rotation ±20° with white fill;
+  - ColorJitter (0.2, 0.2, 0.1).
+- [ ] **Seeds and stack.** Seeds 42, 123 and 2025. Kaggle T4, PyTorch, timm 1.0.30. Configs: `data/results/run_configs/`.
+- [ ] **Compute.** Params, GMACs, CPU ms, GPU img/s, training minutes. Source: `table_compute.csv`.
+
+## 5. Main results (Results)
+- [ ] **Main table.** Test accuracy, macro-F1 and MCC, mean ± SD over 3 seeds. Source: `table_main_formatted.csv`. Range 99.38–100%.
+- [ ] **Bootstrap 95% CI.** Source: `bootstrap_ci_test.csv`.
+- [ ] **McNemar.** Holm-corrected; all p = 1.0, so there are no significant differences. Source: `mcnemar_*.csv`.
+- [ ] **Paired macro-F1 differences** with bootstrap CI. Source: `paired_diff_ci_macro_f1.csv`.
+- [ ] **Before vs after fine-tuning.** Macro-F1 gain of 2–17 points. Source: `table_before_after_finetune.csv`.
+- [ ] **The Custom CNN reaches 99.9%.** State plainly: the clean test set is easy, so clean accuracy alone cannot rank models. This motivates §6–§8.
+
+## 6. Stress tests: background and robustness (Results; `data/results/stress/`)
+- [ ] **Setup.** All 30 checkpoints on 590 test images × 25 variants.
+  - Segmenter: IS-Net general-use, never trained on this data.
+  - Background variants skip images whose mask is under 2%: 12 test images.
+  - Sanity check: max 0.34 pp difference from the training-time accuracy.
+- [ ] **Plant on white / grey.** 95.6–98.0% (Custom CNN 87.6% on white, 27.8% on grey).
+- [ ] **Background only.** 28.7–40.6%, against chance 10%.
+  - Per class: Gourd_Blossom_Rot (blue backdrop) 64%, Gourd_Healthy 68%, Gourd_Gray_Mold 52%.
+  - Public images have a white backdrop, so their background-only image is blank.
+  - Source: `stress_background_per_class.csv`.
+- [ ] **Border only.** About 48–54% for Swin-T, DINOv2, ConvNeXt-T and ResNet50V2; others are lower.
+- [ ] **Mask-check figure and its limitation.** `mask_check.png`. On close-ups, the segmenter can keep only the lesion. Gray Mold is affected.
+- [ ] **Robustness.**
+  - Noise σ 5–40, blur 1–8 px, brightness ×0.4–1.6, contrast ×0.4–0.8, JPEG q 50–10.
+  - Pretrained models lose under 1 point at realistic levels.
+  - DINOv2 is the most robust (noise 40: 99.2%; blur 8: 98.2%).
+  - MobileNetV3-L drops at noise 40 (37%).
+  - The Custom CNN is brittle (brightness ×0.4: 41.6%; blur 8: 40.0%).
+  - Figure: `fig_stress.pdf`.
+
+## 7. Background-free control (Results; `data/results/nobg/`)
+- [ ] **Setup.**
+  - Plant-on-white copies of all images.
+  - **92 images dropped** (mask under 2%), listed per class and split in `dropped_images.csv`, leaving 4,030. Test has 578.
+  - Classes affected: mostly Gourd_Healthy_Leaf (41) and Gourd_Downy_Mildew (26).
+  - VGG16, MobileNetV3-L and Custom CNN × 3 seeds, with the exact original settings.
+- [ ] **Clean test (plant-only).** VGG16 99.13 ± 0.17, MobileNetV3-L 99.19 ± 0.10, Custom CNN 99.42 ± 0.20. Source: `nobg_runs.csv`.
+- [ ] **Raw photos with background.** VGG16 99.4, MobileNetV3-L 99.0, Custom CNN 95.3.
+- [ ] **Background only falls** from about 30% to about 19%.
+  - The remainder is a default guess: 74% of predictions are Gourd_Healthy_Leaf.
+  - Lesion-only masks on Gray Mold and Downy Mildew close-ups add a little.
+  - Source: `original_vs_nobg.csv`, `nobg_background_per_class.csv`.
+- [ ] **Robustness of the background-free models.** Source: `stress_summary.csv`, `fig_stress_nobg.pdf`.
+- [ ] **Example sheet.** `nobg_examples.png` (supplementary).
+
+## 8. Grad-CAM (Results; `data/results/gradcam/` once run)
+- [ ] **Setup.** VGG16, MobileNetV3-L and Custom CNN, original vs background-free, seed 42, all 590 test photos. Layer: the last conv with at least 7×7 output.
+- [ ] **Energy on plant** vs plant area, overall and per class.
+- [ ] **Figure.** One photo per class (`fig_gradcam.pdf`).
+
+## 9. Still to run (add results here when done)
+- [ ] Public benchmark (notebook 04): iBean plus a Bangladesh bean dataset, naive vs grouped split.
+- [ ] Date-held-out test (optional).
+- [ ] Web app (MobileNetV3-L): deployment section, latency from `table_compute.csv`.
+
+## 10. Limitations (Discussion), to be stated honestly
+- [ ] The test set is easy: clean accuracy is near the ceiling.
+- [ ] Background and acquisition cues exist (§6). They are reduced, not fully removed (§7).
+- [ ] The segmenter fails on close-ups: 92 dropped images, and Gray Mold masks keep only the lesion.
+- [ ] Sources differ in sharpness and noise (§3).
+- [ ] Single region and season (Feb 2026); no field test across seasons.
+- [ ] The Bacterial Pathogen disease name is unconfirmed.
+
+## 11. Reproducibility (Data/Code availability)
+- [ ] Repo with split manifest md5, run configs, all result CSVs and notebooks 01–07.
+- [ ] Mendeley V3 DOI, Kaggle notebooks, and the IS-Net model URL with md5.
