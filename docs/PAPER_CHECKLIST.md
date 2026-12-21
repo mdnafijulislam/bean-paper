@@ -97,6 +97,8 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 - [ ] **Ratio table.** Energy on plant ÷ plant area: 1.43–1.96 for ResNet50V2, ConvNeXt-T, Swin-T, MobileNetV2, DINOv2 and Custom CNN; 1.02–1.11 (diffuse) for VGG16, the EfficientNets and MobileNetV3-L.
 - [ ] **Paired Wilcoxon, original vs background-free.** Change is ≤0.03 for all three models.
 - [ ] **Limitation.** Grad-CAM is coarse and diffuse for VGG16 and the EfficientNets, and VGG16 shows a border pattern. State this, with the bug-fixed layer list (post-activation maps).
+- [ ] **LayerCAM** (Jiang et al. 2021), last layer fused with one stage earlier: sharper maps for all 10 models plus the 3 background-free ones. Report energy on plant (per class) and both figures (`fig_layercam_*.pdf`). If LayerCAM localises VGG16 and the EfficientNets well, drop the limitation above.
+- [ ] **Faithfulness (deletion AUC, Petsiuk et al. 2018).** Grad-CAM vs LayerCAM vs a random map per model, with Wilcoxon p-values (`faithfulness_deletion.csv`).
 
 ## 9. Still to run (add results here when done)
 - [ ] Public benchmark (notebook 04): iBean plus a Bangladesh bean dataset, naive vs grouped split.
