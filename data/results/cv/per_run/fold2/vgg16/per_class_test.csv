@@ -1,0 +1,11 @@
+class,precision,recall,f1,support
+Bacterial_Pathogen,1.0,1.0,1.0,75
+Bean_Halo_Blight,1.0,1.0,1.0,33
+Bean_Healthy,1.0,1.0,1.0,222
+Bean_No_Disease,1.0,1.0,1.0,85
+Bean_Yellow_Mosaic,1.0,1.0,1.0,86
+Gourd_Blossom_Rot,0.9672131147540983,1.0,0.9833333333333333,59
+Gourd_Downy_Mildew,1.0,1.0,1.0,82
+Gourd_Gray_Mold,1.0,1.0,1.0,76
+Gourd_Healthy,1.0,0.9333333333333333,0.9655172413793104,30
+Gourd_Healthy_Leaf,1.0,1.0,1.0,89

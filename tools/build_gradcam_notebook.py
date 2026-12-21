@@ -16,9 +16,13 @@ CNNs: last spatial feature map. Swin-T: final 7×7 stage. DINOv2: input of the l
 **LayerCAM** (Jiang et al., IEEE TIP 2021) from the same pass: every position weighted by its own positive gradient,
 which gives sharp maps where Grad-CAM is diffuse (VGG16, EfficientNets, MobileNetV3-L).
 
+**Score-CAM** (Wang et al., CVPR-W 2020), gradient-free: each channel of the same last-layer map masks the input and
+the predicted-class probability of the masked image is that channel's weight. It shows what the output really responds
+to, so it settles cases where the gradient maps are diffuse (VGG16). Run for every model.
+
 **Faithfulness (deletion metric, Petsiuk et al., BMVC 2018):** remove the most salient 10%, 20%, … of pixels and
-track the predicted-class probability; lower area = the map points at what the model really uses. A random map is
-the reference.
+track the predicted-class probability; lower area = the map points at what the model really uses. The reference is
+a smooth random map (7×7 noise up-sampled), which removes contiguous regions like a real map does.
 
 *Energy on plant* = share of the positive Grad-CAM energy that lies inside the plant mask (energy-based
 pointing game). Compare it with *plant area*: a map that ignored the image would score the plant's area fraction.
@@ -29,7 +33,7 @@ pointing game). Compare it with *plant area*: a map that ignored the image would
    * **Your Work → Notebooks**: the **data audit** notebook, the **model training** notebook and the
      **background-free** notebook (06).
    * **Your Work → Datasets**: **bean-ckpt-v2** and **bean-ckpt-v3** (older training checkpoints), exactly as for notebook 05.
-3. **Save Version → Save & Run All**. About 45-60 minutes. Output: `gradcam_outputs.zip`."""),
+3. **Save Version → Save & Run All**. About 2.5-3 hours (Score-CAM needs one forward pass per channel). Output: `gradcam_outputs.zip`."""),
 code("""import os, sys, subprocess, glob, time, shutil
 from pathlib import Path
 REPO = "https://github.com/mdnafijulislam/bean-paper.git"
@@ -62,23 +66,24 @@ else:                                   # fallback: make the test masks here (sa
     MASKS = Path("/kaggle/working/tmp_masks"); stress.make_masks(test, IMAGE_ROOT, MASKS)
 print("test images:", len(test), "| masks:", MASKS)
 OUT = Path("/kaggle/working/gradcam"); OUT.mkdir(parents=True, exist_ok=True)"""),
-md("## 1 · Grad-CAM for every test image"),
-code("""tables, maps, lmaps, tfs, sizes = [], {}, {}, {}, {}
+md("## 1 · Grad-CAM, LayerCAM and Score-CAM for every test image"),
+code("""tables, maps, lmaps, smaps, tfs, sizes = [], {}, {}, {}, {}, {}
 for key in need:
     t0 = time.time()
-    tab, mp, lmp = gradcam.run(RUNS[key], test, IMAGE_ROOT, MASKS, DEVICE)
-    tables.append(tab.assign(training=key[1])); maps[key] = mp; lmaps[key] = lmp
+    tab, mp, lmp, smp = gradcam.run(RUNS[key], test, IMAGE_ROOT, MASKS, DEVICE)
+    tables.append(tab.assign(training=key[1])); maps[key] = mp; lmaps[key] = lmp; smaps[key] = smp
     _, dcfg = load_run(RUNS[key], "cpu"); tfs[key] = eval_transform(dcfg); sizes[key] = dcfg["input_size"][-1]
     print(f"{key[0]:18s} {key[1]:16s} layer {tab.layer.iloc[0]:18s} acc {(tab.pred == tab.label).mean():.4f} "
-          f"| on plant: Grad-CAM {tab.energy_on_plant.mean():.3f}, LayerCAM {tab.energy_on_plant_layercam.mean():.3f} "
-          f"(area {tab.plant_frac.mean():.3f}) | deletion AUC G {tab.deletion_auc_gradcam.mean():.3f} "
-          f"L {tab.deletion_auc_layercam.mean():.3f} rand {tab.deletion_auc_random.mean():.3f} | {time.time()-t0:.0f}s")
+          f"| on plant: G {tab.energy_on_plant.mean():.3f}, L {tab.energy_on_plant_layercam.mean():.3f}, "
+          f"S {tab.energy_on_plant_scorecam.mean():.3f} (area {tab.plant_frac.mean():.3f}) | deletion AUC "
+          f"G {tab.deletion_auc_gradcam.mean():.3f} L {tab.deletion_auc_layercam.mean():.3f} "
+          f"S {tab.deletion_auc_scorecam.mean():.3f} rand {tab.deletion_auc_random.mean():.3f} | {time.time()-t0:.0f}s", flush=True)
 per_image = pd.concat(tables, ignore_index=True); per_image.to_csv(OUT / "gradcam_per_image.csv", index=False)"""),
 md("## 2 · Summary"),
 code("""from beanpaper.models import ZOO
 per_image["Model"] = per_image.model.map(lambda m: ZOO[m][1])
-cols = ["plant_frac", "energy_on_plant", "energy_on_plant_layercam",
-        "deletion_auc_gradcam", "deletion_auc_layercam", "deletion_auc_random"]
+cols = ["plant_frac", "energy_on_plant", "energy_on_plant_layercam", "energy_on_plant_scorecam",
+        "deletion_auc_gradcam", "deletion_auc_layercam", "deletion_auc_scorecam", "deletion_auc_random"]
 summ = per_image.groupby(["Model", "training"])[cols].agg(["mean", "std"]).round(3)
 summ.to_csv(OUT / "gradcam_summary.csv"); display(summ)
 cls = per_image.pivot_table(index="label", columns=["Model", "training"], values="energy_on_plant").round(2)
@@ -87,12 +92,22 @@ cls.to_csv(OUT / "gradcam_energy_per_class.csv"); display(cls)
 lcls = per_image.pivot_table(index="label", columns=["Model", "training"], values="energy_on_plant_layercam").round(2)
 lcls.insert(0, "plant_area", per_image.groupby("label").plant_frac.mean().round(2))
 lcls.to_csv(OUT / "layercam_energy_per_class.csv"); display(lcls)
+scls = per_image.pivot_table(index="label", columns=["Model", "training"], values="energy_on_plant_scorecam").round(2)
+scls.insert(0, "plant_area", per_image.groupby("label").plant_frac.mean().round(2))
+scls.to_csv(OUT / "scorecam_energy_per_class.csv"); display(scls)
+ratio = []
+for (mdl, tr), g in per_image.groupby(["Model", "training"]):
+    ratio.append({"Model": mdl, "training": tr, "plant_area": g.plant_frac.mean(),
+                  **{f"{n}_ratio_median": (g[c] / g.plant_frac).median() for n, c in
+                     (("gradcam", "energy_on_plant"), ("layercam", "energy_on_plant_layercam"), ("scorecam", "energy_on_plant_scorecam"))},
+                  **{f"{n}_pct_above_area": 100 * (g[c] > g.plant_frac).mean() for n, c in
+                     (("gradcam", "energy_on_plant"), ("layercam", "energy_on_plant_layercam"), ("scorecam", "energy_on_plant_scorecam"))}})
+ratio = pd.DataFrame(ratio).round(3); ratio.to_csv(OUT / "energy_ratio.csv", index=False); display(ratio)
 from scipy.stats import wilcoxon
 fa = []
 for (mdl, tr), g in per_image.groupby(["Model", "training"]):
-    fa.append({"Model": mdl, "training": tr, **{f"deletion_{m}": g[f"deletion_auc_{m}"].mean() for m in ("gradcam", "layercam", "random")},
-               "p_gradcam_vs_random": wilcoxon(g.deletion_auc_gradcam, g.deletion_auc_random).pvalue,
-               "p_layercam_vs_random": wilcoxon(g.deletion_auc_layercam, g.deletion_auc_random).pvalue})
+    fa.append({"Model": mdl, "training": tr, **{f"deletion_{m}": g[f"deletion_auc_{m}"].mean() for m in ("gradcam", "layercam", "scorecam", "random")},
+               **{f"p_{m}_vs_random": wilcoxon(g[f"deletion_auc_{m}"], g.deletion_auc_random).pvalue for m in ("gradcam", "layercam", "scorecam")}})
 fa = pd.DataFrame(fa).round(4); fa.to_csv(OUT / "faithfulness_deletion.csv", index=False); display(fa)"""),
 md("## 3 · Figures: one test photo per class (all 10 models; then original vs background-free)"),
 code("""m0 = per_image[per_image.training == "original"].groupby("image_id").plant_frac.first()
@@ -104,6 +119,9 @@ gradcam.figure(test, IMAGE_ROOT, maps, tfs, sizes, orig_cols, OUT / "fig_gradcam
 gradcam.figure(test, IMAGE_ROOT, maps, tfs, sizes, pair_cols, OUT / "fig_gradcam_original_vs_nobg", pick=pick)
 gradcam.figure(test, IMAGE_ROOT, lmaps, tfs, sizes, orig_cols, OUT / "fig_layercam_all_models", pick=pick)
 gradcam.figure(test, IMAGE_ROOT, lmaps, tfs, sizes, pair_cols, OUT / "fig_layercam_original_vs_nobg", pick=pick)
+gradcam.figure(test, IMAGE_ROOT, smaps, tfs, sizes, orig_cols, OUT / "fig_scorecam_all_models", pick=pick)
+gradcam.figure(test, IMAGE_ROOT, smaps, tfs, sizes, pair_cols, OUT / "fig_scorecam_original_vs_nobg", pick=pick)
+display(IPImage(str(OUT / "fig_scorecam_all_models.png"), width=1000))
 display(IPImage(str(OUT / "fig_layercam_all_models.png"), width=1000))
 display(IPImage(str(OUT / "fig_gradcam_all_models.png"), width=1000))
 display(IPImage(str(OUT / "fig_gradcam_original_vs_nobg.png"), width=900))"""),
