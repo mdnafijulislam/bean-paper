@@ -6,8 +6,12 @@ md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 cells = [
 md("""# 07 · Grad-CAM: where do the models look? (Kaggle)
 
-Grad-CAM maps for VGG16, MobileNetV3-L and the Custom CNN, each **as originally trained** and **trained
-background-free** (notebook 06), seed 42, on all 590 test photos (with their real background).
+Grad-CAM maps (predicted class, seed 42) on all 590 test photos, with their real background, for
+* **all 10 models as originally trained**, and
+* **VGG16, MobileNetV3-L and the Custom CNN trained background-free** (notebook 06).
+
+CNNs: last spatial feature map. Swin-T: final 7×7 stage. DINOv2: input of the last block, class token removed,
+16×16 patch tokens as a grid (standard ViT Grad-CAM). One method for all models keeps the maps comparable.
 
 *Energy on plant* = share of the positive Grad-CAM energy that lies inside the plant mask (energy-based
 pointing game). Compare it with *plant area*: a map that ignored the image would score the plant's area fraction.
@@ -17,8 +21,8 @@ pointing game). Compare it with *plant area*: a map that ignored the image would
 2. **Add Input**:
    * **Your Work → Notebooks**: the **data audit** notebook, the **model training** notebook and the
      **background-free** notebook (06).
-   * **Your Work → Datasets**: **bean-ckpt-v2** (it holds the MobileNetV3-L checkpoints).
-3. **Save Version → Save & Run All**. About 20-30 minutes. Output: `gradcam_outputs.zip`."""),
+   * **Your Work → Datasets**: **bean-ckpt-v2** and **bean-ckpt-v3** (older training checkpoints), exactly as for notebook 05.
+3. **Save Version → Save & Run All**. About 30-45 minutes. Output: `gradcam_outputs.zip`."""),
 code("""import os, sys, subprocess, glob, time, shutil
 from pathlib import Path
 REPO = "https://github.com/mdnafijulislam/bean-paper.git"
@@ -39,9 +43,9 @@ IMAGE_ROOT = Path(MANIFEST).parents[1] / "clean"
 test = load_manifest(MANIFEST).query("split == 'test'").reset_index(drop=True)
 RUNS = gradcam.find_runs("/kaggle/input", seed=42)
 for k, v in sorted(RUNS.items()): print(f"{k[0]:18s} {k[1]:16s} {v}")
-need = [(m, t) for m in gradcam.MODELS for t in ("original", "background-free")]
+need = [(m, "original") for m in gradcam.MODELS] + [(m, "background-free") for m in gradcam.NOBG_MODELS]
 missing = [k for k in need if k not in RUNS]
-assert not missing, f"missing checkpoints {missing}: add model training, background-free (06) and bean-ckpt-v2 as inputs"
+assert not missing, f"missing checkpoints {missing}: add model training, background-free (06), bean-ckpt-v2 and bean-ckpt-v3 as inputs"
 md_ = sorted(glob.glob("/kaggle/input/**/nobg/masks", recursive=True))
 if md_:
     MASKS = Path(md_[0])
@@ -70,12 +74,16 @@ summ.to_csv(OUT / "gradcam_summary.csv"); display(summ)
 cls = per_image.pivot_table(index="label", columns=["Model", "training"], values="energy_on_plant").round(2)
 cls.insert(0, "plant_area", per_image.groupby("label").plant_frac.mean().round(2))
 cls.to_csv(OUT / "gradcam_energy_per_class.csv"); display(cls)"""),
-md("## 3 · Figure: one test photo per class"),
+md("## 3 · Figures: one test photo per class (all 10 models; then original vs background-free)"),
 code("""m0 = per_image[per_image.training == "original"].groupby("image_id").plant_frac.first()
 t2 = test.assign(plant_frac=test.image_id.map(m0)).dropna(subset=["plant_frac"])
 pick = t2.loc[t2.groupby("label").apply(lambda g: (g.plant_frac - g.plant_frac.median()).abs().idxmin(), include_groups=False)]
-gradcam.figure(test, IMAGE_ROOT, maps, tfs, sizes, need, OUT / "fig_gradcam", pick=pick)
-display(IPImage(str(OUT / "fig_gradcam.png"), width=900))"""),
+orig_cols = [(m, "original") for m in gradcam.MODELS]
+pair_cols = [(m, t) for m in gradcam.NOBG_MODELS for t in ("original", "background-free")]
+gradcam.figure(test, IMAGE_ROOT, maps, tfs, sizes, orig_cols, OUT / "fig_gradcam_all_models", pick=pick)
+gradcam.figure(test, IMAGE_ROOT, maps, tfs, sizes, pair_cols, OUT / "fig_gradcam_original_vs_nobg", pick=pick)
+display(IPImage(str(OUT / "fig_gradcam_all_models.png"), width=1000))
+display(IPImage(str(OUT / "fig_gradcam_original_vs_nobg.png"), width=900))"""),
 md("""**Reading it**
 * Energy on plant well above plant area → the model looks at the plant (and its lesions), not the background.
 * Background-free models should score at least as high as the originals; a big gap means the original model
