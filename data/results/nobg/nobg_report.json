@@ -1,0 +1,18 @@
+{
+  "runs": 9,
+  "models": [
+    "vgg16",
+    "mobilenetv3_large",
+    "custom_cnn"
+  ],
+  "seeds": [
+    42,
+    123,
+    2025
+  ],
+  "kept_images": 4030,
+  "dropped_images": 92,
+  "min_fg": 0.02,
+  "segmenter": "isnet-general-use (onnxruntime)",
+  "smoke": false
+}
