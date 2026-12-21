@@ -89,9 +89,11 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 - [ ] **Example sheet.** `nobg_examples.png` (supplementary).
 
 ## 8. Grad-CAM (Results; `data/results/gradcam/` once run)
-- [ ] **Setup.** VGG16, MobileNetV3-L and Custom CNN, original vs background-free, seed 42, all 590 test photos. Layer: the last conv with at least 7×7 output.
-- [ ] **Energy on plant** vs plant area, overall and per class.
-- [ ] **Figure.** One photo per class (`fig_gradcam.pdf`).
+- [ ] **Setup.** All 10 models (original), plus VGG16, MobileNetV3-L and Custom CNN trained background-free. Seed 42, all 590 test photos.
+  - Layers: CNNs use the last spatial map; Swin-T the final 7×7 stage.
+  - DINOv2 uses the last-block input (norm1), with patch tokens arranged as a 16×16 grid.
+- [ ] **Energy on plant** vs plant area, overall and per class, for each model.
+- [ ] **Figures.** `fig_gradcam_all_models.pdf` (10 models) and `fig_gradcam_original_vs_nobg.pdf` (3 pairs).
 
 ## 9. Still to run (add results here when done)
 - [ ] Public benchmark (notebook 04): iBean plus a Bangladesh bean dataset, naive vs grouped split.
