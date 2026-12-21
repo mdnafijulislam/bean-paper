@@ -1,0 +1,90 @@
+"""Builds notebooks/07_gradcam.ipynb (GPU or CPU; no training)."""
+import nbformat as nbf
+from pathlib import Path
+
+md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
+cells = [
+md("""# 07 · Grad-CAM: where do the models look? (Kaggle)
+
+Grad-CAM maps for VGG16, MobileNetV3-L and the Custom CNN, each **as originally trained** and **trained
+background-free** (notebook 06), seed 42, on all 590 test photos (with their real background).
+
+*Energy on plant* = share of the positive Grad-CAM energy that lies inside the plant mask (energy-based
+pointing game). Compare it with *plant area*: a map that ignored the image would score the plant's area fraction.
+
+**Setup on Kaggle**
+1. Settings: **Accelerator → GPU T4 x2** (CPU also works, slower), **Internet → On**.
+2. **Add Input**:
+   * **Your Work → Notebooks**: the **data audit** notebook, the **model training** notebook and the
+     **background-free** notebook (06).
+   * **Your Work → Datasets**: **bean-ckpt-v2** (it holds the MobileNetV3-L checkpoints).
+3. **Save Version → Save & Run All**. About 20-30 minutes. Output: `gradcam_outputs.zip`."""),
+code("""import os, sys, subprocess, glob, time, shutil
+from pathlib import Path
+REPO = "https://github.com/mdnafijulislam/bean-paper.git"
+if not os.path.exists("bean-paper"):
+    subprocess.run(["git", "clone", "--depth", "1", REPO], check=True)
+sys.path.insert(0, "bean-paper/src")
+import torch, pandas as pd, numpy as np
+from beanpaper import gradcam
+from beanpaper.data import load_manifest, eval_transform
+from beanpaper.stress import load_run
+from IPython.display import Image as IPImage
+DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+print("device:", DEVICE)"""),
+code("""man = sorted(glob.glob("/kaggle/input/**/audit/split_manifest.csv", recursive=True))
+assert man, "Add the data audit notebook output as an input"
+MANIFEST = man[0]
+IMAGE_ROOT = Path(MANIFEST).parents[1] / "clean"
+test = load_manifest(MANIFEST).query("split == 'test'").reset_index(drop=True)
+RUNS = gradcam.find_runs("/kaggle/input", seed=42)
+for k, v in sorted(RUNS.items()): print(f"{k[0]:18s} {k[1]:16s} {v}")
+need = [(m, t) for m in gradcam.MODELS for t in ("original", "background-free")]
+missing = [k for k in need if k not in RUNS]
+assert not missing, f"missing checkpoints {missing}: add model training, background-free (06) and bean-ckpt-v2 as inputs"
+md_ = sorted(glob.glob("/kaggle/input/**/nobg/masks", recursive=True))
+if md_:
+    MASKS = Path(md_[0])
+else:                                   # fallback: make the test masks here (same segmenter as notebooks 05/06)
+    from beanpaper import pipsafe, stress
+    pipsafe.install("onnxruntime")
+    MASKS = Path("/kaggle/working/tmp_masks"); stress.make_masks(test, IMAGE_ROOT, MASKS)
+print("test images:", len(test), "| masks:", MASKS)
+OUT = Path("/kaggle/working/gradcam"); OUT.mkdir(parents=True, exist_ok=True)"""),
+md("## 1 · Grad-CAM for every test image"),
+code("""tables, maps, tfs, sizes = [], {}, {}, {}
+for key in need:
+    t0 = time.time()
+    tab, mp = gradcam.run(RUNS[key], test, IMAGE_ROOT, MASKS, DEVICE)
+    tables.append(tab.assign(training=key[1])); maps[key] = mp
+    _, dcfg = load_run(RUNS[key], "cpu"); tfs[key] = eval_transform(dcfg); sizes[key] = dcfg["input_size"][-1]
+    print(f"{key[0]:18s} {key[1]:16s} layer {tab.layer.iloc[0]:18s} acc {(tab.pred == tab.label).mean():.4f} "
+          f"| energy on plant {tab.energy_on_plant.mean():.3f} (plant area {tab.plant_frac.mean():.3f}) {time.time()-t0:.0f}s")
+per_image = pd.concat(tables, ignore_index=True); per_image.to_csv(OUT / "gradcam_per_image.csv", index=False)"""),
+md("## 2 · Summary"),
+code("""from beanpaper.models import ZOO
+per_image["Model"] = per_image.model.map(lambda m: ZOO[m][1])
+summ = (per_image.groupby(["Model", "training"])[["energy_on_plant", "plant_frac"]]
+        .agg(["mean", "std"]).round(3))
+summ.to_csv(OUT / "gradcam_summary.csv"); display(summ)
+cls = per_image.pivot_table(index="label", columns=["Model", "training"], values="energy_on_plant").round(2)
+cls.insert(0, "plant_area", per_image.groupby("label").plant_frac.mean().round(2))
+cls.to_csv(OUT / "gradcam_energy_per_class.csv"); display(cls)"""),
+md("## 3 · Figure: one test photo per class"),
+code("""m0 = per_image[per_image.training == "original"].groupby("image_id").plant_frac.first()
+t2 = test.assign(plant_frac=test.image_id.map(m0)).dropna(subset=["plant_frac"])
+pick = t2.loc[t2.groupby("label").apply(lambda g: (g.plant_frac - g.plant_frac.median()).abs().idxmin(), include_groups=False)]
+gradcam.figure(test, IMAGE_ROOT, maps, tfs, sizes, need, OUT / "fig_gradcam", pick=pick)
+display(IPImage(str(OUT / "fig_gradcam.png"), width=900))"""),
+md("""**Reading it**
+* Energy on plant well above plant area → the model looks at the plant (and its lesions), not the background.
+* Background-free models should score at least as high as the originals; a big gap means the original model
+  partly used the background."""),
+code("""shutil.make_archive("/kaggle/working/gradcam_outputs", "zip", OUT)
+shutil.rmtree("/kaggle/working/tmp_masks", ignore_errors=True)
+print("done")"""),
+]
+nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
+out = Path(__file__).resolve().parents[1] / "notebooks" / "07_gradcam.ipynb"
+nbf.write(nb, out)
+print("wrote", out)
