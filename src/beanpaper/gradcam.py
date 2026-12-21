@@ -1,8 +1,11 @@
-"""Grad-CAM for the CNNs, original vs background-free training.
+"""Grad-CAM for all 10 models (original training) and for the 3 background-free models.
 
-Grad-CAM (Selvaraju et al., ICCV 2017) on the last convolution whose output is
-still a spatial map (>= 7x7), found automatically, so the same code serves
-timm models and the Custom CNN. The map is for the predicted class.
+Grad-CAM (Selvaraju et al., ICCV 2017) for the predicted class, on the last
+spatial feature map of each network (see TARGETS). For the transformers the
+same method is applied to the token map: Swin-T's final (7x7) stage and
+DINOv2's last block input (norm1; the final patch tokens do not reach the class-token head) with the class token removed and the 16x16 patch tokens
+reshaped to a grid, as is standard for ViT Grad-CAM (Chefer et al., CVPR 2021
+discuss alternatives). One method for every model keeps the maps comparable.
 
 Quantitative check: the share of positive CAM energy that falls on the plant
 (IS-Net mask), i.e. the energy-based pointing game of Score-CAM (Wang et al.,
@@ -25,7 +28,24 @@ from .data import eval_transform
 from .models import ZOO
 from .stress import load_run
 
-MODELS = ["vgg16", "mobilenetv3_large", "custom_cnn"]
+MODELS = list(ZOO)                                         # all 10 (original training)
+NOBG_MODELS = ["vgg16", "mobilenetv3_large", "custom_cnn"]  # also trained background-free (notebook 06)
+
+# Last spatial feature map per model (None = last Conv2d with output >= 7x7).
+TARGETS = {"custom_cnn": None, "vgg16": None, "mobilenetv2": "conv_head", "efficientnet_b0": "conv_head",
+           "efficientnetv2_b0": "conv_head", "mobilenetv3_large": "blocks.6", "resnet50v2": "norm",
+           "convnext_tiny": "stages.3", "swin_tiny": "norm", "dinov2_small": "blocks.11.norm1"}
+
+
+def to_nchw(t: torch.Tensor, key: str, model) -> torch.Tensor:
+    """Feature map as (B, C, H, W): Swin is NHWC, ViT is (B, tokens, C)."""
+    if t.dim() == 3:
+        t = t[:, getattr(model, "num_prefix_tokens", 1):]
+        n = int(round(t.shape[1] ** 0.5))
+        return t.reshape(t.shape[0], n, n, t.shape[2]).permute(0, 3, 1, 2)
+    if key == "swin_tiny":
+        return t.permute(0, 3, 1, 2)
+    return t
 
 
 def find_runs(base="/kaggle/input", seed: int = 42, models=MODELS) -> dict:
@@ -34,9 +54,9 @@ def find_runs(base="/kaggle/input", seed: int = 42, models=MODELS) -> dict:
     for p in sorted(glob.glob(f"{base}/**/runs/*/seed{seed}/best.pt", recursive=True)):
         f = Path(p)
         m = f.parent.parent.name
-        if m not in models:
-            continue
         kind = "background-free" if "nobg" in f.parts else "original"
+        if m not in models or (kind == "background-free" and m not in NOBG_MODELS):
+            continue
         out.setdefault((m, kind), f)
     return out
 
@@ -57,21 +77,25 @@ def target_layer(model: torch.nn.Module, img_size: int, device) -> torch.nn.Modu
 
 
 class GradCAM:
-    def __init__(self, model, layer):
-        self.model, self.act, self.grad = model, None, None
-        for m in model.modules():            # in-place ops break backward hooks
+    def __init__(self, model, layer, key: str):
+        self.model, self.key, self.act, self.grad = model, key, None, None
+        for m in model.modules():            # in-place ops break gradient hooks
             if hasattr(m, "inplace"):
                 m.inplace = False
-        layer.register_forward_hook(lambda m, i, o: setattr(self, "act", o))
-        layer.register_full_backward_hook(lambda m, gi, go: setattr(self, "grad", go[0]))
+        layer.register_forward_hook(self._fwd)
+
+    def _fwd(self, m, i, o):
+        self.act = o
+        o.register_hook(lambda g: setattr(self, "grad", g))
 
     def __call__(self, x: torch.Tensor):
         self.model.zero_grad(set_to_none=True)
         logits = self.model(x)
         pred = logits.argmax(1)
         logits.gather(1, pred[:, None]).sum().backward()
-        w = self.grad.mean((2, 3), keepdim=True)
-        cam = F.relu((w * self.act).sum(1, keepdim=True))
+        a, g = to_nchw(self.act, self.key, self.model), to_nchw(self.grad, self.key, self.model)
+        w = g.mean((2, 3), keepdim=True)
+        cam = F.relu((w * a).sum(1, keepdim=True))
         cam = F.interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[:, 0]
         cam = cam / cam.flatten(1).max(1).values.clamp_min(1e-8)[:, None, None]
         return cam.detach().cpu().numpy(), pred.cpu().numpy(), logits.softmax(1).max(1).values.detach().cpu().numpy()
@@ -105,8 +129,13 @@ def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int
     """CAMs for every test image; returns (per-image table, {image_id: cam}) ."""
     model, dcfg = load_run(ckpt, device)
     size = dcfg["input_size"][-1]
-    layer, lname = target_layer(model, size, device)
-    cam = GradCAM(model, layer)
+    key = ckpt.parent.parent.name
+    if TARGETS.get(key):
+        lname = TARGETS[key]
+        layer = dict(model.named_modules())[lname]
+    else:
+        layer, lname = target_layer(model, size, device)
+    cam = GradCAM(model, layer, key)
     tf = eval_transform(dcfg)
     rows, maps = [], {}
     for s in range(0, len(test), batch):
@@ -123,7 +152,6 @@ def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int
                 row["energy_on_plant"] = float(cams[k][m].sum() / max(cams[k].sum(), 1e-8)) if m.any() else np.nan
             rows.append(row)
             maps[r.image_id] = cams[k].astype(np.float16)
-    key = ckpt.parent.parent.name
     del model
     return pd.DataFrame(rows).assign(model=key, layer=lname), maps
 
@@ -157,8 +185,17 @@ def figure(test, image_root, maps: dict, tfs: dict, sizes: dict, columns: list, 
         axes[i, 0].set_ylabel(r.label.replace("_", " "), fontsize=5, rotation=0, ha="right", va="center")
         for j, k in enumerate(columns, 1):
             axes[i, j].imshow(overlay(img, maps[k][r.image_id], tfs[k], sizes[k]))
-    for j, k in enumerate(["Image"] + [f"{ZOO[m][1]}\n{t}" for m, t in columns]):
-        axes[0, j].set_title(k, fontsize=5.5)
+    one_kind = len({t for _, t in columns}) == 1
+
+    short = {"custom_cnn": "Custom\nCNN", "mobilenetv2": "MobileNet\nV2", "mobilenetv3_large": "MobileNet\nV3-L",
+             "efficientnet_b0": "EfficientNet\nB0", "efficientnetv2_b0": "EfficientNet\nV2-B0",
+             "resnet50v2": "ResNet\n50V2", "dinov2_small": "DINOv2\nViT-S/14"}
+
+    def title(m, t):
+        name = short.get(m, ZOO[m][1]) if one_kind else ZOO[m][1]
+        return name if one_kind else f"{name}\n{t}"
+    for j, k in enumerate(["Image"] + [title(m, t) for m, t in columns]):
+        axes[0, j].set_title(k, fontsize=5 if one_kind else 5.5)
     for a in axes.ravel():
         a.set_xticks([]); a.set_yticks([]); a.grid(False)
         for s in a.spines.values():
