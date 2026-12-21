@@ -13,6 +13,15 @@ instead of the channel-mean gradient, and, as in the LayerCAM paper, the
 last-layer map is fused with one from a stage earlier (twice the resolution; see
 LAYERCAM_EXTRA), which gives sharper, better-localised maps on architectures where Grad-CAM is diffuse (VGG, EfficientNet, MobileNetV3).
 
+Score-CAM (Wang et al., CVPR-W 2020) needs no gradient: each channel of the same
+last-layer map, up-sampled and min-max normalised, masks the input, and the
+predicted-class probability of that masked input is the channel's weight. A
+gradient map can be diffuse or show a fixed border pattern when the gradient
+reaching the layer is saturated or dominated by the position weights of the
+layers after it (VGG16's 7x7 fc6 convolution); Score-CAM measures what the
+model's output actually responds to, so it is the reference map where the
+gradient methods disagree. Run for every model, on the same images.
+
 Faithfulness: the deletion metric (Petsiuk et al., BMVC 2018, RISE). The most
 salient pixels are removed (set to the normalised mean, i.e. 0) in 10% steps
 and the probability of the predicted class is tracked; the area under that
@@ -149,6 +158,33 @@ class GradCAM:
 
 
 @torch.no_grad()
+def score_cam(model, x: torch.Tensor, act: torch.Tensor, pred: np.ndarray, chunk: int = 64) -> np.ndarray:
+    """Score-CAM maps (B, H, W) in [0, 1], following the authors' reference code.
+
+    ``act`` is the (B, C, h, w) target-layer map from the normal forward pass. Each channel is up-sampled to the
+    input size, min-max normalised to [0, 1] and multiplied with the (normalised) input; the softmax probability
+    of the predicted class for that masked input is the channel's weight. Map = ReLU(sum_k weight_k * mask_k).
+    """
+    size = x.shape[-2:]
+    amp = x.device.type == "cuda"
+    out = []
+    for i in range(x.shape[0]):
+        up = F.interpolate(act[i:i + 1].float(), size=size, mode="bilinear", align_corners=False)[0]  # (C, H, W)
+        mn = up.flatten(1).min(1).values[:, None, None]
+        mx = up.flatten(1).max(1).values[:, None, None]
+        up = (up - mn) / (mx - mn).clamp_min(1e-8)          # constant channels -> 0 (no weight)
+        w = torch.empty(up.shape[0], device=x.device)
+        for s in range(0, up.shape[0], chunk):
+            m = up[s:s + chunk, None]
+            with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
+                logits = model(x[i:i + 1] * m)
+            w[s:s + len(m)] = logits.float().softmax(1)[:, int(pred[i])]
+        cam = F.relu((w[:, None, None] * up).sum(0))
+        out.append((cam / cam.max().clamp_min(1e-8)).cpu().numpy())
+    return np.stack(out)
+
+
+@torch.no_grad()
 def deletion_auc(model, x: torch.Tensor, pred: np.ndarray, sal: np.ndarray, steps: int = 10) -> np.ndarray:
     """Area under the predicted-class probability curve as the top-salient pixels are removed."""
     b, _, h, w = x.shape
@@ -187,10 +223,11 @@ def _square_mask(mask: np.ndarray, tf, size: int) -> np.ndarray:
     return np.asarray(m) > 127
 
 
-def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int = 16, faithfulness: bool = True):
-    """Grad-CAM and LayerCAM for every test image.
+def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int = 16, faithfulness: bool = True,
+        scorecam: bool = True):
+    """Grad-CAM, LayerCAM and Score-CAM for every test image.
 
-    Returns (per-image table, {image_id: Grad-CAM}, {image_id: LayerCAM}).
+    Returns (per-image table, {image_id: Grad-CAM}, {image_id: LayerCAM}, {image_id: Score-CAM}).
     """
     model, dcfg = load_run(ckpt, device)
     size = dcfg["input_size"][-1]
@@ -204,37 +241,44 @@ def run(ckpt: Path, test: pd.DataFrame, image_root, mask_dir, device, batch: int
     cam = GradCAM(model, layer, key, named.get(LAYERCAM_EXTRA.get(key, ""), None) if key in LAYERCAM_EXTRA else None)
     tf = eval_transform(dcfg)
     rng = np.random.default_rng(0)
-    rows, maps_g, maps_l = [], {}, {}
+    rows, maps_g, maps_l, maps_s = [], {}, {}, {}
     for s in range(0, len(test), batch):
         g = test.iloc[s:s + batch]
         imgs = [Image.open(Path(image_root) / p).convert("RGB") for p in g.clean_path]
         x = torch.stack([tf(i) for i in imgs]).to(device)
         gcam, lcam, pred, conf = cam.both(x)
+        maps = {"gradcam": gcam, "layercam": lcam}
+        if scorecam:
+            act = to_nchw(cam.act["last"], key, model).detach()
+            maps["scorecam"] = score_cam(model, x, act, pred)
         if faithfulness:
             # Smooth random map (7x7 noise, bilinear up-sampled): removes contiguous blobs like a real
             # saliency map does. A per-pixel random map would scatter removed pixels over the whole
             # image, which destroys it far faster than any blob removal and is not a fair reference.
             r7 = torch.from_numpy(rng.random((len(g), 1, 7, 7)).astype(np.float32))
             rand = F.interpolate(r7, size=gcam.shape[-2:], mode="bilinear", align_corners=False)[:, 0].numpy()
-            dels = {n: deletion_auc(model, x, pred, m) for n, m in
-                    (("gradcam", gcam), ("layercam", lcam), ("random", rand))}
+            dels = {n: deletion_auc(model, x, pred, m) for n, m in {**maps, "random": rand}.items()}
         for k, r in enumerate(g.itertuples()):
             mf = Path(mask_dir) / f"{r.image_id}.png"
             row = {"image_id": r.image_id, "label": r.label, "pred": CLASSES[pred[k]], "conf": float(conf[k])}
             if mf.exists():
                 m = _square_mask(np.asarray(Image.open(mf)) > 127, tf, size)
                 row["plant_frac"] = float(m.mean())
-                for n, c in (("energy_on_plant", gcam[k]), ("energy_on_plant_layercam", lcam[k])):
-                    row[n] = float(c[m].sum() / max(c.sum(), 1e-8)) if m.any() else np.nan
+                for n, c in maps.items():
+                    c = c[k]
+                    col = "energy_on_plant" if n == "gradcam" else f"energy_on_plant_{n}"
+                    row[col] = float(c[m].sum() / max(c.sum(), 1e-8)) if m.any() else np.nan
             if faithfulness:
                 for n, v in dels.items():
                     row[f"deletion_auc_{n}"] = float(v[k])
             rows.append(row)
             maps_g[r.image_id] = gcam[k].astype(np.float16)
             maps_l[r.image_id] = lcam[k].astype(np.float16)
+            if scorecam:
+                maps_s[r.image_id] = maps["scorecam"][k].astype(np.float16)
     del model
     return (pd.DataFrame(rows).assign(model=key, layer=lname, layercam_extra=LAYERCAM_EXTRA.get(key, "")),
-            maps_g, maps_l)
+            maps_g, maps_l, maps_s)
 
 
 def overlay(img: Image.Image, cam: np.ndarray, tf, size: int, alpha: float = 0.45) -> Image.Image:

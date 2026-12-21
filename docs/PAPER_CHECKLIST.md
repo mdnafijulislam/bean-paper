@@ -97,8 +97,9 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 - [ ] **Ratio table.** Energy on plant ÷ plant area: 1.43–1.96 for ResNet50V2, ConvNeXt-T, Swin-T, MobileNetV2, DINOv2 and Custom CNN; 1.02–1.11 (diffuse) for VGG16, the EfficientNets and MobileNetV3-L.
 - [ ] **Paired Wilcoxon, original vs background-free.** Change is ≤0.03 for all three models.
 - [ ] **Limitation.** Grad-CAM is coarse and diffuse for VGG16 and the EfficientNets, and VGG16 shows a border pattern. State this, with the bug-fixed layer list (post-activation maps).
-- [ ] **LayerCAM** (Jiang et al. 2021), last layer fused with one stage earlier, all 13 runs. Report energy on plant (per class) and both figures (`fig_layercam_*.pdf`). Result: EfficientNet-B0 1.06→1.29, EfficientNetV2-B0 1.08→1.39, MobileNetV3-L 1.11→1.32, DINOv2 1.45→2.05; VGG16 stays diffuse (0.97). Keep the limitation for VGG16 only.
-- [ ] **Faithfulness (deletion AUC, Petsiuk et al. 2018).** Grad-CAM vs LayerCAM vs a smooth random map (7×7 noise up-sampled) per model, with Wilcoxon p-values (`faithfulness_deletion.csv`, from the notebook 07 rerun). Explain in Methods why a per-pixel random map is not a fair reference.
+- [ ] **LayerCAM** (Jiang et al. 2021), last layer fused with one stage earlier, all 13 runs. Report energy on plant (per class) and both figures (`fig_layercam_*.pdf`). Result: EfficientNet-B0 1.06→1.29, EfficientNetV2-B0 1.08→1.39, MobileNetV3-L 1.11→1.32, DINOv2 1.45→2.05; VGG16 stays diffuse (0.97). VGG16 is checked with Score-CAM (next item).
+- [ ] **Score-CAM** (Wang et al. 2020), gradient-free, all 13 runs: energy on plant, ratio table (`energy_ratio.csv`), per class, figures `fig_scorecam_*.pdf`. Methods: explain why gradient maps of VGG16 are diffuse (7×7 fc6 position weights) and why a gradient-free map settles it. Drop the VGG16 limitation if Score-CAM localises it; otherwise report it with the deletion result.
+- [ ] **Faithfulness (deletion AUC, Petsiuk et al. 2018).** Grad-CAM vs LayerCAM vs Score-CAM vs a smooth random map (7×7 noise up-sampled) per model, with Wilcoxon p-values (`faithfulness_deletion.csv`, from the notebook 07 rerun). Explain in Methods why a per-pixel random map is not a fair reference.
 
 ## 9. Still to run (add results here when done)
 - [ ] Public benchmark (notebook 04): iBean plus a Bangladesh bean dataset, naive vs grouped split.
