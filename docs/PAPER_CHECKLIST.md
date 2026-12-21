@@ -97,7 +97,7 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 
 ## 9. Still to run (add results here when done)
 - [ ] Public benchmark (notebook 04): iBean plus a Bangladesh bean dataset, naive vs grouped split.
-- [ ] Grouped 5-fold cross-validation, MobileNetV3-L (deployment model): mean ± SD over folds; shows the result does not depend on one split. Other models not repeated (all at ceiling; ~15 GPU-h for no new information); say so.
+- [ ] Grouped 5-fold cross-validation, **all 10 models** (notebooks 08a/08b): all 4,122 images, the same 20 group folds as the main split; each fold 20% test / 15% val / 65% train; original settings, seed 42. Report mean ± SD (and min) over folds per model; per-fold table in supplementary.
 - [ ] Date-held-out test (optional).
 - [ ] Web app (MobileNetV3-L): deployment section, latency from `table_compute.csv`.
 
