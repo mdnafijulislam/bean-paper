@@ -108,6 +108,10 @@ def _label(path: str) -> tuple[str | None, str | None]:
     if "gourd" not in p:                                       # BG-8: bottle gourd only; "Train Augmented" dropped above
         return None, None
     leaf_dir = leaf
+    if leaf_dir == "gdm" or re.search(r"downy", leaf_dir):      # BG-8 folders are class codes: GDM, GHE, ...
+        return "bg8", "Gourd_Downy_Mildew"
+    if leaf_dir == "ghe":
+        return "bg8", "Gourd_Healthy_Leaf"
     if re.search(r"downy", leaf_dir):
         return "bg8", "Gourd_Downy_Mildew"
     if re.search(r"healthy", leaf_dir) and "early" not in leaf_dir:
@@ -178,14 +182,20 @@ def unique(files: pd.DataFrame) -> pd.DataFrame:
     return u
 
 
-def check_counts(files: pd.DataFrame, tol: float = 0.03) -> pd.DataFrame:
+HINTS = {"hasan2024": "plant-leaf", "bg8": "bg8", "ewu2024": "ewu", "sirajganj2025": "sirajganj"}
+
+
+def check_counts(files: pd.DataFrame, tol: float = 0.03, base="/kaggle/input") -> pd.DataFrame:
     """Files found (before removing byte-identical copies) vs the dataset description; a large gap means the
     folder layout was not recognised. BG-8 may also ship train/val/test copies, so 'found' counts distinct files."""
     got = files.drop_duplicates(["set", "path"]).groupby(["set", "label"])["md5"].nunique()
     rows = []
     for s, info in SETS.items():
         if s not in set(files["set"]):
-            continue
+            # an uploaded dataset whose folders were not recognised must show up as 0 found, not vanish
+            if not (s in HINTS and any(HINTS[s] in str(x).lower() for x in Path(base).glob("**/*")
+                                       if x.is_dir() and len(x.relative_to(base).parts) <= 3)):
+                continue
         for lab, n in info["expected"].items():
             k = int(got.get((s, lab), 0))
             rows.append({"set": s, "label": lab, "expected": n, "found": k,
