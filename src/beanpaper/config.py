@@ -33,7 +33,7 @@ CONDITION = {
     "Gourd_Healthy_Leaf": "Healthy",
 }
 
-# From one sample image per class in the Flask repo; confirm on the contact sheets.
+# Checked on the audit contact sheets; Gray Mold = leaf and Blossom Rot = fruit confirmed by the author (12-22).
 PLANT_PART = {
     "Bacterial_Pathogen": "Pod",
     "Bean_Halo_Blight": "Leaf",
