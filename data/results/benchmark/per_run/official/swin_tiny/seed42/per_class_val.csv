@@ -1,0 +1,4 @@
+class,precision,recall,f1,support
+angular_leaf_spot,1.0,1.0,1.0,44
+bean_rust,1.0,1.0,1.0,45
+healthy,1.0,1.0,1.0,44

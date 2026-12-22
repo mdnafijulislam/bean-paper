@@ -1,0 +1,7 @@
+{
+  "gmacs": 15.466180608,
+  "total": 134272835,
+  "size_mb_fp32": 512.2102165222168,
+  "trainable_stage1": 12291,
+  "trainable_stage2": 134272835
+}

@@ -1,0 +1,7 @@
+{
+  "train_wall_s": 211.95099711418152,
+  "mean_epoch_s": 8.695587992668152,
+  "epochs_run": 24,
+  "gpu_throughput_img_s": null,
+  "cpu_latency": null
+}
