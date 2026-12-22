@@ -1,0 +1,5 @@
+set,label,expected,found,ok
+ewu2024,Bean_Healthy,554,549,True
+ewu2024,Bean_Yellow_Mosaic,562,559,True
+sirajganj2025,Bean_Healthy,300,300,True
+sirajganj2025,Bean_Yellow_Mosaic,300,300,True

@@ -1,0 +1,53 @@
+0
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Test/GAB
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Test/GAN
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Test/GAS
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Test/GDM
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Test/GEL
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Test/GFD
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Test/GHE
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Test/GMV
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Augmented/GAB
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Augmented/GAN
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Augmented/GAS
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Augmented/GDM
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Augmented/GEL
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Augmented/GFD
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Augmented/GHE
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Augmented/GMV
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Original/GAB
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Original/GAN
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Original/GAS
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Original/GDM
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Original/GEL
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Original/GFD
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Original/GHE
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Train Original/GMV
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Validation/GAB
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Validation/GAN
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Validation/GAS
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Validation/GDM
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Validation/GEL
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Validation/GFD
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Validation/GHE
+/kaggle/input/datasets/mdnafijulislam/bg8-bottle-gourd/Bottle Gourd/Validation/GMV
+/kaggle/input/datasets/mdnafijulislam/plant-leaf-freshness-bd/Bottle gourd/Anthracnose
+/kaggle/input/datasets/mdnafijulislam/plant-leaf-freshness-bd/Bottle gourd/Downey mildew
+/kaggle/input/datasets/mdnafijulislam/plant-leaf-freshness-bd/Bottle gourd/Fresh leaf
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/__results___files
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/audit
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/audit/class_sheets
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Bacterial_Pathogen
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Bean_Halo_Blight
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Bean_Healthy
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Bean_No_Disease
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Bean_Yellow_Mosaic
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Gourd_Blossom_Rot
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Gourd_Downy_Mildew
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Gourd_Gray_Mold
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Gourd_Healthy
+/kaggle/input/notebooks/mdnafijulislam/audit-notebook/clean/Gourd_Healthy_Leaf
+/kaggle/input/notebooks/mdnafijulislam/background-free-retrain/__results___files
+/kaggle/input/notebooks/mdnafijulislam/background-free-retrain/bean-paper/data/results/stress
+/kaggle/input/notebooks/mdnafijulislam/background-free-retrain/nobg/masks
+/kaggle/input/notebooks/mdnafijulislam/background-free-retrain/nobg_out
