@@ -61,6 +61,7 @@ DEFAULTS = dict(
     save_checkpoint=True, save_embeddings=True,
     manifest=None, image_root=None, external=None,      # external: list of {name, manifest, root}
     out="runs", device=None,
+    classes=None,                                       # None -> config.CLASSES (public benchmarks pass their own)
 )
 
 
@@ -164,7 +165,7 @@ def predict(model, loader, device, amp, want_emb=False, max_batches=None):
     return out
 
 
-def write_eval(run_dir: Path, tag: str, res: dict, table: pd.DataFrame):
+def write_eval(run_dir: Path, tag: str, res: dict, table: pd.DataFrame, classes=CLASSES):
     probs, y = res["probs"], res["y"]
     rows = table.iloc[res["idx"]].reset_index(drop=True)
     keep = [c for c in ("image_id", "label", "source_guess", "plant_part", "group",
@@ -172,18 +173,18 @@ def write_eval(run_dir: Path, tag: str, res: dict, table: pd.DataFrame):
     df = rows[keep].copy()
     df["y"] = y
     df["pred"] = probs.argmax(1)
-    df["pred_label"] = [CLASSES[i] for i in df["pred"]]
+    df["pred_label"] = [classes[i] for i in df["pred"]]
     df["correct"] = df["pred"] == df["y"]
     df["confidence"] = probs.max(1)
-    for i, c in enumerate(CLASSES):
+    for i, c in enumerate(classes):
         df[f"p_{c}"] = probs[:, i]
-    for i, c in enumerate(CLASSES):
+    for i, c in enumerate(classes):
         df[f"logit_{c}"] = res["logits"][:, i]
     df.to_csv(run_dir / f"predictions_{tag}.csv", index=False)
-    m = MT.summary(probs, y, len(CLASSES))
+    m = MT.summary(probs, y, len(classes))
     (run_dir / f"metrics_{tag}.json").write_text(json.dumps(m, indent=2))
-    MT.per_class(probs, y, CLASSES).to_csv(run_dir / f"per_class_{tag}.csv", index=False)
-    MT.confusion(probs, y, CLASSES).to_csv(run_dir / f"confusion_{tag}.csv")
+    MT.per_class(probs, y, classes).to_csv(run_dir / f"per_class_{tag}.csv", index=False)
+    MT.confusion(probs, y, classes).to_csv(run_dir / f"confusion_{tag}.csv")
     return m
 
 
@@ -261,7 +262,7 @@ def run_stage(name, model, opt, epochs, patience, train_dl, val_dl, val_table, c
             tc += (out.argmax(1) == y).sum().item()
             tn += len(y)
         res = predict(model, val_dl, device, cfg["amp"], max_batches=cfg["max_eval_batches"])
-        vm = MT.summary(res["probs"], res["y"], len(CLASSES))
+        vm = MT.summary(res["probs"], res["y"], len(cfg["classes"]))
         vloss = F.cross_entropy(torch.from_numpy(res["logits"]), torch.from_numpy(res["y"])).item()
         row = {"stage": name, "epoch": ep, "lr_backbone": opt.param_groups[0]["lr"],
                "lr_head": opt.param_groups[-1]["lr"], "train_loss": tl / max(tn, 1),
@@ -293,6 +294,8 @@ def run_stage(name, model, opt, epochs, patience, train_dl, val_dl, val_table, c
 def run_experiment(**overrides) -> dict:
     cfg = {**DEFAULTS, **{k: v for k, v in overrides.items() if v is not None}}
     cfg["mode"] = cfg["mode"] or default_mode(cfg["model"])
+    cfg["classes"] = list(cfg["classes"] or CLASSES)
+    classes = cfg["classes"]
     run_dir = Path(cfg["out"]) / cfg["model"] / f"seed{cfg['seed']}"
     if (run_dir / "DONE").exists():
         print(f"skip {run_dir} (DONE)")
@@ -306,7 +309,7 @@ def run_experiment(**overrides) -> dict:
 
     man = load_manifest(cfg["manifest"])
     tables = {s: man[man["split"] == s].reset_index(drop=True) for s in ("train", "val", "test")}
-    model = build_model(cfg["model"], len(CLASSES), cfg["pretrained"] and cfg["mode"] != "scratch",
+    model = build_model(cfg["model"], len(classes), cfg["pretrained"] and cfg["mode"] != "scratch",
                         cfg["drop_rate"], cfg["img_size"]).to(device)
     dcfg = data_config(model, cfg["img_size"])
     cfg["data_config"] = dcfg
@@ -315,13 +318,14 @@ def run_experiment(**overrides) -> dict:
     (run_dir / "env.json").write_text(json.dumps(env_info(cfg), indent=2))
 
     ds = {s: ImageTable(t, cfg["image_root"],
-                        train_transform(dcfg, cfg["augment"]) if s == "train" else eval_transform(dcfg))
+                        train_transform(dcfg, cfg["augment"]) if s == "train" else eval_transform(dcfg),
+                        classes=classes)
           for s, t in tables.items()}
     train_dl = make_loader(ds["train"], cfg["batch_size"], True, cfg["workers"], cfg["seed"],
                            drop_last=len(ds["train"]) > cfg["batch_size"])
     eval_dl = {s: make_loader(ds[s], cfg["eval_batch_size"], False, cfg["workers"], cfg["seed"])
                for s in ("val", "test")}
-    w = class_weights(ds["train"].y).to(device) if cfg["class_weighting"] else None
+    w = class_weights(ds["train"].y, len(classes)).to(device) if cfg["class_weighting"] else None
     crit = nn.CrossEntropyLoss(weight=w, label_smoothing=cfg["label_smoothing"])
 
     params = {"gmacs": count_flops(model, cfg["img_size"]),
@@ -342,7 +346,7 @@ def run_experiment(**overrides) -> dict:
                        tables["val"], crit, device, cfg, history, True, run_dir)
         stages["stage1_best_epoch"] = b1["epoch"]
         r = predict(model, eval_dl["test"], device, cfg["amp"], max_batches=ev)
-        stages["stage1_test"] = write_eval(run_dir, "stage1_test", r, tables["test"])
+        stages["stage1_test"] = write_eval(run_dir, "stage1_test", r, tables["test"], classes)
         stages["stage1_val_macro_f1"] = b1["f1"]
 
     if cfg["mode"] == "finetune":
@@ -370,16 +374,16 @@ def run_experiment(**overrides) -> dict:
     for s in ("val", "test"):
         r = predict(model, eval_dl[s], device, cfg["amp"],
                     want_emb=(s == "test" and cfg["save_embeddings"]), max_batches=ev)
-        finals[s] = write_eval(run_dir, s, r, tables[s])
+        finals[s] = write_eval(run_dir, s, r, tables[s], classes)
         if "emb" in r:
             np.save(run_dir / "embeddings_test.npy", r["emb"])
             np.save(run_dir / "embeddings_test_idx.npy", r["idx"])
     for ext in cfg["external"] or []:
         et = load_manifest(ext["manifest"])
-        edl = make_loader(ImageTable(et, ext["root"], eval_transform(dcfg)),
+        edl = make_loader(ImageTable(et, ext["root"], eval_transform(dcfg), classes=classes),
                           cfg["eval_batch_size"], False, cfg["workers"], cfg["seed"])
         r = predict(model, edl, device, cfg["amp"], max_batches=ev)
-        finals[f"ext_{ext['name']}"] = write_eval(run_dir, f"ext_{ext['name']}", r, et)
+        finals[f"ext_{ext['name']}"] = write_eval(run_dir, f"ext_{ext['name']}", r, et, classes)
 
     timing = {"train_wall_s": t_train,
               "mean_epoch_s": float(np.mean([h["epoch_time_s"] for h in history])),
@@ -391,7 +395,7 @@ def run_experiment(**overrides) -> dict:
     (run_dir / "timing.json").write_text(json.dumps(timing, indent=2))
     if cfg["save_checkpoint"]:
         torch.save({"model": cfg["model"], "timm_name": cfg["timm_name"],
-                    "state_dict": model.state_dict(), "data_config": dcfg, "classes": CLASSES},
+                    "state_dict": model.state_dict(), "data_config": dcfg, "classes": classes},
                    run_dir / "best.pt")
 
     summary = {"model": cfg["model"], "label": ZOO[cfg["model"]][1], "group": ZOO[cfg["model"]][2],
