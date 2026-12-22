@@ -1,0 +1,6 @@
+set,label,expected,found,ok
+hasan2024,Gourd_Downy_Mildew,684.0,684,True
+hasan2024,Gourd_Healthy_Leaf,518.0,517,True
+bg8,Gourd_Downy_Mildew,286.0,278,True
+bg8,Gourd_Healthy_Leaf,260.0,245,False
+ibean_healthy,Bean_Healthy,,427,True
