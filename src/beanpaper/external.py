@@ -48,7 +48,7 @@ import pandas as pd
 import torch
 
 from . import audit
-from .config import CLASSES, IMAGE_EXTS
+from .config import CLASSES, CROP, IMAGE_EXTS
 from .data import eval_transform
 from .gradcam import find_runs
 from .models import ZOO
@@ -309,7 +309,9 @@ def score(ext: pd.DataFrame, probs: np.ndarray, n_boot: int = 2000, seed: int = 
         ii = g.index.to_numpy()
         part = [idx[c] for c in SETS[s]["part"]]
         pred2 = np.array(part)[probs[ii][:, part].argmax(1)]
-        ok, ok2 = pred[ii] == y[ii], pred2 == y[ii]
+        crop = [idx[c] for c in CLASSES if CROP[c] == CROP[SETS[s]["part"][0]]]   # crop known (Mohanty et al. 2016)
+        pred3 = np.array(crop)[probs[ii][:, crop].argmax(1)]
+        ok, ok2, ok3 = pred[ii] == y[ii], pred2 == y[ii], pred3 == y[ii]
         leaf = np.isin(pred[ii], part)
         grp = g["group"].to_numpy()
         ug, inv = np.unique(grp, return_inverse=True)
@@ -319,7 +321,7 @@ def score(ext: pd.DataFrame, probs: np.ndarray, n_boot: int = 2000, seed: int = 
         rows.append({"set": s, "n": len(ii), "groups": len(ug), "accuracy": float(ok.mean()),
                      "accuracy_group_weighted": float(gacc.mean()),
                      "ci95_low": float(np.percentile(boot, 2.5)), "ci95_high": float(np.percentile(boot, 97.5)),
-                     "accuracy_same_part": float(ok2.mean()), "same_part_rate": float(leaf.mean()), **per_class})
+                     "accuracy_same_crop": float(ok3.mean()), "accuracy_same_part": float(ok2.mean()), "same_part_rate": float(leaf.mean()), **per_class})
     return rows
 
 
@@ -331,7 +333,7 @@ def confusion(ext: pd.DataFrame, preds: pd.DataFrame) -> pd.DataFrame:
 
 def summarise(res: pd.DataFrame) -> pd.DataFrame:
     res = res.assign(Model=res["model"].map(lambda m: ZOO[m][1]))
-    cols = [c for c in ["accuracy", "accuracy_group_weighted", "accuracy_same_part", "same_part_rate",
+    cols = [c for c in ["accuracy", "accuracy_group_weighted", "accuracy_same_crop", "accuracy_same_part", "same_part_rate",
                         "recall_Gourd_Downy_Mildew", "recall_Gourd_Healthy_Leaf", "recall_Bean_Healthy",
                         "recall_Bean_Yellow_Mosaic"] if c in res]
     by = [c for c in ["set", "condition", "Model", "training"] if c in res]
