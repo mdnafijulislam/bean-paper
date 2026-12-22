@@ -1,0 +1,5 @@
+label,source,Bacterial_Pathogen,Bean_Halo_Blight,Bean_Healthy,Bean_Yellow_Mosaic,Gourd_Healthy,Gourd_Healthy_Leaf
+Bean_Halo_Blight,Mojumdar (PNG),0,0,11,0,0,0
+Bean_Healthy,Mojumdar (PNG),0,0,0,0,1,1
+Bean_Healthy,authors (JPG),0,5,0,7,0,0
+Bean_No_Disease,Mojumdar (PNG),16,0,0,0,0,0

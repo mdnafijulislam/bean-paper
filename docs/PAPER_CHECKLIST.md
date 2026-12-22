@@ -7,9 +7,24 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 **Class display names.** Internal label `Bacterial_Pathogen` is shown as **Bean_Bacterial_Pathogen** in the paper, all final figures and tables, and the web app (`config.DISPLAY_NAMES`, `config.display_name()`). Folders, manifests, checkpoints and result CSVs keep the dataset's labels; state the mapping once in Methods / the data table. Species: all bean classes are shim (*Lablab purpureus*), identified by the authors (the Mojumdar source does not name the species). Disease of Bean_Bacterial_Pathogen still "as labelled in the source dataset".
 ## 1. Dataset and provenance (Methods: Dataset)
 - [ ] **Classes and sources.** 10 classes; 4,154 files.
-  - The authors' own phone photos are JPG, including Bean Yellow Mosaic and the JPGs in Bean Healthy.
-  - Public images (Mojumdar et al., Mendeley 3km9d246z2) include Bacterial Pathogen.
-  - Bean_Healthy mixes both sources.
+  - Sources, confirmed by the author 12-22 (matches the file evidence: phone JPGs named IMG_date_time vs renamed PNGs):
+
+    | Class | Plant part | Source | Images (files) |
+    |---|---|---|---|
+    | Bean_Bacterial_Pathogen | Pod | Mojumdar et al. (PNG, "Bacterial Pathogen N.png") | 418 |
+    | Bean_Halo_Blight | Leaf | Mojumdar et al. (PNG, "Halo-Blight N.png") | 250 |
+    | Bean_Healthy | Leaf | Mojumdar et al. (PNG, "Good Leaf N.png") 868 + authors' phone (JPG) 132 | 1,000 |
+    | Bean_No_Disease | Pod | Mojumdar et al. (PNG, "No disease N.png") | 420 |
+    | Bean_Yellow_Mosaic | Leaf | authors' phone (JPG) | 393 |
+    | Gourd_Blossom_Rot | Fruit | authors' phone (JPG) | 303 |
+    | Gourd_Downy_Mildew | Leaf | authors' phone (JPG) | 404 |
+    | Gourd_Gray_Mold | Leaf (confirmed by the author) | authors' phone (JPG) | 399 |
+    | Gourd_Healthy | Fruit | authors' phone (JPG) | 161 |
+    | Gourd_Healthy_Leaf | Leaf | authors' phone (JPG) | 406 |
+
+  - Mojumdar et al., "Bean Health and Disease Dataset: A Resource for Agricultural Research", Mendeley Data, doi:10.17632/3km9d246z2 (V1 18 Nov 2024: 3,528 images, 10 classes; V3 20 Nov 2025: 3,467 images, 9 classes; collected at Daffodil International University, Dhaka, and Nimshar, Bangladesh). Licence **CC BY 4.0**: reuse and redistribution allowed with credit, a link to the licence, and a note of changes. Which version and which of its zips ("Bean Disease.zip" is in V1-V3) the images came from, and the original folder names and counts, are still to be confirmed from the author's download (the Mendeley API lists only the zips; file names inside cannot be checked from here).
+  - Paper (Methods and Data availability): cite the Mojumdar dataset with its version DOI, say which classes and how many images come from it, that they were used under CC BY 4.0, and what was changed (selection, renaming, re-encoding to JPEG in the standardised copy).
+  - Mendeley V3 of our dataset: same attribution in the description (author list, title, DOI, CC BY 4.0, link to the licence), mark which folders/files are third-party, and list the changes. Our own photos are released by us under CC BY 4.0.
   - Source: `data/audit/audit_report.json`.
 - [ ] **Capture dates** from the file names, Feb 2026. Source: `phone_dates_per_class.csv`.
 - [ ] **Gourd** is bottle gourd (lau), *Lagenaria siceraria*. The plant part (leaf, pod or fruit) is given per class.
@@ -26,6 +41,10 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
   - Report 2,586 near-duplicate pairs.
 - [ ] **Split.** StratifiedGroupKFold 70/15/15: train 2,916, val 616, test 590. Every class has 12–18% of its images in test. Frozen manifest md5 `1561db6476f2aaaad3ae6b75dbaf1b5a`.
 - [ ] **Confound test.** Border-only predicts the source at 0.96 balanced accuracy and the class at 0.59. Source: `confound_tests.csv`.
+- [ ] **Source and class are tied in bean** (state plainly in Methods and Limitations): Bean_Bacterial_Pathogen, Bean_Halo_Blight and Bean_No_Disease are Mojumdar-only, Bean_Yellow_Mosaic is authors-only, and only Bean_Healthy has both. So a model could separate Yellow Mosaic from Halo Blight partly by source. Evidence that it does not rely on source (`data/results/source/`, `tools/source_analysis.py`, 30 runs, original test set):
+  - Bean_Healthy by source: Mojumdar PNG 99.84% (group-weighted, 95% CI 99.52-100; 95 images, 42 groups); authors' JPG 98.33% (95.56-100; 25 images, 24 groups). CIs overlap; the JPG part is small.
+  - Errors on authors' JPG Healthy (12 of 750 predictions): 7 to Yellow Mosaic (same source), 5 to Halo Blight (other source), so not one-sided.
+  - Plus: background-free retrain (§6), background-only and border-only stress tests, LayerCAM energy on the plant, and the external shim test (notebook 10: EWU, Sirajganj), where the source is different for every class.
 - [ ] **Standardisation.** EXIF orientation, 768 px at 4:5, JPEG q95, EXIF removed. Raw images are kept unchanged.
 
 ## 3. Image quality (Methods/Results; justifies no denoising)
@@ -105,7 +124,7 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 
 ## 9. Still to run (add results here when done)
 - [x] Public benchmark DONE (results `data/results/benchmark/`, see README: official test ConvNeXt-T 96.88 ± 0.78 … MobileNetV2 83.85; no duplicates in iBean; compare with published 91.7–99.2% from Rhee & Akinyemi 2026 Table 8, verify each original). (notebook 04; Methods must say iBean is common bean, Phaseolus vulgaris, a different species from our shim, Lablab purpureus, so it tests the training recipe, not our models, `src/beanpaper/benchmark.py`): iBean (Makerere AI Lab; 1,295 field photos, 3 classes, MIT; from Hugging Face `AI-Lab-Makerere/beans`, SHA-256 recorded). All 10 models × 3 seeds, main-experiment settings, no tuning on iBean. (a) Official split (train 1,034 / val 133 / test 128): compare with published iBean results. (b) Our duplicate audit on iBean: % of official test images with a near duplicate in train, accuracy on leaked vs clean test images. (c) Grouped 70/15/15 re-split. Figure: cross-split duplicate pairs.
-  - Why no second (Bangladesh) dataset: Mojumdar et al. (Mendeley 3km9d246z2) is the source of our Bacterial Pathogen class, so it is not independent of our data. Say this in Methods.
+  - Why no second (Bangladesh) dataset: Mojumdar et al. (Mendeley 3km9d246z2) is the source of four of our bean classes (Bacterial Pathogen, Halo Blight, No Disease and the PNG part of Healthy), so it is not independent of our data. Say this in Methods.
 - [x] Grouped 5-fold cross-validation, **all 10 models** (notebooks 08a/08b, results in `data/results/cv/`): all 4,122 images, the same 20 group folds as the main split; each fold 20% test / 15% val / 65% train (795–844 test images per fold); original settings, seed 42. Test accuracy mean ± SD: ConvNeXt-T 99.85 ± 0.13, VGG16 99.76 ± 0.01, Swin-T 99.73 ± 0.23, MobileNetV3-L 99.71 ± 0.14, ResNet50V2 99.66 ± 0.30, EfficientNetV2-B0 99.66 ± 0.13, EfficientNet-B0 99.56 ± 0.30, DINOv2 99.21 ± 0.54, MobileNetV2 99.20 ± 0.46, Custom CNN 98.12 ± 1.03 (min 96.70). Paper: main CV table (mean ± SD, min; accuracy, macro-F1, MCC from `cv_summary.csv`), per-fold table in supplementary (`cv_per_fold_accuracy.csv`). Point: the single-split ranking holds; only the Custom CNN varies across folds.
 - [ ] **External test, no retraining** (notebook 09, `src/beanpaper/external.py`): all 39 checkpoints (10 models × 3 seeds + 3 background-free × 3 seeds) predict label-matched public bottle gourd leaves: Hasan et al. 2024 (Mendeley n67gctmjyj, CC BY 4.0: Downey mildew 684, Fresh leaf 518) and BG-8 (Mendeley hvz9xh7c9t v3, CC BY 4.0: Downy Mildew 286, Healthy 260). Only Gourd_Downy_Mildew and Gourd_Healthy_Leaf have public counterparts (no public gourd fruit or gray mould sets). Exact/near-duplicate check against our images and between sets (matches removed); bursts grouped. Report: accuracy over 10 classes, accuracy within gourd-leaf classes, share predicted as gourd leaf, per-class recall, group-weighted accuracy + 95% bootstrap CI, original vs background-free training, where predictions go. Our bean is shim (Lablab purpureus, confirmed by the author), not common bean: the iBean healthy → Bean_Healthy rows that notebook 09 also computes are **not** reported as an external test.
 - [ ] Date-held-out test (optional).

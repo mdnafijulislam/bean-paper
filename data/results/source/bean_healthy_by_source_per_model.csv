@@ -1,0 +1,11 @@
+model,Mojumdar (PNG),authors (JPG)
+convnext_tiny,100.0,100.0
+custom_cnn,100.0,100.0
+dinov2_small,100.0,94.67
+efficientnet_b0,100.0,98.67
+efficientnetv2_b0,100.0,98.67
+mobilenetv2,100.0,100.0
+mobilenetv3_large,99.3,94.67
+resnet50v2,100.0,98.67
+swin_tiny,100.0,98.67
+vgg16,100.0,100.0
