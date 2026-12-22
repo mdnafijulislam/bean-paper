@@ -3,6 +3,8 @@
 Rule: **every** item below goes into the paper (main text, table, figure or supplementary). When writing, tick each box and note where it went (section, table or figure number). Numbers are copied from the repo files named here, never retyped from memory.
 Status: `[ ]` not yet written · `[x]` in the paper (add the location).
 
+
+**Class display names.** Internal label `Bacterial_Pathogen` is shown as **Bean_Bacterial_Pathogen** in the paper, all final figures and tables, and the web app (`config.DISPLAY_NAMES`, `config.display_name()`). Folders, manifests, checkpoints and result CSVs keep the dataset's labels; state the mapping once in Methods / the data table. Species: all bean classes are shim (*Lablab purpureus*), identified by the authors (the Mojumdar source does not name the species). Disease of Bean_Bacterial_Pathogen still "as labelled in the source dataset".
 ## 1. Dataset and provenance (Methods: Dataset)
 - [ ] **Classes and sources.** 10 classes; 4,154 files.
   - The authors' own phone photos are JPG, including Bean Yellow Mosaic and the JPGs in Bean Healthy.
