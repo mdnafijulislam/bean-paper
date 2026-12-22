@@ -1,16 +1,16 @@
-,,energy_on_plant,energy_on_plant,plant_frac,plant_frac
-,,mean,std,mean,std
-Model,training,,,,
-ConvNeXt-T,original,0.713,0.227,0.402,0.239
-Custom CNN,background-free,0.633,0.221,0.402,0.239
-Custom CNN,original,0.602,0.222,0.402,0.239
-DINOv2 ViT-S/14,original,0.503,0.259,0.326,0.2
-EfficientNet-B0,original,0.421,0.199,0.402,0.239
-EfficientNetV2-B0,original,0.453,0.253,0.402,0.239
-MobileNetV2,original,0.623,0.213,0.402,0.239
-MobileNetV3-L,background-free,0.424,0.228,0.402,0.239
-MobileNetV3-L,original,0.448,0.24,0.402,0.239
-ResNet50V2,original,0.68,0.232,0.353,0.215
-Swin-T,original,0.614,0.231,0.384,0.23
-VGG16,background-free,0.413,0.225,0.402,0.239
-VGG16,original,0.415,0.22,0.402,0.239
+,,plant_frac,plant_frac,energy_on_plant,energy_on_plant,energy_on_plant_layercam,energy_on_plant_layercam,energy_on_plant_scorecam,energy_on_plant_scorecam,deletion_auc_gradcam,deletion_auc_gradcam,deletion_auc_layercam,deletion_auc_layercam,deletion_auc_scorecam,deletion_auc_scorecam,deletion_auc_random,deletion_auc_random
+,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+Model,training,,,,,,,,,,,,,,,,
+ConvNeXt-T,original,0.402,0.239,0.713,0.227,0.684,0.218,0.4,0.239,0.477,0.184,0.445,0.177,0.736,0.165,0.705,0.12
+Custom CNN,background-free,0.402,0.239,0.633,0.221,0.595,0.189,0.528,0.277,0.216,0.219,0.208,0.26,0.243,0.215,0.327,0.265
+Custom CNN,original,0.402,0.239,0.602,0.222,0.558,0.188,0.612,0.23,0.259,0.145,0.213,0.157,0.267,0.14,0.414,0.19
+DINOv2 ViT-S/14,original,0.326,0.2,0.503,0.259,0.638,0.229,0.328,0.201,0.353,0.179,0.321,0.153,0.309,0.163,0.545,0.138
+EfficientNet-B0,original,0.402,0.239,0.421,0.199,0.491,0.183,0.471,0.227,0.362,0.159,0.287,0.126,0.327,0.123,0.386,0.156
+EfficientNetV2-B0,original,0.402,0.239,0.453,0.253,0.51,0.197,0.448,0.21,0.283,0.097,0.241,0.096,0.31,0.106,0.31,0.13
+MobileNetV2,original,0.402,0.239,0.623,0.213,0.598,0.201,0.599,0.2,0.32,0.134,0.291,0.134,0.329,0.13,0.42,0.184
+MobileNetV3-L,background-free,0.402,0.239,0.424,0.228,0.44,0.172,0.439,0.227,0.307,0.16,0.277,0.193,0.31,0.158,0.366,0.208
+MobileNetV3-L,original,0.402,0.239,0.448,0.24,0.469,0.185,0.436,0.226,0.311,0.14,0.298,0.134,0.328,0.139,0.357,0.172
+ResNet50V2,original,0.353,0.215,0.68,0.232,0.65,0.217,0.63,0.227,0.357,0.163,0.344,0.157,0.39,0.182,0.538,0.136
+Swin-T,original,0.384,0.23,0.614,0.231,0.552,0.227,0.381,0.23,0.476,0.18,0.515,0.189,0.77,0.149,0.758,0.093
+VGG16,background-free,0.402,0.239,0.413,0.225,0.427,0.179,0.616,0.21,0.393,0.206,0.232,0.212,0.315,0.192,0.51,0.186
+VGG16,original,0.402,0.239,0.415,0.22,0.39,0.167,0.556,0.219,0.457,0.175,0.285,0.209,0.362,0.159,0.547,0.157
