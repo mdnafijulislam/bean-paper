@@ -1,0 +1,64 @@
+{
+  "model": "resnet50v2",
+  "seed": 42,
+  "mode": "finetune",
+  "img_size": 224,
+  "batch_size": 32,
+  "eval_batch_size": 64,
+  "workers": 2,
+  "amp": true,
+  "pretrained": true,
+  "drop_rate": 0.3,
+  "label_smoothing": 0.1,
+  "class_weighting": true,
+  "augment": true,
+  "weight_decay": 0.05,
+  "warmup_epochs": 1,
+  "stage1_epochs": 5,
+  "stage1_lr": 0.001,
+  "stage2_epochs": 30,
+  "lr_backbone": 0.0001,
+  "lr_head": 0.001,
+  "patience": 7,
+  "probe_epochs": 30,
+  "probe_lr": 0.001,
+  "scratch_epochs": 60,
+  "scratch_lr": 0.001,
+  "scratch_patience": 12,
+  "max_train_batches": null,
+  "max_eval_batches": null,
+  "cpu_latency_iters": 0,
+  "gpu_throughput": false,
+  "save_checkpoint": false,
+  "save_embeddings": false,
+  "manifest": "/kaggle/working/benchmark/manifest_official.csv",
+  "image_root": "/kaggle/working/ibean/clean",
+  "external": null,
+  "out": "/kaggle/working/bench_runs/official",
+  "device": "cuda:0",
+  "classes": [
+    "angular_leaf_spot",
+    "bean_rust",
+    "healthy"
+  ],
+  "data_config": {
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "interpolation": "bicubic",
+    "crop_pct": 0.95,
+    "input_size": [
+      3,
+      224,
+      224
+    ]
+  },
+  "timm_name": "resnetv2_50.a1h_in1k"
+}
