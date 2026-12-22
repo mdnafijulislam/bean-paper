@@ -1,0 +1,258 @@
+"""External test: our trained models, unchanged, on other groups' public bottle gourd photos.
+
+No retraining and no fine-tuning: every checkpoint (10 models x 3 seeds, plus the 3 background-free
+models x 3 seeds) predicts on independently collected, label-matched images. Only classes whose
+crop, plant part and condition match ours are used:
+
+  ours                  Hasan et al. 2024 (Mendeley n67gctmjyj, CC BY 4.0)   BG-8 (Mendeley hvz9xh7c9t, CC BY 4.0)
+  Gourd_Downy_Mildew    Bottle gourd / Downey mildew (684)                   Downy Mildew (286)
+  Gourd_Healthy_Leaf    Bottle gourd / Fresh leaf (518)                      Healthy (260)
+
+Our other gourd classes (fruit: Blossom Rot, Healthy fruit; leaf: Gray Mold) have no public
+counterpart. External images go through the same standardisation as ours (EXIF orientation,
+portrait 768 x 960, JPEG q95) and the same evaluation transform.
+
+Checks before scoring: exact (MD5) and near duplicates (pHash/dHash/colour, ``audit``) between each
+external set and our 4,122 images, and between the two external sets. Burst shots inside an
+external set are grouped, and a group-weighted accuracy (each group counts once) is reported next
+to the per-image accuracy.
+
+Optional bean set: the healthy leaves of iBean (Uganda) against our Bean_Healthy, used only if our
+bean leaves are the same species (common bean, Phaseolus vulgaris).
+
+Metrics per run and set: accuracy over all 10 classes; accuracy within the same crop and plant part
+(argmax over e.g. the 3 gourd-leaf classes only); share of predictions in that crop and part; recall
+per matched class; group-weighted accuracy with a 95% bootstrap CI over groups.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+
+from . import audit
+from .config import CLASSES, IMAGE_EXTS
+from .data import eval_transform
+from .gradcam import find_runs
+from .models import ZOO
+from .stress import load_run
+
+GOURD_LEAF = ["Gourd_Downy_Mildew", "Gourd_Gray_Mold", "Gourd_Healthy_Leaf"]
+BEAN_LEAF = ["Bean_Halo_Blight", "Bean_Healthy", "Bean_Yellow_Mosaic"]
+SETS = {
+    "hasan2024": {"doi": "10.17632/n67gctmjyj.3", "part": GOURD_LEAF,
+                  "expected": {"Gourd_Downy_Mildew": 684, "Gourd_Healthy_Leaf": 518}},
+    "bg8": {"doi": "10.17632/hvz9xh7c9t.3", "part": GOURD_LEAF,
+            "expected": {"Gourd_Downy_Mildew": 286, "Gourd_Healthy_Leaf": 260}},
+    "ibean_healthy": {"doi": "huggingface.co/datasets/AI-Lab-Makerere/beans", "part": BEAN_LEAF,
+                      "expected": {"Bean_Healthy": None}},  # count fixed by the official parquet; used only if the species matches
+}
+SEEDS = [42, 123, 2025]
+OTHER_CROPS = {"bitter gourd", "cauliflower", "cucumber", "eggplant", "tomato"}   # Hasan et al. crops we do not use
+
+
+def _label(path: str) -> tuple[str | None, str | None]:
+    """(set, our label) from a file path, or (None, None). Augmented copies are skipped."""
+    orig = Path(path).parts
+    if len(orig) > 1 and orig[-2] in CLASSES:                 # our own images (audit / background-free inputs)
+        return None, None
+    p = path.lower()
+    parts = Path(p).parts
+    if any("aug" in x for x in parts) or any(x in OTHER_CROPS for x in parts):
+        return None, None
+    if "bottle gourd" in p and "downey mildew" in p:          # Hasan et al. folder names (sic "Downey")
+        return "hasan2024", "Gourd_Downy_Mildew"
+    if "bottle gourd" in p and "fresh leaf" in p:
+        return "hasan2024", "Gourd_Healthy_Leaf"
+    if "gourd" not in p:                                       # BG-8: bottle gourd only
+        return None, None
+    leaf_dir = parts[-2] if len(parts) > 1 else ""
+    if re.search(r"downy", leaf_dir):
+        return "bg8", "Gourd_Downy_Mildew"
+    if re.search(r"healthy", leaf_dir) and "early" not in leaf_dir:
+        return "bg8", "Gourd_Healthy_Leaf"
+    return None, None
+
+
+def find_images(base="/kaggle/input") -> pd.DataFrame:
+    """Every label-matched external image under ``base``; byte-identical copies (e.g. a split folder and a
+    full folder) are kept once per set."""
+    rows = []
+    for f in Path(base).rglob("*"):
+        if f.suffix.lower() not in IMAGE_EXTS or not f.is_file():
+            continue
+        s, lab = _label(str(f))
+        if s is None:
+            continue
+        rows.append({"set": s, "label": lab, "path": str(f), "md5": hashlib.md5(f.read_bytes()).hexdigest()})
+    df = pd.DataFrame(rows, columns=["set", "label", "path", "md5"])
+    df["image_id"] = [f"{s}__{l}__{m[:12]}" for s, l, m in zip(df["set"], df["label"], df["md5"])]
+    return df
+
+
+def unique(files: pd.DataFrame) -> pd.DataFrame:
+    """One row per distinct file content within a set (split copies or repeated uploads count once)."""
+    u = files.drop_duplicates(["set", "md5"]).reset_index(drop=True)
+    print(f"external images: {len(files)} files, {len(u)} unique within each set")
+    return u
+
+
+def check_counts(files: pd.DataFrame, tol: float = 0.03) -> pd.DataFrame:
+    """Files found (before removing byte-identical copies) vs the dataset description; a large gap means the
+    folder layout was not recognised. BG-8 may also ship train/val/test copies, so 'found' counts distinct files."""
+    got = files.drop_duplicates(["set", "path"]).groupby(["set", "label"])["md5"].nunique()
+    rows = []
+    for s, info in SETS.items():
+        if s not in set(files["set"]):
+            continue
+        for lab, n in info["expected"].items():
+            k = int(got.get((s, lab), 0))
+            rows.append({"set": s, "label": lab, "expected": n, "found": k,
+                         "ok": k > 0 if n is None else abs(k - n) <= max(3, tol * n)})
+    return pd.DataFrame(rows)
+
+
+def standardize(df: pd.DataFrame, out_root, workers: int | None = None) -> pd.DataFrame:
+    """Same standardisation as our images (audit._std_one); returns df with ``clean_path``."""
+    out_root = Path(out_root)
+    jobs = [(p, str(out_root / s / l / f"{i}.jpg"), 768, 1.25, 95)
+            for p, s, l, i in zip(df["path"], df["set"], df["label"], df["image_id"])]
+    with ProcessPoolExecutor(workers) as ex:
+        list(ex.map(audit._std_one, jobs, chunksize=8))
+    return df.assign(clean_path=[str(Path(j[1]).relative_to(out_root)) for j in jobs])
+
+
+def _hashes(paths) -> pd.DataFrame:
+    with ProcessPoolExecutor() as ex:
+        recs = list(ex.map(audit.scan_one, list(paths), chunksize=16))
+    return pd.DataFrame([{k: r.get(k) for k in ("path", "md5", "phash", "dhash", "thumb", "ok")} for r in recs])
+
+
+def overlap(ext: pd.DataFrame, ext_root, ours: pd.DataFrame, our_root) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Near duplicates (same thresholds as the main audit) between external sets, ours, and within each set.
+
+    Returns (pairs across datasets, ext with a ``group`` column for within-set burst/near-duplicate groups).
+    """
+    e = _hashes([str(Path(ext_root) / p) for p in ext["clean_path"]]).assign(
+        image_id=ext["image_id"].to_numpy(), label=ext["label"].to_numpy(), src=ext["set"].to_numpy())
+    o = _hashes([str(Path(our_root) / p) for p in ours["clean_path"]]).assign(
+        image_id=ours["image_id"].to_numpy(), label=ours["label"].to_numpy(), src="ours")
+    allh = pd.concat([e, o], ignore_index=True)
+    allh = allh[allh["ok"].astype(bool)].reset_index(drop=True)
+    thumbs = dict(zip(allh["path"], allh["thumb"]))
+    pairs = audit.near_duplicate_pairs(allh, thumbs)
+    src = dict(zip(allh["image_id"], allh["src"]))
+    nd = pairs[pairs["is_near_dup"]].copy()
+    nd["src_a"], nd["src_b"] = nd["a"].map(src), nd["b"].map(src)
+    exact = allh[allh.duplicated("md5", keep=False)]
+    across = nd[nd["src_a"] != nd["src_b"]]
+    within = nd[nd["src_a"] == nd["src_b"]]
+    within = within[within["src_a"] != "ours"]
+    ids = ext["image_id"].tolist()
+    uf = audit._UF(ids)
+    for a, b in zip(within["a"], within["b"]):
+        uf.union(a, b)
+    for _, g in exact[exact["src"] != "ours"].groupby("md5"):
+        xs = g["image_id"].tolist()
+        for x in xs[1:]:
+            uf.union(xs[0], x)
+    ext = ext.assign(group=[uf.find(i) for i in ids])
+    ext_md5 = set(e["md5"])
+    exact_ours = int(o["md5"].isin(ext_md5).sum())
+    print(f"exact copies of our images in the external sets: {exact_ours}; near duplicates across datasets: {len(across)}")
+    return across, ext
+
+
+def runs(base="/kaggle/input", seeds=SEEDS) -> dict:
+    """{(model, training, seed): best.pt} for all 10 models (original) and the 3 background-free models."""
+    out = {}
+    for s in seeds:
+        for (m, kind), f in find_runs(base, seed=s).items():
+            out[(m, kind, s)] = f
+    return out
+
+
+class _Table(torch.utils.data.Dataset):
+    def __init__(self, df, root, tf):
+        self.p = [str(Path(root) / x) for x in df["clean_path"]]
+        self.tf = tf
+
+    def __len__(self):
+        return len(self.p)
+
+    def __getitem__(self, i):
+        from PIL import Image
+        with Image.open(self.p[i]) as im:
+            return self.tf(im.convert("RGB"))
+
+
+@torch.no_grad()
+def predict(ckpt, ext: pd.DataFrame, root, device, batch: int = 64, workers: int = 2) -> np.ndarray:
+    model, dcfg = load_run(ckpt, device)
+    dl = torch.utils.data.DataLoader(_Table(ext, root, eval_transform(dcfg)), batch_size=batch,
+                                     num_workers=workers, pin_memory=device.type == "cuda")
+    P = []
+    for x in dl:
+        with torch.autocast(device.type, dtype=torch.float16, enabled=device.type == "cuda"):
+            P.append(torch.softmax(model(x.to(device)).float(), 1).cpu())
+    del model
+    return torch.cat(P).numpy()
+
+
+def score(ext: pd.DataFrame, probs: np.ndarray, n_boot: int = 2000, seed: int = 0) -> list[dict]:
+    """Per external set: accuracy over all 10 classes; accuracy within the same crop and plant part (argmax over
+    those classes only, e.g. the 3 gourd-leaf classes); rate of predictions in that crop and part;
+    group-weighted accuracy with a 95% bootstrap CI over groups; recall per matched class."""
+    idx = {c: i for i, c in enumerate(CLASSES)}
+    y = ext["label"].map(idx).to_numpy()
+    pred = probs.argmax(1)
+    rng = np.random.default_rng(seed)
+    rows = []
+    for s, g in ext.groupby("set"):
+        ii = g.index.to_numpy()
+        part = [idx[c] for c in SETS[s]["part"]]
+        pred2 = np.array(part)[probs[ii][:, part].argmax(1)]
+        ok, ok2 = pred[ii] == y[ii], pred2 == y[ii]
+        leaf = np.isin(pred[ii], part)
+        grp = g["group"].to_numpy()
+        ug, inv = np.unique(grp, return_inverse=True)
+        gacc = np.bincount(inv, ok) / np.bincount(inv)
+        boot = [gacc[rng.integers(0, len(ug), len(ug))].mean() for _ in range(n_boot)]
+        per_class = {f"recall_{c}": float(ok[g["label"].to_numpy() == c].mean()) for c in SETS[s]["expected"]}
+        rows.append({"set": s, "n": len(ii), "groups": len(ug), "accuracy": float(ok.mean()),
+                     "accuracy_group_weighted": float(gacc.mean()),
+                     "ci95_low": float(np.percentile(boot, 2.5)), "ci95_high": float(np.percentile(boot, 97.5)),
+                     "accuracy_same_part": float(ok2.mean()), "same_part_rate": float(leaf.mean()), **per_class})
+    return rows
+
+
+def confusion(ext: pd.DataFrame, preds: pd.DataFrame) -> pd.DataFrame:
+    """Where the external images go: share of predictions per (set, true label) over all runs."""
+    d = preds.merge(ext[["image_id", "set", "label"]], on="image_id")
+    return pd.crosstab([d["set"], d["label"]], d["pred"], normalize="index").mul(100).round(1)
+
+
+def summarise(res: pd.DataFrame) -> pd.DataFrame:
+    res = res.assign(Model=res["model"].map(lambda m: ZOO[m][1]))
+    cols = [c for c in ["accuracy", "accuracy_group_weighted", "accuracy_same_part", "same_part_rate",
+                        "recall_Gourd_Downy_Mildew", "recall_Gourd_Healthy_Leaf", "recall_Bean_Healthy"] if c in res]
+    t = res.groupby(["set", "Model", "training"])[cols].agg(["mean", "std"]).mul(100).round(1)
+    t[("seeds", "n")] = res.groupby(["set", "Model", "training"]).size()
+    return t
+
+
+def ibean_healthy(out_root) -> pd.DataFrame:
+    """iBean healthy leaves (all official splits) as an external Bean_Healthy set."""
+    from . import benchmark as B
+
+    files = B.download(Path(out_root) / "parquet")
+    man = B.extract(files, Path(out_root) / "raw")
+    h = man[man["label"] == "healthy"]
+    return pd.DataFrame({"set": "ibean_healthy", "label": "Bean_Healthy",
+                         "path": [str(Path(out_root) / "raw" / p) for p in h["clean_path"]], "md5": h["md5"].to_numpy(),
+                         "image_id": [f"ibean_healthy__{m[:12]}" for m in h["md5"]]})
