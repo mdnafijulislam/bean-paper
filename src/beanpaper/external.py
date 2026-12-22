@@ -363,7 +363,7 @@ def plant_on_white(ext: pd.DataFrame, std_root, out_root, mask_dir, min_fg: floa
     return ext[keep].reset_index(drop=True), ext[~keep].reset_index(drop=True)
 
 
-def group_sheet(ext: pd.DataFrame, std_root, white_root, out_png, per_label: int = 16, thumb: int = 140):
+def group_sheet(ext: pd.DataFrame, std_root, white_root, out_png, per_label: int = 48, thumb: int = 140):
     """One frame per duplicate/burst group, raw and plant-on-white side by side, per (set, label): for checking
     masks, leaf side and species by eye."""
     from PIL import Image, ImageDraw
