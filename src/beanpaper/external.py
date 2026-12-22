@@ -118,18 +118,30 @@ def _label(path: str) -> tuple[str | None, str | None]:
 _TS = re.compile(r"IMG_(\d{8}_\d{6}_\d{3})")
 
 
-def capture_time(name: str) -> float | None:
-    """Capture time in seconds from an IMG_YYYYMMDD_HHMMSS_mmm file name, else None."""
+def capture_time(path: str) -> tuple[float | None, str]:
+    """(capture time in s, source): from an IMG_YYYYMMDD_HHMMSS_mmm file name (ms), else from EXIF
+    DateTimeOriginal / DateTime (1 s resolution; e.g. Sirajganj files are named "Healthy (1).jpg"), else None."""
     import datetime as dt
 
-    m = _TS.search(name)
-    return dt.datetime.strptime(m.group(1), "%Y%m%d_%H%M%S_%f").timestamp() if m else None
+    m = _TS.search(Path(path).name)
+    if m:
+        return dt.datetime.strptime(m.group(1), "%Y%m%d_%H%M%S_%f").timestamp(), "filename"
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            e = im.getexif()
+            v = e.get_ifd(0x8769).get(36867) or e.get(306)
+        if v:
+            return dt.datetime.strptime(str(v).strip()[:19], "%Y:%m:%d %H:%M:%S").timestamp(), "exif"
+    except Exception:
+        pass
+    return None, "none"
 
 
 def bursts(df: pd.DataFrame, gap: float = BURST_GAP) -> list[str]:
     """Burst id per row: frames of the same set and class less than ``gap`` s apart share one id. Files whose
-    name carries no capture time get an id of their own (they still join groups through the hash check)."""
-    t = df["source_file"].map(capture_time)
+    name or EXIF carries no capture time get an id of their own (they still join groups through the hash check)."""
+    t = df["capture_time"]
     out = pd.Series([f"{s}__file{i}" for s, i in zip(df["set"], range(len(df)))], index=df.index)
     for (s, lab), g in df[t.notna()].groupby(["set", "label"]):
         tt = t[g.index].sort_values()
@@ -151,6 +163,9 @@ def find_images(base="/kaggle/input") -> pd.DataFrame:
         rows.append({"set": s, "label": lab, "path": str(f), "source_file": f.name,
                      "md5": hashlib.md5(f.read_bytes()).hexdigest()})
     df = pd.DataFrame(rows, columns=["set", "label", "path", "source_file", "md5"])
+    ct = [capture_time(p) for p in df["path"]]
+    df["capture_time"] = [c[0] for c in ct]
+    df["time_source"] = [c[1] for c in ct]
     df["burst"] = bursts(df)
     df["image_id"] = [f"{s}__{l}__{m[:12]}" for s, l, m in zip(df["set"], df["label"], df["md5"])]
     return df
@@ -222,12 +237,13 @@ def overlap(ext: pd.DataFrame, ext_root, ours: pd.DataFrame, our_root) -> tuple[
         xs = g["image_id"].tolist()
         for x in xs[1:]:
             uf.union(xs[0], x)
+    hash_group = [uf.find(i) for i in ids]
     if "burst" in ext:                                         # frames of one burst = one group
         for _, g in ext.groupby("burst"):
             xs = g["image_id"].tolist()
             for x in xs[1:]:
                 uf.union(xs[0], x)
-    ext = ext.assign(group=[uf.find(i) for i in ids])
+    ext = ext.assign(group=[uf.find(i) for i in ids], hash_group=hash_group)
     ext_md5 = set(e["md5"])
     exact_ours = int(o["md5"].isin(ext_md5).sum())
     print(f"exact copies of our images in the external sets: {exact_ours}; near duplicates across datasets: {len(across)}")
@@ -374,3 +390,48 @@ def group_sheet(ext: pd.DataFrame, std_root, white_root, out_png, per_label: int
                 d.text((x + 2, y + thumb), f"{s} / {lab}", fill="black")
         y += thumb + 14
     sheet.save(out_png)
+
+
+def gap_sensitivity(ext: pd.DataFrame, preds: pd.DataFrame, gaps=(2, 5, 10, 20, 60), n_boot: int = 1000,
+                    seed: int = 0) -> pd.DataFrame:
+    """Group-weighted accuracy when frames up to ``gap`` s apart (same set and class) count as one leaf, joined
+    with the hash groups. Where files carry only EXIF time (1 s), a leaf turned and shot again a few seconds
+    later is not a burst at 2 s; larger gaps show how far the result depends on this. ``preds``: one row per
+    image and run (image_id, model, training, seed, pred[, condition])."""
+    rng = np.random.default_rng(seed)
+    keys = [c for c in ["condition", "model", "training", "seed"] if c in preds]
+    rows = []
+    for gap in gaps:
+        b = pd.Series(bursts(ext, gap), index=ext.index)
+        uf = audit._UF(ext["image_id"].tolist())
+        for col in (ext["hash_group"], b):
+            for _, g in ext.groupby(col.to_numpy()):
+                xs = g["image_id"].tolist()
+                for x in xs[1:]:
+                    uf.union(xs[0], x)
+        grp = dict(zip(ext["image_id"], (uf.find(i) for i in ext["image_id"])))
+        d = preds.merge(ext[["image_id", "set", "label"]], on="image_id")
+        d["ok"] = d["pred"] == d["label"]
+        d["grp"] = d["image_id"].map(grp)
+        for k, g in d.groupby(keys + ["set"]):
+            ga = g.groupby("grp")["ok"].mean().to_numpy()
+            boot = [ga[rng.integers(0, len(ga), len(ga))].mean() for _ in range(n_boot)]
+            rows.append({**dict(zip(keys + ["set"], k)), "gap_s": gap, "groups": len(ga),
+                         "accuracy_group_weighted": float(ga.mean()),
+                         "ci95_low": float(np.percentile(boot, 2.5)), "ci95_high": float(np.percentile(boot, 97.5))})
+    return pd.DataFrame(rows)
+
+
+def time_gaps(ext: pd.DataFrame) -> pd.DataFrame:
+    """Distribution of gaps between consecutive capture times per set and class (for choosing/justifying the gap)."""
+    rows = []
+    for (s, lab), g in ext[ext["capture_time"].notna()].groupby(["set", "label"]):
+        d = np.diff(np.sort(g["capture_time"].to_numpy()))
+        if len(d):
+            q = np.percentile(d, [10, 25, 50, 75, 90])
+            rows.append({"set": s, "label": lab, "n": len(g), "time_source": g["time_source"].mode()[0],
+                         "first": pd.to_datetime(g["capture_time"].min(), unit="s"),
+                         "last": pd.to_datetime(g["capture_time"].max(), unit="s"),
+                         **{f"gap_p{p}": round(float(v), 2) for p, v in zip([10, 25, 50, 75, 90], q)},
+                         **{f"bursts_at_{t}s": int(1 + (d > t).sum()) for t in (2, 5, 10, 20, 60)}})
+    return pd.DataFrame(rows)

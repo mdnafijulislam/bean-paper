@@ -114,6 +114,7 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
   - EWU is from the same group as Hasan et al. (Rashid, Hasan, Kamara, Tarin, Rabbi), so the two are not fully independent sources.
   - EWU leaves are shot mostly from the underside on black cloth; our leaves are mostly upper side on white (from the contact sheets). Domain shift: leaf side + background. Plant-on-white separates the background part.
   - EWU bursts: about 58 (Fresh Leaf) and 62 (Mosaic Virus) bursts of ~10 frames, 0.01-0.2 s apart, often zoomed/rotated; grouped by capture time (< 2 s). One leaf may span more than one burst (gaps of 11-30 s), so bursts are an upper bound on distinct leaves; say so. 5 and 3 byte-identical duplicate pairs (Mendeley SHA-256) are removed.
+  - Sirajganj: files are named "Healthy (1).jpg", so capture time comes from EXIF (1 s; vivo X200). Leaves are on white paper, upper side, like ours, so the overlap check against our images matters. A leaf can be turned and re-shot within a few seconds (samples 2 and 3: 4 s apart, same leaf), so report group-weighted accuracy at 2, 5, 10, 20 and 60 s windows (`gap_sensitivity.csv`) with the gap distribution (`time_gaps.csv`). The EXIF date of the three samples is 18 Aug 2025, while the Mendeley description says 17-18 Oct 2025; check this on the full set and report it.
 - [ ] Date-held-out test (optional).
 - [ ] Web app (MobileNetV3-L): deployment section, latency from `table_compute.csv`.
 

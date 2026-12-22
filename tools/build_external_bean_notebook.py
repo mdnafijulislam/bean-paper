@@ -21,9 +21,12 @@ Two conditions: **raw** (as photographed; EWU leaves lie on black cloth) and **p
 background painted white, exactly as for the background-free models in notebook 06).
 
 Before scoring: exact and near-duplicate check against our 4,122 images and between the two sets. Burst shots are
-grouped: EWU names every file by capture time to the millisecond (bursts of about ten frames, 0.01-0.2 s apart,
-often zoomed or rotated), so frames < 2 s apart form one group; groups are also joined by the hash check. The
-group-weighted accuracy (each group once) with a 95% bootstrap CI is the main number.
+grouped by capture time: EWU names every file by capture time to the millisecond (bursts of about ten frames,
+0.01-0.2 s apart, often zoomed or rotated); Sirajganj files ("Healthy (1).jpg") keep it in EXIF (1 s). Frames < 2 s
+apart form one group, joined with the hash groups; the group-weighted accuracy (each group once) with a 95%
+bootstrap CI is the main number. A leaf turned and shot again a few seconds later is not caught at 2 s, so the
+same accuracy is also given with 5, 10, 20 and 60 s windows (`gap_sensitivity.csv`), next to the gap distribution
+(`time_gaps.csv`).
 
 **Setup on Kaggle**
 1. Kaggle → **Datasets → New Dataset**: upload the zipped **Bean** folder of the EWU download as `ewu-bean-leaf`
@@ -74,6 +77,7 @@ across.to_csv(OUT / "near_duplicates_across_datasets.csv", index=False)
 display(across.groupby(["src_a", "src_b"]).size().rename("pairs").to_frame() if len(across) else "no near duplicates across datasets")
 groups = ext.groupby(["set", "label"]).agg(images=("image_id", "size"), bursts=("burst", "nunique"), groups=("group", "nunique"))
 groups.to_csv(OUT / "groups.csv"); display(groups)
+gaps = X.time_gaps(ext); gaps.to_csv(OUT / "time_gaps.csv", index=False); display(gaps)
 ext.drop(columns=["path"]).to_csv(OUT / "external_images.csv", index=False)
 leak = set(across.a) | set(across.b)
 ext = ext[~ext.image_id.isin(leak)].reset_index(drop=True)   # anything that matches another dataset is not external
@@ -107,7 +111,9 @@ for key in need:
     print(f"{key[0]:18s} {key[1]:16s} seed {key[2]:4d}",
           *[f"{r['condition']}/{r['set']}: {100*r['accuracy_group_weighted']:.1f}%" for r in last], f"({time.time()-t0:.0f}s)")
 res = pd.DataFrame(res); preds = pd.concat(preds, ignore_index=True)
-res.to_csv(OUT / "external_runs.csv", index=False); preds.to_csv(OUT / "external_predictions.csv", index=False)"""),
+res.to_csv(OUT / "external_runs.csv", index=False); preds.to_csv(OUT / "external_predictions.csv", index=False)
+sens = X.gap_sensitivity(ext, preds); sens.to_csv(OUT / "gap_sensitivity.csv", index=False)
+display(sens.groupby(["condition", "set", "training", "gap_s"])[["groups", "accuracy_group_weighted"]].mean().round(3))"""),
 md("## 5 · Results"),
 code("""summ = X.summarise(res); summ.to_csv(OUT / "external_summary.csv"); display(summ)
 for cond in CONDS:
