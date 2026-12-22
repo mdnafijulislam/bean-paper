@@ -65,13 +65,16 @@ def _label(path: str) -> tuple[str | None, str | None]:
     parts = Path(p).parts
     if any("aug" in x for x in parts) or any(x in OTHER_CROPS for x in parts):
         return None, None
-    if "bottle gourd" in p and "downey mildew" in p:          # Hasan et al. folder names (sic "Downey")
+    # Hasan et al.: folder names "Downey mildew" (sic) and "Fresh leaf". Other crops are dropped above, so this
+    # also works when only the "Bottle gourd" folder was uploaded and Kaggle removed that top folder.
+    leaf = parts[-2] if len(parts) > 1 else ""
+    if leaf == "downey mildew":
         return "hasan2024", "Gourd_Downy_Mildew"
-    if "bottle gourd" in p and "fresh leaf" in p:
+    if leaf == "fresh leaf":
         return "hasan2024", "Gourd_Healthy_Leaf"
-    if "gourd" not in p:                                       # BG-8: bottle gourd only
+    if "gourd" not in p:                                       # BG-8: bottle gourd only; "Train Augmented" dropped above
         return None, None
-    leaf_dir = parts[-2] if len(parts) > 1 else ""
+    leaf_dir = leaf
     if re.search(r"downy", leaf_dir):
         return "bg8", "Gourd_Downy_Mildew"
     if re.search(r"healthy", leaf_dir) and "early" not in leaf_dir:
