@@ -91,6 +91,12 @@ def find_images(base="/kaggle/input") -> pd.DataFrame:
             continue
         rows.append({"set": s, "label": lab, "path": str(f), "md5": hashlib.md5(f.read_bytes()).hexdigest()})
     df = pd.DataFrame(rows, columns=["set", "label", "path", "md5"])
+    # BG-8 ships originals and augmented training copies. If a folder named "original..." exists, use only it,
+    # so augmented copies in folders without "aug" in the name cannot slip in.
+    bg = df["set"] == "bg8"
+    orig = df["path"].str.lower().map(lambda p: any("original" in x for x in Path(p).parts))
+    if (bg & orig).any():
+        df = df[~bg | orig].reset_index(drop=True)
     df["image_id"] = [f"{s}__{l}__{m[:12]}" for s, l, m in zip(df["set"], df["label"], df["md5"])]
     return df
 
