@@ -94,12 +94,12 @@ Status: `[ ]` not yet written · `[x]` in the paper (add the location).
   - DINOv2 uses the last-block input (norm1), with patch tokens arranged as a 16×16 grid.
 - [ ] **Energy on plant** vs plant area, overall and per class, for each model.
 - [ ] **Figures.** `fig_gradcam_all_models.pdf` (10 models) and `fig_gradcam_original_vs_nobg.pdf` (3 pairs).
-- [ ] **Ratio table.** Energy on plant ÷ plant area: 1.43–1.96 for ResNet50V2, ConvNeXt-T, Swin-T, MobileNetV2, DINOv2 and Custom CNN; 1.02–1.11 (diffuse) for VGG16, the EfficientNets and MobileNetV3-L.
+- [ ] **Ratio table** (`energy_ratio.csv`, Grad-CAM, LayerCAM and Score-CAM). Energy on plant ÷ plant area: 1.43–1.96 for ResNet50V2, ConvNeXt-T, Swin-T, MobileNetV2, DINOv2 and Custom CNN; 1.02–1.11 (diffuse) for VGG16, the EfficientNets and MobileNetV3-L.
 - [ ] **Paired Wilcoxon, original vs background-free.** Change is ≤0.03 for all three models.
-- [ ] **Limitation.** Grad-CAM is coarse and diffuse for VGG16 and the EfficientNets, and VGG16 shows a border pattern. State this, with the bug-fixed layer list (post-activation maps).
+- [ ] **Diffuse Grad-CAM (VGG16, EfficientNets, MobileNetV3-L)** is resolved by LayerCAM (EfficientNets, MobileNetV3-L) and Score-CAM (VGG16); report the Grad-CAM numbers too, with the post-activation layer list.
 - [ ] **LayerCAM** (Jiang et al. 2021), last layer fused with one stage earlier, all 13 runs. Report energy on plant (per class) and both figures (`fig_layercam_*.pdf`). Result: EfficientNet-B0 1.06→1.29, EfficientNetV2-B0 1.08→1.39, MobileNetV3-L 1.11→1.32, DINOv2 1.45→2.05; VGG16 stays diffuse (0.97). VGG16 is checked with Score-CAM (next item).
-- [ ] **Score-CAM** (Wang et al. 2020), gradient-free, all 13 runs: energy on plant, ratio table (`energy_ratio.csv`), per class, figures `fig_scorecam_*.pdf`. Methods: explain why gradient maps of VGG16 are diffuse (7×7 fc6 position weights) and why a gradient-free map settles it. Drop the VGG16 limitation if Score-CAM localises it; otherwise report it with the deletion result.
-- [ ] **Faithfulness (deletion AUC, Petsiuk et al. 2018).** Grad-CAM vs LayerCAM vs Score-CAM vs a smooth random map (7×7 noise up-sampled) per model, with Wilcoxon p-values (`faithfulness_deletion.csv`, from the notebook 07 rerun). Explain in Methods why a per-pixel random map is not a fair reference.
+- [ ] **Score-CAM** (Wang et al. 2020), gradient-free, all 13 runs (`fig_scorecam_*.pdf`, `scorecam_energy_per_class.csv`). VGG16: ratio 1.35 (background-free 1.49), 93–95% of photos above plant area, so the VGG16 limitation is dropped. Methods: explain why VGG16's gradient maps are diffuse (7×7 fc6 position weights). Report that Score-CAM is flat for ConvNeXt-T, Swin-T and DINOv2 (ratio ≈ 1.0, deletion ≈ random) as a limitation of Score-CAM on those architectures.
+- [ ] **Faithfulness (deletion AUC, Petsiuk et al. 2018)**, smooth random reference (7×7 noise up-sampled), Wilcoxon (`faithfulness_deletion.csv`). Grad-CAM and LayerCAM beat random in all 13 runs (p < 0.001); LayerCAM most faithful in 11/13 → LayerCAM is the main heat-map figure. Explain in Methods why a per-pixel random map is not a fair reference.
 
 ## 9. Still to run (add results here when done)
 - [ ] Public benchmark (notebook 04): iBean plus a Bangladesh bean dataset, naive vs grouped split.

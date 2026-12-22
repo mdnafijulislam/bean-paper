@@ -1,0 +1,14 @@
+Model,training,plant_area,gradcam_ratio_median,layercam_ratio_median,scorecam_ratio_median,gradcam_pct_above_area,layercam_pct_above_area,scorecam_pct_above_area
+ConvNeXt-T,original,0.402,1.758,1.683,0.997,89.322,94.068,33.898
+Custom CNN,background-free,0.402,1.489,1.412,1.225,94.576,92.203,77.288
+Custom CNN,original,0.402,1.425,1.329,1.476,96.102,87.119,98.814
+DINOv2 ViT-S/14,original,0.326,1.451,2.047,1.005,75.932,95.593,82.542
+EfficientNet-B0,original,0.402,1.061,1.294,1.225,57.797,66.949,89.153
+EfficientNetV2-B0,original,0.402,1.082,1.385,1.145,65.763,70.169,79.322
+MobileNetV2,original,0.402,1.588,1.542,1.546,90.508,89.661,86.61
+MobileNetV3-L,background-free,0.402,1.046,1.2,1.125,56.102,60.339,89.153
+MobileNetV3-L,original,0.402,1.105,1.324,1.112,62.712,68.644,85.085
+ResNet50V2,original,0.353,1.958,1.897,1.898,97.966,98.814,98.475
+Swin-T,original,0.384,1.651,1.506,0.994,98.305,97.627,9.153
+VGG16,background-free,0.402,1.021,1.068,1.492,54.237,58.475,95.085
+VGG16,original,0.402,1.023,0.97,1.349,56.441,46.441,93.39

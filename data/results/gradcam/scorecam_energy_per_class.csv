@@ -1,0 +1,13 @@
+Model,plant_area,ConvNeXt-T,Custom CNN,Custom CNN,DINOv2 ViT-S/14,EfficientNet-B0,EfficientNetV2-B0,MobileNetV2,MobileNetV3-L,MobileNetV3-L,ResNet50V2,Swin-T,VGG16,VGG16
+training,,original,background-free,original,original,original,original,original,background-free,original,original,original,background-free,original
+label,,,,,,,,,,,,,,
+Bacterial_Pathogen,0.18,0.19,0.12,0.5,0.15,0.29,0.29,0.55,0.26,0.26,0.56,0.18,0.58,0.52
+Bean_Halo_Blight,0.54,0.56,0.8,0.81,0.44,0.6,0.6,0.79,0.6,0.59,0.87,0.53,0.78,0.73
+Bean_Healthy,0.57,0.58,0.69,0.73,0.48,0.62,0.58,0.63,0.6,0.6,0.74,0.56,0.74,0.66
+Bean_No_Disease,0.15,0.15,0.56,0.56,0.12,0.22,0.24,0.53,0.21,0.2,0.43,0.14,0.51,0.34
+Bean_Yellow_Mosaic,0.49,0.5,0.7,0.75,0.41,0.57,0.55,0.76,0.55,0.54,0.79,0.48,0.79,0.71
+Gourd_Blossom_Rot,0.21,0.21,0.28,0.39,0.17,0.31,0.29,0.46,0.26,0.26,0.5,0.2,0.56,0.52
+Gourd_Downy_Mildew,0.52,0.53,0.57,0.65,0.45,0.59,0.57,0.68,0.56,0.55,0.7,0.51,0.61,0.62
+Gourd_Gray_Mold,0.48,0.49,0.55,0.64,0.4,0.58,0.52,0.62,0.52,0.52,0.66,0.47,0.59,0.54
+Gourd_Healthy,0.16,0.16,0.15,0.23,0.14,0.25,0.25,0.34,0.2,0.2,0.44,0.15,0.46,0.37
+Gourd_Healthy_Leaf,0.34,0.34,0.53,0.53,0.28,0.44,0.38,0.49,0.39,0.38,0.46,0.33,0.38,0.39
