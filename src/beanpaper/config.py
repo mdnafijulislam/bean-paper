@@ -48,3 +48,14 @@ PLANT_PART = {
 }
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
+
+# Names shown in the paper, final figures, tables and the web app. Internal labels (folder names, manifests,
+# checkpoints, result CSVs) stay as in the dataset, so no retraining or re-run is needed. The author renamed
+# Bacterial_Pathogen to show that it is a bean (shim, Lablab purpureus) class like the others.
+DISPLAY_NAMES = {c: c for c in CLASSES} | {"Bacterial_Pathogen": "Bean_Bacterial_Pathogen"}
+
+
+def display_name(label: str, spaces: bool = False) -> str:
+    """Paper / figure / web-app name of an internal class label."""
+    name = DISPLAY_NAMES.get(label, label)
+    return name.replace("_", " ") if spaces else name
