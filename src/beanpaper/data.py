@@ -54,14 +54,14 @@ class ImageTable(Dataset):
     """Rows of a manifest; ``path_col`` is relative to ``root``."""
 
     def __init__(self, df: pd.DataFrame, root: str | Path, transform,
-                 path_col: str = "clean_path"):
+                 path_col: str = "clean_path", classes: list[str] | None = None):
         self.df = df.reset_index(drop=True)
         self.root = Path(root)
         self.tf = transform
         self.paths = [str(self.root / p) for p in self.df[path_col]]
-        self.y = self.df["label"].map({c: i for i, c in enumerate(CLASSES)}).to_numpy()
+        self.y = self.df["label"].map({c: i for i, c in enumerate(classes or CLASSES)}).to_numpy()
         if np.isnan(self.y.astype(float)).any():
-            raise ValueError("label not in config.CLASSES")
+            raise ValueError("label not in the class list")
 
     def __len__(self):
         return len(self.df)
