@@ -1,0 +1,11 @@
+Model,timm weights,Mode,Input,Batch,Stage 1 (frozen) epochs / lr,Stage 2 epochs / lr backbone / head,Patience,Weight decay,Label smoothing,Dropout
+VGG16,vgg16.tv_in1k,finetune,224,32,5 / 0.001,30 / 0.0001 / 0.001,7,0.05,0.1,0.3
+ResNet50V2,resnetv2_50.a1h_in1k,finetune,224,32,5 / 0.001,30 / 0.0001 / 0.001,7,0.05,0.1,0.3
+EfficientNet-B0,efficientnet_b0.ra_in1k,finetune,224,32,5 / 0.001,30 / 0.0001 / 0.001,7,0.05,0.1,0.3
+EfficientNetV2-B0,tf_efficientnetv2_b0.in1k,finetune,224,32,5 / 0.001,30 / 0.0001 / 0.001,7,0.05,0.1,0.3
+MobileNetV2,mobilenetv2_100.ra_in1k,finetune,224,32,5 / 0.001,30 / 0.0001 / 0.001,7,0.05,0.1,0.3
+MobileNetV3-L,mobilenetv3_large_100.ra_in1k,finetune,224,32,5 / 0.001,30 / 0.0001 / 0.001,7,0.05,0.1,0.3
+ConvNeXt-T,convnext_tiny.fb_in1k,finetune,224,32,5 / 0.001,30 / 0.0001 / 0.001,7,0.05,0.1,0.3
+Swin-T,swin_tiny_patch4_window7_224.ms_in1k,finetune,224,32,5 / 0.001,30 / 3e-05 / 0.00030000000000000003,7,0.05,0.1,0.3
+DINOv2 ViT-S/14,vit_small_patch14_dinov2.lvd142m,linear_probe,224,32,–,60 / 0.001,7,0.05,0.1,0.3
+Custom CNN,,scratch,224,32,–,60 / 0.001,12,0.05,0.1,0.3

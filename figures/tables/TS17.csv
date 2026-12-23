@@ -1,0 +1,11 @@
+label,n_full,full,n_lf,leak_free,n_strict,strict
+Bacterial_Pathogen,62.0,100.0,61,100.0,13,100.0
+Bean_Halo_Blight,42.0,99.13,22,98.33,8,95.42
+Bean_Healthy,120.0,99.61,70,99.33,45,98.96
+Bean_No_Disease,65.0,99.18,45,99.7,9,98.52
+Bean_Yellow_Mosaic,56.0,100.0,56,100.0,41,100.0
+Gourd_Blossom_Rot,48.0,100.0,48,100.0,47,100.0
+Gourd_Downy_Mildew,57.0,99.94,57,99.94,54,99.94
+Gourd_Gray_Mold,59.0,99.83,59,99.83,56,99.82
+Gourd_Healthy,23.0,99.57,23,99.57,22,99.55
+Gourd_Healthy_Leaf,58.0,100.0,58,100.0,49,100.0

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "T1",
+  "title": "Dataset: classes, plant part, source and grouped split",
+  "note": "4,154 files; 32 exact duplicates removed. Copy groups use the 4-bit rotation/flip-invariant hash (a lower bound on distinct objects).",
+  "file": "T1.csv"
+ },
+ {
+  "id": "T2",
+  "title": "Comparison with published studies",
+  "note": "DRAFT: values copied from the literature census; each will be re-checked against the paper before submission.",
+  "file": "T2.csv"
+ },
+ {
+  "id": "T3",
+  "title": "Training settings (identical for seeds 42, 123, 2025)",
+  "note": "AdamW, cosine schedule with 1 warm-up epoch, AMP, class-weighted cross-entropy, model selection on validation macro-F1; augmentation on training images only.",
+  "file": "T3.csv"
+ },
+ {
+  "id": "T4",
+  "title": "Test-set results (590 images, mean \u00b1 SD over 3 seeds)",
+  "note": "High ECE with near-perfect accuracy = under-confidence from label smoothing (Fig. S reliability).",
+  "file": "T4.csv"
+ },
+ {
+  "id": "T5",
+  "title": "Model size and cost",
+  "note": "CPU: Kaggle CPU, batch 1, 100 iterations.",
+  "file": "T5.csv"
+ },
+ {
+  "id": "T6",
+  "title": "Accuracy on test subsets without copies in train/val (%, mean of 3 seeds)",
+  "note": "Leak-free = test images whose copy group has no train/val member. DINOv2-strict also drops images whose nearest training image is as similar as known copies.",
+  "file": "T6.csv"
+ },
+ {
+  "id": "T7",
+  "title": "Grouped 5-fold cross-validation (%, mean \u00b1 SD over folds)",
+  "note": "",
+  "file": "T7.csv"
+ },
+ {
+  "id": "T8",
+  "title": "Stress tests: test accuracy (%) under background removal and corruptions (mean of 3 seeds)",
+  "note": "Chance = 10%. All 25 variants in Table S3 and Fig. S stress.",
+  "file": "T8.csv"
+ },
+ {
+  "id": "T9",
+  "title": "Original vs background-free training (test accuracy %, mean \u00b1 SD of 3 seeds)",
+  "note": "Background-free models trained on IS-Net plant-on-white images; 92 images whose mask failed were dropped (Table S5).",
+  "file": "T9.csv"
+ },
+ {
+  "id": "T10",
+  "title": "Explanation quality: energy on plant \u00f7 plant area (median) and deletion AUC (lower = more faithful)",
+  "note": "All Grad-CAM and LayerCAM deletion curves differ from random (p < 0.001).",
+  "file": "T10.csv"
+ },
+ {
+  "id": "T11",
+  "title": "External test on four public sets from other groups, no retraining (mean \u00b1 SD of 3 seeds)",
+  "note": "Only label-matched classes scored. Crop-known = prediction restricted to the classes of the right crop.",
+  "file": "T11.csv"
+ },
+ {
+  "id": "T12",
+  "title": "Few-shot adaptation to external bottle-gourd sets (3 draws)",
+  "note": "k = 0 rows are controls (no adaptation; or extra training on our data only). Hasan in-set results are confounded by capture session.",
+  "file": "T12.csv"
+ },
+ {
+  "id": "T13",
+  "title": "Public benchmark iBean (same 10 models and training recipe)",
+  "note": "Official split (128 test) and our grouped split (195 test). No duplicates found in iBean.",
+  "file": "T13.csv"
+ },
+ {
+  "id": "TS1",
+  "title": "Copies across the split per class (4-bit invariant hash)",
+  "note": "",
+  "file": "TS1.csv"
+ },
+ {
+  "id": "TS2",
+  "title": "Cross-validation accuracy per fold (%)",
+  "note": "",
+  "file": "TS2.csv"
+ },
+ {
+  "id": "TS3",
+  "title": "All stress variants, every model (accuracy)",
+  "note": "",
+  "file": "TS3.csv"
+ },
+ {
+  "id": "TS4",
+  "title": "Background-only and border-only accuracy per class (%)",
+  "note": "",
+  "file": "TS4.csv"
+ },
+ {
+  "id": "TS5",
+  "title": "Images dropped from background-free training (failed masks) per class",
+  "note": "",
+  "file": "TS5.csv"
+ },
+ {
+  "id": "TS6",
+  "title": "External sets: images expected and found",
+  "note": "",
+  "file": "TS6.csv"
+ },
+ {
+  "id": "TS7",
+  "title": "Where external bottle-gourd predictions go (% of images, mean over models)",
+  "note": "",
+  "file": "TS7.csv"
+ },
+ {
+  "id": "TS8",
+  "title": "External hyacinth bean: burst-gap sensitivity (mean over models)",
+  "note": "",
+  "file": "TS8.csv"
+ },
+ {
+  "id": "TS9",
+  "title": "Per-class precision, recall and F1 on the test set (%, mean of 3 seeds)",
+  "note": "",
+  "file": "TS9.csv"
+ },
+ {
+  "id": "TS10",
+  "title": "Source-confound tests: classifiers on metadata or border colour only",
+  "note": "",
+  "file": "TS10.csv"
+ },
+ {
+  "id": "TS11",
+  "title": "Image quality per class and source (median [IQR])",
+  "note": "",
+  "file": "TS11.csv"
+ },
+ {
+  "id": "TS12",
+  "title": "Bean_Healthy accuracy by photo source",
+  "note": "",
+  "file": "TS12.csv"
+ },
+ {
+  "id": "TS13",
+  "title": "Paired difference in macro-F1, best model vs others (bootstrap 95% CI)",
+  "note": "",
+  "file": "TS13.csv"
+ },
+ {
+  "id": "TS14",
+  "title": "McNemar tests, all 45 model pairs (majority vote of seeds, Holm)",
+  "note": "",
+  "file": "TS14.csv"
+ },
+ {
+  "id": "TS15",
+  "title": "Gain from fine-tuning (validation macro-F1)",
+  "note": "",
+  "file": "TS15.csv"
+ },
+ {
+  "id": "TS16",
+  "title": "Phone-photo capture dates per class",
+  "note": "",
+  "file": "TS16.csv"
+ },
+ {
+  "id": "TS17",
+  "title": "Leak-free accuracy per class (%)",
+  "note": "",
+  "file": "TS17.csv"
+ }
+]

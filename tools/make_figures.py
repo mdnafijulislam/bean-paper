@@ -253,8 +253,8 @@ def fig_external():
     d = pd.concat([g, b], ignore_index=True)
     d = d[d.training == "original"]
     sets = [("hasan2024", "raw", "Bottle gourd\nHasan 2024"), ("bg8", "raw", "Bottle gourd\nBG-8"),
-            ("ewu2024", "raw", "Shim\nEWU 2024"), ("ewu2024", "plant_on_white", "Shim, EWU\nplant on white"),
-            ("sirajganj2025", "raw", "Shim\nSirajganj 2025"), ("sirajganj2025", "plant_on_white", "Shim, Sirajganj\nplant on white")]
+            ("ewu2024", "raw", "Hyacinth bean\nEWU 2024"), ("ewu2024", "plant_on_white", "Hyacinth bean, EWU\nplant on white"),
+            ("sirajganj2025", "raw", "Hyacinth bean\nSirajganj 2025"), ("sirajganj2025", "plant_on_white", "Hyacinth bean, Sirajganj\nplant on white")]
     fig, axes = plt.subplots(1, len(sets), figsize=(S.DOUBLE_COL, 2.7), sharey=True)
     y = np.arange(len(ORDER))[::-1]
     for ax, (s, cnd, title) in zip(axes, sets):
@@ -405,11 +405,11 @@ def fig_workflow():
     def arrow(x0, y0, x1, y1):
         ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", lw=0.8, color="black", mutation_scale=7))
 
-    box(0.5, 4, 15, 32, "Data", "4,154 photos (4,122 kept)\n10 classes: shim (Lablab),\nbottle gourd; leaf, pod, fruit\n\nauthors' phone photos\n+ public dataset (PNG)", BLUE)
+    box(0.5, 4, 15, 32, "Data", "4,154 photos (4,122 kept)\n10 classes: hyacinth bean\n(Lablab purpureus), bottle gourd; leaf, pod, fruit\n\nauthors' phone photos\n+ public dataset (PNG)", BLUE)
     box(19, 4, 18, 32, "Audit", "exact / near duplicates\nrotated, flipped, rescaled\ncopies (invariant hash)\nburst shots \u2192 groups\nmetadata and background\nconfound tests\nstandardise format\ngrouped 70/15/15 split", ORANGE)
     box(40.5, 4, 15, 32, "Training", "9 pretrained models\n+ 1 custom CNN\n3 seeds each\nclass-weighted loss\ntwo-stage fine-tuning\nmacro-F1 selection\n\n+ background-free\nretrain (3 models)", GREEN)
     box(59, 21, 40.5, 15, "In-dataset evaluation", "held-out test (full and leak-free), bootstrap CI, McNemar\ngrouped 5-fold CV, shortcut and robustness tests\nGrad-CAM / LayerCAM / Score-CAM with faithfulness", VERM)
-    box(59, 4, 40.5, 14.5, "Out-of-dataset evaluation", "4 public sets from other groups, no retraining\n(bottle gourd: Hasan, BG-8; shim: EWU, Sirajganj)\nfew-shot adaptation (k = 5/10/20) | iBean benchmark", PINK)
+    box(59, 4, 40.5, 14.5, "Out-of-dataset evaluation", "4 public sets from other groups, no retraining\n(bottle gourd: Hasan, BG-8; hyacinth bean: EWU, Sirajganj)\nfew-shot adaptation (k = 5/10/20) | iBean benchmark", PINK)
     arrow(16.3, 20, 18.6, 20); arrow(37.8, 20, 40.1, 20); arrow(56.3, 25, 58.6, 28); arrow(56.3, 15, 58.6, 11)
     fig.tight_layout(pad=0.2)
     S.save(fig, OUT / "fig_workflow")

@@ -5,3 +5,17 @@ data/raw/
 outputs/
 clean/
 *.zip
+# image-wrapper figures rebuilt by tools/make_supp.py from photos/panels (large; not versioned)
+figures/fig_xai_maps.*
+figures/fig_dataset.*
+figures/figS_audit_*
+figures/figS_group_sheets.*
+figures/figS_invariant_pairs.*
+figures/figS_nearest.*
+figures/figS_mask_check.*
+figures/figS_nobg_examples.*
+figures/figS_gradcam.*
+figures/figS_scorecam.*
+figures/figS_layercam_nobg.*
+figures/figS_external_bean_groups.*
+figures/draft_review.pdf
