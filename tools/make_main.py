@@ -337,8 +337,8 @@ def fig3():
         s.set_visible(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.01); cb.ax.tick_params(labelsize=5); cb.outline.set_visible(False)
     cb.set_label("F1 (%)", fontsize=5.5)
-    ax.text(2, 10.4, "hyacinth bean", ha="center", fontsize=5.8, color=CLS_COL["Bean_Halo_Blight"], style="italic")
-    ax.text(7, 10.4, "bottle gourd", ha="center", fontsize=5.8, color=CLS_COL["Gourd_Downy_Mildew"], style="italic")
+    ax.text(2, 10.75, "hyacinth bean", ha="center", fontsize=5.8, color=CLS_COL["Bean_Halo_Blight"], style="italic")
+    ax.text(7, 10.75, "bottle gourd", ha="center", fontsize=5.8, color=CLS_COL["Gourd_Downy_Mildew"], style="italic")
     lab(ax, "f", "", x=-0.02, y=1.06)
     ax.text(0.03, 1.06, "Per-class F1, every model (mean of 3 seeds)", transform=ax.transAxes, fontsize=6.8, va="bottom")
     fig.text(0.5, 0.005, "   ".join(f"{ABBR[c]} {SHORT[c].lower()} ({PLANT_PART[c].lower()})" for c in CLASSES),
