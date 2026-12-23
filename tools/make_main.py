@@ -638,14 +638,19 @@ LEG = {
 
 
 def grouped(t2):
-    groups = [("", 1), ("Size", 2), ("Held-out test (590)", 4), ("Copy-free subsets", 2), ("CV", 1),
-              ("Stress tests", 3), ("External, no retraining", 4), ("Benchmark", 1)]
-    top = "".join(f"<th colspan={n} style='text-align:center;border-bottom:0.6pt solid #222'>{g}</th>" for g, n in groups)
-    sub = "".join(f"<th>{html.escape(c)}</th>" for c in t2.columns)
-    rows = ""
-    for _, r in t2.iterrows():
-        rows += "<tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for v in r.values) + "</tr>"
-    return f"<table><thead><tr>{top}</tr><tr>{sub}</tr></thead><tbody>{rows}</tbody></table>"
+    """Table 2 as two stacked blocks with the same model rows, so it fits a portrait page."""
+    blocks = [[("", ["Model"]), ("Held-out test (590 images)", ["Accuracy", "Macro-F1", "MCC", "ECE (%)"]),
+               ("Copy-free subsets", ["Leak-free", "Strict"]), ("Grouped CV", ["5-fold CV"])],
+              [("", ["Model"]), ("Stress tests", ["Plant on white", "Bg. only", "Noise σ40"]),
+               ("External sets, no retraining", ["Hasan", "BG-8", "EWU", "Sirajganj"]), ("Benchmark", ["iBean"])]]
+    out = ""
+    for k, blk in enumerate(blocks):
+        cols = [c for _, cs in blk for c in cs]
+        top = "".join(f"<th colspan={len(cs)} class=grp>{g}</th>" for g, cs in blk)
+        sub = "".join(f"<th>{html.escape(c)}</th>" for c in cols)
+        rows = "".join("<tr>" + "".join(f"<td>{html.escape(str(r[c]))}</td>" for c in cols) + "</tr>" for _, r in t2.iterrows())
+        out += f"<p class=blk>{'a' if k == 0 else 'b'}</p><table><thead><tr>{top}</tr><tr>{sub}</tr></thead><tbody>{rows}</tbody></table>"
+    return out
 
 
 def review(out):
@@ -653,10 +658,10 @@ def review(out):
     css = """@page{size:A4;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#222}
 h1{font-size:14pt;margin:0 0 4pt}h2{font-size:11pt}.item{page-break-inside:avoid;page-break-after:always}
 img{width:174mm;display:block;margin:4pt 0}.leg{font-size:8pt;line-height:1.35;max-width:174mm}
-table{border-collapse:collapse;font-size:6.4pt;width:100%}th{border-top:1.2pt solid #222;border-bottom:0.6pt solid #222;
+table{border-collapse:collapse;font-size:7pt;width:100%}th{border-top:1.2pt solid #222;border-bottom:0.6pt solid #222;
 padding:2pt 3pt;text-align:left;font-weight:bold;background:#fff}td{padding:1.6pt 3pt;border-bottom:0.3pt solid #e3e3e3}
 tr:last-child td{border-bottom:1.2pt solid #222}.land{width:267mm}.note{font-size:7pt;color:#555}
-.rot{page:land}@page land{size:A4 landscape;margin:12mm}.ph{color:#B03A2E;font-style:italic}"""
+.grp{text-align:center;border-bottom:0.6pt solid #222}.blk{font-weight:bold;margin:8pt 0 2pt}.ph{color:#B03A2E;font-style:italic}"""
     parts = [f"""<div class=item><h1>Main display items, designed draft</h1>
 <p>Scientific Reports allows 8 display items (figures and tables together). This draft uses 6 figures and 2 tables.
 Every other result is in the supplement and is cited in the text with its key number.</p>
@@ -665,10 +670,11 @@ Every other result is in the supplement and is cited in the text with its key nu
         parts.append(f"<div class=item><img src='{(OUT / f'Fig{k}.png').as_uri()}'><p class=leg>{LEG[f'Fig{k}']}</p></div>")
     parts.append("<div class=item><p class=leg><b>Table 1. Dataset.</b> Classes, plant part, source, grouped split and number of "
                  "distinct objects (copy groups; a lower bound).</p>" + t1.to_html(index=False, border=0, na_rep="") + "</div>")
-    parts.append("<div class='item rot'><p class=leg><b>Table 2. All models on every test.</b> Test: 590 held-out images, mean ± SD of "
-                 "three seeds. Leak-free (499) and DINOv2-strict (344) subsets. Five-fold CV: mean ± SD over folds. Plant on white, "
-                 "background only and noise σ 40: stress tests. External sets: group-weighted accuracy, no retraining (2 classes each). "
-                 "iBean: official test split after retraining with the same recipe. All values in %, except parameters, CPU latency and MCC.</p>"
+    parts.append("<div class=item><p class=leg><b>Table 2. All models on every test.</b> (<b>a</b>) Held-out test: 590 images, mean ± SD of "
+                 "three seeds; leak-free (499) and DINOv2-strict (344) subsets; grouped five-fold CV, mean ± SD over folds. (<b>b</b>) Stress "
+                 "tests (plant on white, background only, Gaussian noise σ = 40); external sets: group-weighted accuracy without retraining "
+                 "(2 classes each); iBean: official test split after retraining with the same recipe. All values in %, except MCC. "
+                 "Size and CPU latency: Fig. 2c and Supplementary Table S21.</p>"
                  + grouped(t2) + "</div>")
     page = OUT / "_review.html"
     page.write_text(f"<html><head><meta charset=utf-8><style>{css}</style></head><body>{''.join(parts)}</body></html>")

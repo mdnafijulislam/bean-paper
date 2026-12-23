@@ -33,15 +33,18 @@ OUT = ROOT / "figures"
 S.apply()
 BLUE, ORANGE, GREEN, VERM, PINK, SKY = S.OKABE_ITO[:6]
 GREY = "#8c8c8c"
+# same look as the main figures (tools/make_main.py)
+import make_main as MM  # noqa: E402
+from cycler import cycler  # noqa: E402
+SHADE = dict(zip(ORDER, ["#56606E", "#A3ABB6", "#0E6E63", "#1B9E8F", "#5CC2B5", "#9ED9CF", "#2C5AA0",
+                         "#8250A8", "#C29BDF", "#D8772B"]))
+plt.rcParams["axes.prop_cycle"] = cycler(color=[SHADE[m] for m in ORDER])
 SEEDS = ["seed42", "seed123", "seed2025"]
-ABBR = {"Bacterial_Pathogen": "B-BP", "Bean_Halo_Blight": "B-HB", "Bean_Healthy": "B-H", "Bean_No_Disease": "B-ND",
-        "Bean_Yellow_Mosaic": "B-YM", "Gourd_Blossom_Rot": "G-BR", "Gourd_Downy_Mildew": "G-DM",
-        "Gourd_Gray_Mold": "G-GM", "Gourd_Healthy": "G-H", "Gourd_Healthy_Leaf": "G-HL"}
+ABBR = MM.ABBR
 AB = [ABBR[c] for c in CLASSES]
 # two colour families: bean = blues/greens, gourd = oranges/reds
-CLS_COL = dict(zip(CLASSES, ["#08306b", "#2171b5", "#6baed6", "#41ab5d", "#006d2c",
-                             "#7f2704", "#d94801", "#fd8d3c", "#e7298a", "#fdae6b"]))
-SEQ = LinearSegmentedColormap.from_list("seq", ["#ffffff", "#c6dbef", "#2171b5", "#08306b"])
+CLS_COL = MM.CLS_COL
+SEQ = MM.BLUES
 DRAFT = dict(fontsize=6, color=VERM, style="italic")
 
 
@@ -434,30 +437,31 @@ def figS_gap():
 
 
 def figS_source():
-    b = pd.read_csv(R / "source" / "bean_healthy_by_source_per_model.csv")
-    fig, ax = plt.subplots(figsize=(S.SINGLE_COL, 2.4))
-    piv = b.set_index("model").reindex(ORDER).rename(index=NAME).iloc[::-1]
-    piv.plot.barh(ax=ax, color=[S.SOURCE_COLORS["public_[37]"], S.SOURCE_COLORS["authors_phone"]], width=0.7)
-    ax.set_xlim(90, 100.5)
-    ax.set_xlabel("Bean_Healthy test accuracy (%)"); ax.set_ylabel("")
-    ax.legend(frameon=False, fontsize=5.5, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.2))
-    ax.set_title("Bean_Healthy accuracy by photo source (source-confound check)", fontsize=7, loc="left")
+    b = pd.read_csv(R / "source" / "bean_healthy_by_source_per_model.csv").set_index("model").reindex(ORDER)
+    fig, ax = plt.subplots(figsize=(S.SINGLE_COL, 2.5))
+    y = np.arange(len(ORDER))[::-1]
+    for col, c, mk, lab in [("Mojumdar (PNG)", S.SOURCE_COLORS["public_[37]"], "o", "Mojumdar et al. photos (PNG)"),
+                            ("authors (JPG)", S.SOURCE_COLORS["authors_phone"], "D", "authors' phone photos (JPG)")]:
+        ax.scatter(b[col], y, marker=mk, s=14, color=c, label=lab, zorder=3)
+    ax.set_yticks(y, [NAME[m] for m in ORDER]); ax.set_xlim(93, 100.5)
+    ax.set_xlabel("Bean healthy test accuracy (%)")
+    ax.legend(frameon=False, fontsize=5.5, loc="upper center", bbox_to_anchor=(0.4, -0.22), ncol=1)
+    ax.set_title("Bean healthy accuracy by photo source", fontsize=7, loc="left")
     S.save(fig, OUT / "figS_source"); plt.close(fig)
 
 
 def figS_leakfree_class():
     t = pd.read_csv(R / "leakfree" / "test_accuracy_by_class.csv").set_index("label").reindex(CLASSES)
-    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 2.3))
-    x = np.arange(len(CLASSES)); w = 0.27
-    for k, (c, n, lab, col) in enumerate([("full", "n_full", "full test", BLUE), ("leak_free", "n_lf", "leak-free", ORANGE),
-                                          ("strict", "n_strict", "DINOv2-strict", GREEN)]):
-        ax.bar(x + (k - 1) * w, t[c], w, color=col, label=lab)
+    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 2.4))
+    x = np.arange(len(CLASSES))
+    for k, (c, n, lab, col, mk) in enumerate([("full", "n_full", "full test", "#2C5AA0", "o"), ("leak_free", "n_lf", "leak-free", "#1B9E8F", "D"),
+                                              ("strict", "n_strict", "DINOv2-strict", "#8250A8", "s")]):
+        ax.scatter(x + (k - 1) * 0.22, t[c], marker=mk, s=16, color=col, label=lab, zorder=3)
         for xi, v, nn in zip(x, t[c], t[n]):
-            ax.text(xi + (k - 1) * w, 89.3, f"{int(nn)}", ha="center", fontsize=4.5, rotation=90, color="white")
-    ax.set_ylim(89, 100.5); ax.set_xticks(x, AB); ax.set_ylabel("Accuracy (%), mean of 30 runs")
-    ax.legend(frameon=False, ncol=3, fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.12))
-    ax.set_title("Per-class accuracy on the full, leak-free and DINOv2-strict test subsets (white numbers = images)",
-                 fontsize=7, loc="left")
+            ax.text(xi + (k - 1) * 0.22, v - 0.35, f"{int(nn)}", ha="center", va="top", fontsize=4.6, color=col)
+    ax.set_ylim(93.5, 100.6); ax.set_xticks(x, AB); ax.set_ylabel("Accuracy (%), mean of 30 runs")
+    ax.legend(frameon=False, ncol=3, fontsize=6, loc="lower left")
+    ax.set_title("Per-class accuracy on the full, leak-free and DINOv2-strict test subsets (numbers = images)", fontsize=7, loc="left")
     S.save(fig, OUT / "figS_leakfree_class"); plt.close(fig)
 
 
@@ -509,7 +513,8 @@ def main():
             (R / "gradcam" / "fig_gradcam_all_models.png", "figS_gradcam", "Grad-CAM maps, all models"),
             (R / "gradcam" / "fig_scorecam_all_models.png", "figS_scorecam", "Score-CAM maps, all models"),
             (R / "gradcam" / "fig_layercam_original_vs_nobg.png", "figS_layercam_nobg", "LayerCAM: original vs background-free models"),
-            (R / "external_bean" / "group_sheet.jpg", "figS_external_bean_groups", "External hyacinth bean sets: capture bursts")]
+            (R / "external_bean" / "group_sheet.jpg", "figS_external_bean_groups", "External hyacinth bean sets: capture bursts"),
+            (R / "gradcam" / "fig_layercam_all_models.png", "figS_layercam_all", "LayerCAM maps, all models, all 10 classes")]
     for src, stem, title in imgs:
         figS_image(src, stem, title)
     print("copy sheets:", sorted(p.name for p in (R / "leakfree" / "sheets").glob("*"))[:12])
