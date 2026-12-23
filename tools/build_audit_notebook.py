@@ -111,8 +111,9 @@ if OLD.exists():
                            values=["invariant_groups", "test_with_twin_in_train_or_val"]))
     for t in rotdup.THRESHOLDS:
         rotdup.groups(ih_old, p_old, t).rename("group").to_csv(OUT / f"old_split_invariant_groups_d{t}.csv", index_label="image_id")"""),
-code("""inv["group"] = audit.build_groups(inv, pairs, BURST_SECONDS,
-                                  extra_pairs=ipairs[ipairs["dist"] <= rotdup.MAX_D])
+code("""inv["group"] = audit.build_groups(inv, pairs, BURST_SECONDS)       # frame-level groups (as all trained models used)
+inv["copy_group"] = audit.build_groups(inv, pairs, BURST_SECONDS,   # + rotated/flipped/rescaled copies
+                                       extra_pairs=ipairs[ipairs["dist"] <= rotdup.MAX_D])
 gs = inv[inv.ok].groupby("group").size()
 print(f"images: {inv.ok.sum()} | groups: {len(gs)} | images in groups of 2+: {int(gs[gs > 1].sum())} "
       f"| largest group: {gs.max()}")
@@ -158,9 +159,23 @@ conf.to_csv(OUT / "confound_tests.csv", index=False)
 display(conf)"""),
 md("""If **border_only** stays high after standardizing, the backgrounds themselves differ by class (paper, lighting, cut-out). That cannot be fixed by file processing; it becomes a reported finding and is tested later with background removal."""),
 md("## 5 · Grouped split (70/15/15) → frozen manifest"),
-code("""kept["split"] = audit.grouped_split(kept, seed=SEED)
+code("""# RESPLIT = False keeps the frozen split that every trained model used (repo copy) and flags test images
+# that have a rotated/flipped copy in train or val; True makes a new split by copy groups (needs a full retrain).
+RESPLIT = False
+OLD = Path("bean-paper/data/audit/split_manifest.csv")
+if RESPLIT or not OLD.exists():
+    kept["split"] = audit.grouped_split(kept, group_col="copy_group", seed=SEED)
+else:
+    old_split = pd.read_csv(OLD).set_index("image_id")["split"]
+    missing = set(kept.image_id) - set(old_split.index)
+    assert not missing, f"{len(missing)} images not in the frozen split"
+    kept["split"] = kept["image_id"].map(old_split)
+seen = set(kept.loc[kept.split != "test", "copy_group"])
+kept["leak_free_test"] = (kept.split == "test") & ~kept.copy_group.isin(seen)
+print("test images:", int((kept.split == "test").sum()), "| leak-free:", int(kept.leak_free_test.sum()))
+display(kept[kept.split == "test"].groupby("label")["leak_free_test"].agg(["size", "sum"]))
 manifest = kept[["image_id", "label", "crop", "condition", "plant_part", "source_guess",
-                 "group", "split", "path", "clean_path", "md5", "name_date"]].copy()
+                 "group", "copy_group", "split", "leak_free_test", "path", "clean_path", "md5", "name_date"]].copy()
 manifest["path"] = manifest["path"].map(lambda p: str(Path(p).relative_to(DATA_ROOT)))
 manifest["clean_path"] = manifest["clean_path"].map(lambda p: str(Path(p).relative_to(CLEAN)))
 manifest.to_csv(OUT / "split_manifest.csv", index=False)
@@ -171,22 +186,26 @@ print((tab[["train", "val", "test"]].sum() / tab["total"].sum()).round(3))"""),
 md("""### Three checks before any GPU run
 1. **Distinct objects per class**: groups per class (each group = one leaf, pod or fruit, or one burst).
 2. **Groups by eye**: the largest groups of every class (`group_sheets/`); each block must show one object.
-3. **No copy across splits, by a second method**: DINOv2 embeddings of the aligned object (4 flips averaged), nearest train image for every val/test image; the closest pairs are shown side by side (`nearest_across_splits.png`). The hash-based groups guarantee no hash copy crosses splits; this checks what hashes could miss."""),
-code("""objs = manifest.groupby("label").agg(images=("image_id", "size"), groups=("group", "nunique"))
-objs = objs.join(manifest.groupby(["label", "split"])["group"].nunique().unstack().add_prefix("groups_"))
+3. **No copy across splits, by a second method**: DINOv2 embeddings of the aligned object (4 flips averaged), nearest train image for every val and leak-free test image; the closest pairs are shown side by side (`nearest_across_splits.png`). The hash-based groups guarantee no hash copy crosses splits; this checks what hashes could miss."""),
+code("""objs = manifest.groupby("label").agg(images=("image_id", "size"), objects=("copy_group", "nunique"))
+objs = objs.join(manifest.groupby(["label", "split"])["copy_group"].nunique().unstack().add_prefix("objects_"))
 objs.to_csv(OUT / "groups_per_class.csv"); display(objs)
 ok_inv = inv[keep].copy()
-rotdup.group_sheets(ok_inv, ok_inv.set_index("image_id")["group"], OUT / "group_sheets")
+rotdup.group_sheets(ok_inv, ok_inv.set_index("image_id")["copy_group"], OUT / "group_sheets")
 for f in sorted((OUT / "group_sheets").glob("*.png")):
     display(IPImage(str(f)))
 # independent cross-split check
 cross = ipairs[ipairs["dist"] <= rotdup.MAX_D].merge(manifest[["image_id", "split"]].rename(columns={"image_id": "a", "split": "sa"}), on="a") \
                                              .merge(manifest[["image_id", "split"]].rename(columns={"image_id": "b", "split": "sb"}), on="b")
-assert (cross["sa"] == cross["sb"]).all(), "an invariant copy crosses splits"
+lf = set(manifest.loc[manifest.leak_free_test, "image_id"])
+bad = cross[((cross.a.isin(lf)) & (cross.sb != "test")) | ((cross.b.isin(lf)) & (cross.sa != "test"))]
+assert bad.empty, "a leak-free test image has a copy in train/val"
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "timm"], check=False)
 mm = manifest.assign(path=manifest["path"].map(lambda p: str(DATA_ROOT / p)))
 emb = rotdup.embed(mm)
-nn = rotdup.nearest_across_splits(mm, emb)
+# compare leak-free test images (and val) with train; leaked test images are left out on purpose
+use = (mm.split != "test") | mm.leak_free_test
+nn = rotdup.nearest_across_splits(mm[use.values], emb[use.values])
 nn.to_csv(OUT / "nearest_across_splits.csv", index=False)
 print(nn.groupby("label")["cosine"].describe()[["50%", "max"]])
 rotdup.nearest_sheet(nn, mm, OUT / "nearest_across_splits.png", n=40)
