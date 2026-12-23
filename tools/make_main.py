@@ -34,8 +34,10 @@ OUT = ROOT / "figures" / "main"
 OUT.mkdir(parents=True, exist_ok=True)
 SEEDS = ["seed42", "seed123", "seed2025"]
 S.apply()
-mpl.rcParams.update({"font.size": 6.5, "axes.titlesize": 7, "axes.labelsize": 6.5, "xtick.labelsize": 6,
-                     "ytick.labelsize": 6, "legend.fontsize": 6, "axes.linewidth": 1.0, "xtick.major.width": 1.0,
+mpl.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"],
+                     "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.bf": "Liberation Sans:bold",
+                     "font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7, "xtick.labelsize": 6.5,
+                     "ytick.labelsize": 6.5, "legend.fontsize": 6.5, "axes.linewidth": 1.0, "xtick.major.width": 1.0,
                      "ytick.major.width": 1.0, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
                      "axes.edgecolor": "#444444", "axes.labelcolor": "#222222", "xtick.color": "#444444",
                      "ytick.color": "#444444", "grid.color": "#ececec", "grid.linewidth": 1.0,
@@ -47,17 +49,28 @@ FAMILY = {"vgg16": "Classic CNN", "resnet50v2": "Classic CNN", "efficientnet_b0"
           "efficientnetv2_b0": "Efficient CNN", "mobilenetv2": "Efficient CNN", "mobilenetv3_large": "Efficient CNN",
           "convnext_tiny": "Modern CNN", "swin_tiny": "Transformer", "dinov2_small": "Transformer",
           "custom_cnn": "Custom CNN (scratch)"}
-FAM_COL = {"Classic CNN": "#56606E", "Efficient CNN": "#1B9E8F", "Modern CNN": "#2C5AA0",
-           "Transformer": "#8250A8", "Custom CNN (scratch)": "#D8772B"}
+# Okabe-Ito based, colour-blind safe (validated: tools/../dataviz validator, adjacent CVD dE >= 11)
+FAM_COL = {"Classic CNN": "#0072B2", "Efficient CNN": "#009E73", "Modern CNN": "#D55E00",
+           "Transformer": "#8E44AD", "Custom CNN (scratch)": "#E69F00"}
 MCOL = {m: FAM_COL[FAMILY[m]] for m in ORDER}
+
+
+def dark(c, f=0.72):
+    """Darker shade of a colour for text (keeps the hue, reaches text contrast)."""
+    r, g, b = mpl.colors.to_rgb(c)
+    return (r * f, g * f, b * f)
+
+
+TCOL = {m: dark(MCOL[m]) for m in ORDER}
 # classes: bean = blue-green family, gourd = warm family
-CLS_COL = dict(zip(CLASSES, ["#0B3C5D", "#1F78B4", "#7FB8DA", "#33A02C", "#9BD17A",
-                             "#7A2E0B", "#C4471C", "#F08A3C", "#E9B44C", "#F6D59B"]))
+CLS_COL = dict(zip(CLASSES, ["#1F5F9E", "#3FA0E0", "#6A51A3", "#1A9850", "#7FC97F",
+                             "#9C3A0A", "#E6550D", "#F4A320", "#C51B7D", "#B8860B"]))
+CTXT = {c: dark(CLS_COL[c], 0.8) for c in CLASSES}
 ABBR = {"Bacterial_Pathogen": "BBP", "Bean_Halo_Blight": "BHB", "Bean_Healthy": "BH", "Bean_No_Disease": "BND",
         "Bean_Yellow_Mosaic": "BYM", "Gourd_Blossom_Rot": "GBR", "Gourd_Downy_Mildew": "GDM",
         "Gourd_Gray_Mold": "GGM", "Gourd_Healthy": "GH", "Gourd_Healthy_Leaf": "GHL"}
 AB = [ABBR[c] for c in CLASSES]
-BLUES = LinearSegmentedColormap.from_list("b", ["#ffffff", "#dbe8f5", "#8db6dc", "#2c5aa0", "#132f5e"])
+BLUES = LinearSegmentedColormap.from_list("b", ["#ffffff", "#d6e9f8", "#7fb8e6", "#0072B2", "#003a63"])
 SHORT = {"Bacterial_Pathogen": "Bacterial pathogen", "Bean_Halo_Blight": "Halo blight", "Bean_Healthy": "Healthy",
          "Bean_No_Disease": "No disease", "Bean_Yellow_Mosaic": "Yellow mosaic", "Gourd_Blossom_Rot": "Blossom rot",
          "Gourd_Downy_Mildew": "Downy mildew", "Gourd_Gray_Mold": "Gray mold", "Gourd_Healthy": "Healthy",
@@ -66,9 +79,9 @@ PLACE = dict(fontsize=5.5, color="#B03A2E", style="italic")
 
 
 def lab(ax, letter, title="", x=-0.02, y=1.02):
-    ax.text(x, y, letter, transform=ax.transAxes, fontsize=8.5, fontweight="bold", va="bottom", ha="right", color=INK)
+    ax.text(x, y, letter, transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom", ha="right", color=INK)
     if title:
-        ax.text(x + 0.03, y, title, transform=ax.transAxes, fontsize=6.8, va="bottom", ha="left", color=INK)
+        ax.text(x + 0.03, y, title, transform=ax.transAxes, fontsize=7.2, fontweight="semibold", va="bottom", ha="left", color=INK)
 
 
 def clean(ax, grid="x"):
@@ -82,7 +95,7 @@ def clean(ax, grid="x"):
 def model_ticks(ax, y, ms=ORDER):
     ax.set_yticks(y, [NAME[m] for m in ms])
     for t, m in zip(ax.get_yticklabels(), ms):
-        t.set_color(MCOL[m])
+        t.set_color(TCOL[m])
 
 
 def fam_legend(fig, y=1.0, x=0.5):
@@ -133,21 +146,21 @@ def fig1():
                 ha="center", va="top", fontsize=5.2, color=MUTED)
     xb = x0 + 2.5 * (tw + gap) - gap / 2; xg = x0 + 7.5 * (tw + gap) + crop_gap - gap / 2
     fig.text(xb, 0.955, "Hyacinth bean (Lablab purpureus)", ha="center", fontsize=6.8, fontweight="bold",
-             color=CLS_COL["Bean_Halo_Blight"], style="italic")
+             color=CTXT["Bacterial_Pathogen"], style="italic")
     fig.text(xg, 0.955, "Bottle gourd (Lagenaria siceraria)", ha="center", fontsize=6.8, fontweight="bold",
-             color=CLS_COL["Gourd_Downy_Mildew"], style="italic")
+             color=CTXT["Gourd_Blossom_Rot"], style="italic")
     fig.text(0.005, 0.955, "a", fontsize=8.5, fontweight="bold")
     fig.text(0.995, 0.515, "placeholder thumbnails (audit sheets); final photos from notebook 13", ha="right", **PLACE)
     # b: pipeline
     ax = fig.add_axes([0.0, 0.0, 1.0, 0.48]); ax.set_xlim(0, 100); ax.set_ylim(0, 40); ax.axis("off")
     ax.text(0.5, 39.5, "b", fontsize=8.5, fontweight="bold", va="top")
     steps = [
-        ("Audit & split", "#56606E", ["4,154 files, 4,122 kept", "near-duplicates and", "rotated/flipped copies", "grouped 70/15/15 split", "source-confound tests"]),
-        ("Training", "#2C5AA0", ["10 architectures", "× 3 seeds", "two-stage fine-tuning", "custom CNN from scratch", "macro-F1 selection"]),
-        ("Evaluation", "#1B9E8F", ["test set (590)", "leak-free (499)", "DINOv2-strict (344)", "grouped 5-fold CV", "McNemar, latency"]),
-        ("Shortcuts & XAI", "#8250A8", ["background / border", "25 corruption levels", "background-free retrain", "Grad-, Layer-, Score-CAM", "deletion faithfulness"]),
-        ("Other datasets", "#C4471C", ["4 public sets from", "other groups", "no retraining", "few-shot k = 5/10/20", "iBean benchmark"]),
-        ("Web app", "#D8772B", ["MobileNetV3-L", "photo upload", "diagnosis + LayerCAM", "app measurements", "(supplement)"]),
+        ("Audit & split", "#3D4B5C", ["4,154 files, 4,122 kept", "near-duplicates and", "rotated/flipped copies", "grouped 70/15/15 split", "source-confound tests"]),
+        ("Training", "#0072B2", ["10 architectures", "× 3 seeds", "two-stage fine-tuning", "custom CNN from scratch", "macro-F1 selection"]),
+        ("Evaluation", "#009E73", ["test set (590)", "leak-free (499)", "DINOv2-strict (344)", "grouped 5-fold CV", "McNemar, latency"]),
+        ("Shortcuts & XAI", "#8E44AD", ["background / border", "25 corruption levels", "background-free retrain", "Grad-, Layer-, Score-CAM", "deletion faithfulness"]),
+        ("Other datasets", "#D55E00", ["4 public sets from", "other groups", "no retraining", "few-shot k = 5/10/20", "iBean benchmark"]),
+        ("Web app", "#B87500", ["MobileNetV3-L", "photo upload", "diagnosis + LayerCAM", "app measurements", "(supplement)"]),
     ]
     w, gp = 14.6, 1.9
     for i, (head, col, lines) in enumerate(steps):
@@ -206,16 +219,16 @@ def fig2():
         ax.scatter(comp.loc[m, "cpu_ms_mean"], ci.loc[m, "point"] * 100, s=12 + comp.loc[m, "params_M"] * 1.6,
                    color=MCOL[m], alpha=0.8, edgecolor="white", lw=1.0, zorder=3)
     off = {"vgg16": (4, 3), "resnet50v2": (5, -7), "efficientnet_b0": (-28, -9), "efficientnetv2_b0": (4, 4),
-           "mobilenetv2": (-30, 2), "mobilenetv3_large": (4, 3), "convnext_tiny": (5, -4), "swin_tiny": (5, 2),
+           "mobilenetv2": (-30, 2), "mobilenetv3_large": (3, -10), "convnext_tiny": (5, -4), "swin_tiny": (5, 2),
            "dinov2_small": (5, -6), "custom_cnn": (-20, 6)}
     for m in ORDER:
         ax.annotate(NAME[m], (comp.loc[m, "cpu_ms_mean"], ci.loc[m, "point"] * 100), xytext=off[m],
-                    textcoords="offset points", fontsize=5, color=MCOL[m])
+                    textcoords="offset points", fontsize=5.5, color=TCOL[m])
     ax.set_xscale("log"); ax.set_xlabel("CPU latency (ms / image, log)"); ax.set_ylabel("Test accuracy (%)")
     ax.set_ylim(99.45, 100.08)
     ax.xaxis.set_major_locator(mpl.ticker.FixedLocator([30, 100, 300])); ax.xaxis.set_minor_locator(mpl.ticker.NullLocator())
     ax.xaxis.set_major_formatter(mpl.ticker.FixedFormatter(["30", "100", "300"]))
-    ax.text(0.98, 0.04, "bubble area ∝ parameters", transform=ax.transAxes, ha="right", fontsize=5, color=MUTED)
+    ax.text(0.98, 0.04, "bubble area ~ parameters", transform=ax.transAxes, ha="right", fontsize=5, color=MUTED)
     lab(ax, "c", "Accuracy vs cost")
     # d: fine-tuning gain
     ax = fig.add_subplot(gs[1, 0]); clean(ax)
@@ -241,9 +254,9 @@ def fig2():
     short = [NAME[m].replace("EfficientNet", "EffNet").replace("MobileNet", "MNet").replace(" ViT-S/14", "") for m in ORDER]
     ax.set_xticks(range(n), short, rotation=40, ha="right"); ax.set_yticks(range(n), short)
     for t, m in zip(ax.get_xticklabels(), ORDER):
-        t.set_color(MCOL[m])
+        t.set_color(TCOL[m])
     for t, m in zip(ax.get_yticklabels(), ORDER):
-        t.set_color(MCOL[m])
+        t.set_color(TCOL[m])
     for s in ax.spines.values():
         s.set_visible(False)
     ax.grid(False); ax.tick_params(length=0)
@@ -268,14 +281,14 @@ def fig3():
         for si, s in enumerate(SEEDS):
             h = pd.read_csv(M / best / s / "history.csv"); x = np.arange(1, len(h) + 1)
             mul = 100 if col == "acc" else 1
-            ax.plot(x, h[f"train_{col}"] * mul, color="#2C5AA0", lw=1.0 if si == 0 else 0.5, alpha=1 if si == 0 else 0.35)
-            ax.plot(x, h[f"val_{col}"] * mul, color="#D8772B", lw=1.0 if si == 0 else 0.5, alpha=1 if si == 0 else 0.35)
+            ax.plot(x, h[f"train_{col}"] * mul, color="#0072B2", lw=1.0 if si == 0 else 0.5, alpha=1 if si == 0 else 0.35)
+            ax.plot(x, h[f"val_{col}"] * mul, color="#E69F00", lw=1.0 if si == 0 else 0.5, alpha=1 if si == 0 else 0.35)
             if si == 0:
                 n1 = (h.stage == "stage1").sum(); ax.axvspan(0.5, n1 + 0.5, color="#f2f2f2", lw=0)
         ax.set_xlabel("Epoch"); ax.set_ylabel(yl)
         if col == "acc":
             ax.set_ylim(50, 101); ax.text(1.2, 52, "frozen", fontsize=5, color=MUTED)
-            ax.legend(handles=[Line2D([], [], color="#2C5AA0", label="train"), Line2D([], [], color="#D8772B", label="validation")],
+            ax.legend(handles=[Line2D([], [], color="#0072B2", label="train"), Line2D([], [], color="#E69F00", label="validation")],
                       frameon=False, loc="lower right", fontsize=5.5)
         lab(ax, letter, "ConvNeXt-T, " + ("accuracy" if col == "acc" else "loss"))
     # c confusion (row-normalised)
@@ -290,7 +303,7 @@ def fig3():
     ax.set_xticks(range(10), AB, rotation=90); ax.set_yticks(range(10), AB)
     for tl in (ax.get_xticklabels(), ax.get_yticklabels()):
         for t, c in zip(tl, CLASSES):
-            t.set_color(CLS_COL[c] if c not in ("Gourd_Healthy", "Gourd_Healthy_Leaf", "Bean_Yellow_Mosaic") else "#8a6d1f" if c.startswith("Gourd") else "#3d7a1f")
+            t.set_color(CTXT[c])
     ax.set_xlabel("Predicted"); ax.set_ylabel("True"); ax.tick_params(length=0); ax.grid(False)
     for s in ax.spines.values():
         s.set_visible(False)
@@ -322,7 +335,7 @@ def fig3():
     ax = fig.add_subplot(gs[1, 2:])
     f1 = np.array([[np.mean([pd.read_csv(M / m / s / "per_class_test.csv").set_index("class").loc[c, "f1"] for s in SEEDS]) * 100
                     for c in CLASSES] for m in ORDER])
-    cmap = LinearSegmentedColormap.from_list("f", ["#C4471C", "#F6D59B", "#ffffff", "#dbe8f5", "#2C5AA0"])
+    cmap = LinearSegmentedColormap.from_list("f", ["#D55E00", "#F9C98B", "#ffffff", "#b9d9f2", "#0072B2"])
     im = ax.imshow(f1, cmap=cmap, vmin=96, vmax=100, aspect="auto")
     for i in range(f1.shape[0]):
         for j in range(f1.shape[1]):
@@ -331,14 +344,14 @@ def fig3():
                     color="white" if v > 99.6 else INK)
     ax.set_xticks(range(10), AB); ax.set_yticks(range(10), [NAME[m] for m in ORDER])
     for t, m in zip(ax.get_yticklabels(), ORDER):
-        t.set_color(MCOL[m])
+        t.set_color(TCOL[m])
     ax.axvline(4.5, color="white", lw=2); ax.tick_params(length=0); ax.grid(False)
     for s in ax.spines.values():
         s.set_visible(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.01); cb.ax.tick_params(labelsize=5); cb.outline.set_visible(False)
     cb.set_label("F1 (%)", fontsize=5.5)
-    ax.text(2, 10.75, "hyacinth bean", ha="center", fontsize=5.8, color=CLS_COL["Bean_Halo_Blight"], style="italic")
-    ax.text(7, 10.75, "bottle gourd", ha="center", fontsize=5.8, color=CLS_COL["Gourd_Downy_Mildew"], style="italic")
+    ax.text(2, 10.75, "hyacinth bean", ha="center", fontsize=5.8, color=CTXT["Bacterial_Pathogen"], style="italic")
+    ax.text(7, 10.75, "bottle gourd", ha="center", fontsize=5.8, color=CTXT["Gourd_Blossom_Rot"], style="italic")
     lab(ax, "f", "", x=-0.02, y=1.06)
     ax.text(0.03, 1.06, "Per-class F1, every model (mean of 3 seeds)", transform=ax.transAxes, fontsize=6.8, va="bottom")
     fig.text(0.5, 0.005, "   ".join(f"{ABBR[c]} {SHORT[c].lower()} ({PLANT_PART[c].lower()})" for c in CLASSES),
@@ -359,9 +372,9 @@ def fig4():
     var = ["original", "fg_white", "fg_grey", "border_only", "bg_only"]
     rows, yl, cols = [], [], []
     for m in ORDER:
-        d = st[st.model == m].set_index("variant").accuracy_mean * 100; rows.append([d[v] for v in var]); yl.append(NAME[m]); cols.append(MCOL[m])
+        d = st[st.model == m].set_index("variant").accuracy_mean * 100; rows.append([d[v] for v in var]); yl.append(NAME[m]); cols.append(TCOL[m])
     for m in ["vgg16", "mobilenetv3_large", "custom_cnn"]:
-        d = nb[nb.model == m].set_index("variant").accuracy_mean * 100; rows.append([d[v] for v in var]); yl.append(NAME[m] + " · bg-free"); cols.append(MCOL[m])
+        d = nb[nb.model == m].set_index("variant").accuracy_mean * 100; rows.append([d[v] for v in var]); yl.append(NAME[m] + " · bg-free"); cols.append(TCOL[m])
     a = np.array(rows)
     ax.imshow(a, cmap=BLUES, vmin=0, vmax=100, aspect="auto")
     for i in range(a.shape[0]):
@@ -388,7 +401,7 @@ def fig4():
     ax.axvline(10, color=MUTED, lw=1.0, ls=":"); ax.text(11, 4.75, "chance", fontsize=5, color=MUTED, va="center")
     ax.set_yticks(yy, [SHORT[c] for c in CLASSES], fontsize=5.5)
     for t, c in zip(ax.get_yticklabels(), CLASSES):
-        t.set_color(CLS_COL[c] if c not in ("Gourd_Healthy", "Gourd_Healthy_Leaf", "Bean_Yellow_Mosaic") else "#8a6d1f" if c.startswith("Gourd") else "#3d7a1f")
+        t.set_color(CTXT[c])
     ax.set_xlabel("Accuracy from background only (%)"); ax.set_xlim(-2, 102)
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color="#555", ms=3.6, label="original models (mean of 10)"),
                        Line2D([], [], marker="o", ls="", mfc="white", mec="#555", ms=3.6, label="background-free (mean of 3)")],
@@ -455,12 +468,12 @@ def fig5():
             if j == 0:
                 ax.imshow(src[r0:r1, cols[0][0]:cols[0][1]])
                 ax.set_ylabel(SHORT[c] + f"\n({PLANT_PART[c].lower()})", rotation=0, ha="right", va="center", fontsize=5.6,
-                              color=CLS_COL[c] if CLS_COL[c] not in ("#9BD17A", "#E9B44C", "#F6D59B") else "#555")
+                              color=CTXT[c])
             else:
                 m = ORDER[j - 1]; k = src_models.index(m)
                 ax.imshow(src[r0:r1, cols[k + 1][0]:cols[k + 1][1]])
                 if i == 0:
-                    ax.set_title(NAME[m].replace("EfficientNet", "EffNet").replace(" ViT-S/14", ""), fontsize=5.4, color=MCOL[m], pad=2)
+                    ax.set_title(NAME[m].replace("EfficientNet", "EffNet").replace(" ViT-S/14", ""), fontsize=5.6, color=TCOL[m], pad=2)
             for s in ax.spines.values():
                 s.set_visible(False)
         if i == 0:
@@ -477,14 +490,14 @@ def fig5():
         ax = fig.add_subplot(bot[k]); clean(ax, "x")
         d = d[d.training == "original"].set_index("m").loc[ORDER]
         y = np.arange(len(ORDER))[::-1]
-        for (mt, ml, mk), dy, col in zip(meth, (0.22, 0, -0.22), ("#2C5AA0", "#1B9E8F", "#8250A8")):
+        for (mt, ml, mk), dy, col in zip(meth, (0.22, 0, -0.22), ("#0072B2", "#009E73", "#8E44AD")):
             ax.scatter(d[fmt.format(mt)], y + dy, marker=mk, s=10, color=col, label=ml, lw=0, zorder=3)
         if letter == "b":
             ax.axvline(1, color=MUTED, lw=1.0, ls=":"); ax.text(1.02, 9.6, "= plant area", fontsize=5, color=MUTED)
         else:
             ax.scatter(d["deletion_random"], y, marker="|", s=40, color=INK, lw=1, label="random map", zorder=3)
         model_ticks(ax, y) if k == 0 else ax.set_yticks(y, [])
-        ax.set_xlabel(xl); ax.legend(frameon=False, fontsize=5.2, loc="lower right", ncol=1)
+        ax.set_xlabel(xl); ax.legend(frameon=False, fontsize=5.8, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, columnspacing=0.8)
         lab(ax, letter, title)
     S.save(fig, OUT / "Fig5"); plt.close(fig)
 
@@ -518,8 +531,8 @@ def fig6():
             ax.set_yticks(y, [])
         if k in (0, 2):
             ax.set_xlabel("Accuracy (%)")
-    fig.text(0.19, 0.955, "bottle gourd, 2 classes scored", ha="center", fontsize=6, color=CLS_COL["Gourd_Downy_Mildew"], style="italic")
-    fig.text(0.68, 0.955, "hyacinth bean, 2 classes scored", ha="center", fontsize=6, color=CLS_COL["Bean_Halo_Blight"], style="italic")
+    fig.text(0.19, 0.955, "bottle gourd, 2 classes scored", ha="center", fontsize=6, color=CTXT["Gourd_Blossom_Rot"], style="italic")
+    fig.text(0.68, 0.955, "hyacinth bean, 2 classes scored", ha="center", fontsize=6, color=CTXT["Bacterial_Pathogen"], style="italic")
     fig.text(0.015, 0.955, "a", fontsize=8.5, fontweight="bold")
     bot = gs[1].subgridspec(1, 3, width_ratios=[1.35, 1, 1], wspace=0.55)
     # b where predictions go (gourd)

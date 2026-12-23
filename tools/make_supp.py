@@ -36,8 +36,8 @@ GREY = "#8c8c8c"
 # same look as the main figures (tools/make_main.py)
 import make_main as MM  # noqa: E402
 from cycler import cycler  # noqa: E402
-SHADE = dict(zip(ORDER, ["#56606E", "#A3ABB6", "#0E6E63", "#1B9E8F", "#5CC2B5", "#9ED9CF", "#2C5AA0",
-                         "#8250A8", "#C29BDF", "#D8772B"]))
+SHADE = dict(zip(ORDER, ["#0072B2", "#56B4E9", "#00664A", "#009E73", "#4CC3A0", "#93DCC4", "#D55E00",
+                         "#8E44AD", "#C39BD3", "#E69F00"]))
 plt.rcParams["axes.prop_cycle"] = cycler(color=[SHADE[m] for m in ORDER])
 SEEDS = ["seed42", "seed123", "seed2025"]
 ABBR = MM.ABBR
