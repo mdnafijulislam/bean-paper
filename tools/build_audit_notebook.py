@@ -10,7 +10,7 @@ Runs on Kaggle (CPU is enough, **Internet on**). Input: the dataset added as a K
 
 What it does, in order:
 1. Scan every file: integrity, size, format, EXIF, MD5, perceptual hashes.
-2. Exact and near duplicates, burst shots → **groups** that never cross train/val/test.
+2. Exact and near duplicates, **rotated/flipped/rescaled copies** (offline augmentation in a source dataset), burst shots → **groups** that never cross train/val/test.
 3. **Confound test**: can the class be guessed from file metadata or background alone?
 4. **Standardize** every image (same format, size, aspect, JPEG quality, no EXIF) and repeat the confound test.
 5. Grouped stratified **70/15/15 split** → `split_manifest.csv` (frozen; every training run reads it).
@@ -23,7 +23,7 @@ BRANCH = None     # None = repository default branch
 if not os.path.exists("bean-paper"):
     subprocess.run(["git", "clone", "--depth", "1"] + (["-b", BRANCH] if BRANCH else []) + [REPO], check=True)
 sys.path.insert(0, "bean-paper/src")
-from beanpaper import audit, audit_plots
+from beanpaper import audit, audit_plots, rotdup
 from beanpaper.config import CLASSES"""),
 code("""# Paths and settings
 from pathlib import Path
@@ -90,7 +90,29 @@ audit_plots.pair_sheet(shape_only.sort_values("colour_d"), inv, arrays["thumb"],
 audit_plots.pair_sheet(nd[nd.cross_class], inv, arrays["thumb"], OUT / "cross_class_pairs.png", n=60)"""),
 code("""from IPython.display import Image as IPImage
 display(IPImage(str(OUT / "near_duplicate_pairs.png")))"""),
-code("""inv["group"] = audit.build_groups(inv, pairs, BURST_SECONDS)
+md("""### Rotated, flipped and rescaled copies
+Frame hashes miss a copy of the same leaf or pod that was rotated by any angle, flipped or rescaled. Each object is cut out (border-colour mask), turned so its long axis is vertical, cropped, and hashed in 4 flips; two images of one class within `rotdup.MAX_D` bits (and similar object colour) are the same object. The sensitivity table shows groups and old-split leakage at 4/6/8/10 bits."""),
+code("""ih = rotdup.hashes(inv[inv.ok], None, None, path_col="path")
+ipairs = rotdup.pairs(ih, max_d=max(rotdup.THRESHOLDS))
+ipairs.to_csv(OUT / "invariant_pairs.csv", index=False)
+print("invariant pairs by distance:", ipairs["dist"].value_counts().sort_index().to_dict())
+rotdup.pair_sheet(ipairs, inv[inv.ok], None, OUT / "invariant_pairs.png", path_col="path")
+display(IPImage(str(OUT / "invariant_pairs.png")))
+# Leakage in the previous split (the one all earlier models were trained on), from the repo copy
+OLD = Path("bean-paper/data/audit/split_manifest.csv")
+if OLD.exists():
+    old = pd.read_csv(OLD)[["image_id", "split"]]
+    ih_old = ih.drop(columns="split").merge(old, on="image_id", how="inner")
+    p_old = ipairs.drop(columns=["split_a", "split_b"]).merge(old.rename(columns={"image_id": "a", "split": "split_a"}), on="a") \
+                  .merge(old.rename(columns={"image_id": "b", "split": "split_b"}), on="b")
+    leak_old = rotdup.leak_table(ih_old, p_old)
+    leak_old.to_csv(OUT / "old_split_invariant_leak.csv", index=False)
+    display(leak_old.pivot(index="label", columns="threshold",
+                           values=["invariant_groups", "test_with_twin_in_train_or_val"]))
+    for t in rotdup.THRESHOLDS:
+        rotdup.groups(ih_old, p_old, t).rename("group").to_csv(OUT / f"old_split_invariant_groups_d{t}.csv", index_label="image_id")"""),
+code("""inv["group"] = audit.build_groups(inv, pairs, BURST_SECONDS,
+                                  extra_pairs=ipairs[ipairs["dist"] <= rotdup.MAX_D])
 gs = inv[inv.ok].groupby("group").size()
 print(f"images: {inv.ok.sum()} | groups: {len(gs)} | images in groups of 2+: {int(gs[gs > 1].sum())} "
       f"| largest group: {gs.max()}")
@@ -156,6 +178,7 @@ report = {
     "kept": int(keep.sum()),
     "classes_with_mixed_sources": mix[(mix > 0).sum(axis=1) > 1].index.tolist(),
     "near_duplicate_pairs": int(len(nd)),
+    "invariant_copy_pairs": int((ipairs["dist"] <= rotdup.MAX_D).sum()), "invariant_max_d": rotdup.MAX_D,
     "groups": int(kept.group.nunique()),
     "cross_class_near_duplicate_pairs": int(nd.cross_class.sum()),
     "thresholds": {"phash": MAX_PHASH, "dhash": MAX_DHASH, "colour": MAX_COLOUR,
