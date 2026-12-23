@@ -218,7 +218,7 @@ def embed(df: pd.DataFrame, path_col: str = "path", model_name: str = "vit_small
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     m = timm.create_model(model_name, pretrained=True, num_classes=0, img_size=224).eval().to(dev)
-    cfg = timm.data.resolve_data_config({}, model=m)
+    cfg = timm.data.resolve_data_config({"input_size": (3, 224, 224)}, model=m)
     tf = timm.data.create_transform(**{**cfg, "crop_pct": 1.0})
     feats = []
     with torch.no_grad():
