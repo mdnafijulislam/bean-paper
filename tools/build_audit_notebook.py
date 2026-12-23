@@ -168,6 +168,29 @@ tab = audit_plots.split_bar(manifest, OUT / "fig_split")
 tab["total"] = tab.sum(axis=1)
 display(tab)
 print((tab[["train", "val", "test"]].sum() / tab["total"].sum()).round(3))"""),
+md("""### Three checks before any GPU run
+1. **Distinct objects per class**: groups per class (each group = one leaf, pod or fruit, or one burst).
+2. **Groups by eye**: the largest groups of every class (`group_sheets/`); each block must show one object.
+3. **No copy across splits, by a second method**: DINOv2 embeddings of the aligned object (4 flips averaged), nearest train image for every val/test image; the closest pairs are shown side by side (`nearest_across_splits.png`). The hash-based groups guarantee no hash copy crosses splits; this checks what hashes could miss."""),
+code("""objs = manifest.groupby("label").agg(images=("image_id", "size"), groups=("group", "nunique"))
+objs = objs.join(manifest.groupby(["label", "split"])["group"].nunique().unstack().add_prefix("groups_"))
+objs.to_csv(OUT / "groups_per_class.csv"); display(objs)
+ok_inv = inv[keep].copy()
+rotdup.group_sheets(ok_inv, ok_inv.set_index("image_id")["group"], OUT / "group_sheets")
+for f in sorted((OUT / "group_sheets").glob("*.png")):
+    display(IPImage(str(f)))
+# independent cross-split check
+cross = ipairs[ipairs["dist"] <= rotdup.MAX_D].merge(manifest[["image_id", "split"]].rename(columns={"image_id": "a", "split": "sa"}), on="a") \
+                                             .merge(manifest[["image_id", "split"]].rename(columns={"image_id": "b", "split": "sb"}), on="b")
+assert (cross["sa"] == cross["sb"]).all(), "an invariant copy crosses splits"
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "timm"], check=False)
+mm = manifest.assign(path=manifest["path"].map(lambda p: str(DATA_ROOT / p)))
+emb = rotdup.embed(mm)
+nn = rotdup.nearest_across_splits(mm, emb)
+nn.to_csv(OUT / "nearest_across_splits.csv", index=False)
+print(nn.groupby("label")["cosine"].describe()[["50%", "max"]])
+rotdup.nearest_sheet(nn, mm, OUT / "nearest_across_splits.png", n=40)
+display(IPImage(str(OUT / "nearest_across_splits.png")))"""),
 md("## 6 · Contact sheets (check labels and plant part by eye) and report"),
 code("""audit_plots.class_sheets(inv[keep], arrays["thumb"], OUT / "class_sheets")
 import hashlib, json
