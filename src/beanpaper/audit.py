@@ -300,14 +300,15 @@ class _UF:
 
 
 def build_groups(inv: pd.DataFrame, pairs: pd.DataFrame, burst_seconds: int = 3,
-                 burst_max_phash: int = 16) -> pd.Series:
+                 burst_max_phash: int = 16, extra_pairs: pd.DataFrame | None = None) -> pd.Series:
     """Group = exact duplicates + near duplicates + burst shots.
 
     Near duplicates across classes are grouped too (so they always land in the same
     split) and listed for a manual label check instead of being deleted. A burst is two
     phone shots of one class at most ``burst_seconds`` apart that also look broadly
     alike (pHash distance <= ``burst_max_phash``); the extra check stops a fast walk
-    along a row of plants from chaining a whole session into one group.
+    along a row of plants from chaining a whole session into one group. ``extra_pairs``
+    (columns a, b) adds rotation/flip/scale-invariant copies from ``rotdup``.
     """
     uf = _UF(inv["image_id"])
     for _, g in inv.groupby("md5"):
@@ -317,6 +318,10 @@ def build_groups(inv: pd.DataFrame, pairs: pd.DataFrame, burst_seconds: int = 3,
     nd = pairs[pairs["is_near_dup"]]
     for a, b in zip(nd["a"], nd["b"]):
         uf.union(a, b)
+    if extra_pairs is not None:
+        for a, b in zip(extra_pairs["a"], extra_pairs["b"]):
+            if a in uf.p and b in uf.p:
+                uf.union(a, b)
     if burst_seconds and burst_seconds > 0:
         timed = inv.dropna(subset=["name_time"]).sort_values(["label", "name_time"])
         for _, g in timed.groupby("label"):

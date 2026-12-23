@@ -28,7 +28,8 @@ from PIL import Image, ImageOps
 
 from .audit import _UF, _phash
 
-THRESHOLDS = (6, 8, 10, 12)
+THRESHOLDS = (4, 6, 8, 10)
+MAX_D = 6   # main grouping threshold (copies 0-4 bits apart in checks by eye; distinct leaves can reach 6-8)
 
 
 def _mask(img: Image.Image, mask_path: Path | None) -> np.ndarray:
@@ -61,7 +62,8 @@ def aligned(img: Image.Image, m: np.ndarray) -> Image.Image:
 
 def one(args) -> dict:
     image_id, path, mask_path = args
-    img = Image.open(path).convert("RGB")
+    img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    img.thumbnail((768, 768), Image.Resampling.LANCZOS)  # phone photos are 3060 x 4080; hashes need far less
     m = _mask(img, Path(mask_path) if mask_path else None)
     a = aligned(img, m)
     flips = [a, ImageOps.mirror(a), ImageOps.flip(a), ImageOps.flip(ImageOps.mirror(a))]
@@ -71,12 +73,23 @@ def one(args) -> dict:
             "r": float(rgb[0]), "g": float(rgb[1]), "b": float(rgb[2]), "fg": float(m.mean())}
 
 
-def hashes(manifest: pd.DataFrame, image_root, mask_dir, workers: int | None = None) -> pd.DataFrame:
-    jobs = [(r.image_id, str(Path(image_root) / r.clean_path),
+def hashes(manifest: pd.DataFrame, image_root, mask_dir=None, workers: int | None = None,
+           path_col: str = "clean_path") -> pd.DataFrame:
+    """Invariant hashes per image. ``mask_dir=None`` uses the border-colour mask (no other notebook needed).
+
+    The IS-Net masks of notebook 06 gave unstable alignment (first notebook 12 run: copies that the
+    border mask puts 0-4 bits apart came out 7-36 bits apart), so the audit uses the border mask.
+    """
+    root = Path(image_root) if image_root else None
+    jobs = [(r.image_id, str(root / getattr(r, path_col)) if root else str(getattr(r, path_col)),
              str(Path(mask_dir) / f"{r.image_id}.png") if mask_dir else None) for r in manifest.itertuples()]
     with ProcessPoolExecutor(workers) as ex:
         recs = list(ex.map(one, jobs, chunksize=16))
-    return manifest[["image_id", "label", "split"]].merge(pd.DataFrame(recs), on="image_id")
+    keep = [c for c in ["image_id", "label", "split"] if c in manifest.columns]
+    out = manifest[keep].merge(pd.DataFrame(recs), on="image_id")
+    if "split" not in out.columns:
+        out["split"] = "none"
+    return out
 
 
 _BITS = np.array([bin(i).count("1") for i in range(256)], dtype=np.int64)
@@ -135,14 +148,14 @@ def leak_table(h: pd.DataFrame, p: pd.DataFrame, thresholds=THRESHOLDS) -> pd.Da
 
 
 def pair_sheet(p: pd.DataFrame, manifest: pd.DataFrame, image_root, out_png, per_bin: int = 6, thumb: int = 110,
-               seed: int = 0):
+               seed: int = 0, path_col: str = "clean_path"):
     """Random pairs per distance bin (0-4, 5-8, 9-12) for checking by eye."""
     from PIL import ImageDraw
 
-    path = dict(zip(manifest["image_id"], manifest["clean_path"]))
+    path = dict(zip(manifest["image_id"], manifest[path_col]))
     rng = np.random.default_rng(seed)
     picks = []
-    for lo, hi in [(0, 4), (5, 8), (9, 12)]:
+    for lo, hi in [(0, 4), (5, 6), (7, 8), (9, 10)]:
         q = p[(p["dist"] >= lo) & (p["dist"] <= hi)]
         if len(q):
             picks.append(q.iloc[rng.choice(len(q), min(per_bin, len(q)), replace=False)])
@@ -154,7 +167,7 @@ def pair_sheet(p: pd.DataFrame, manifest: pd.DataFrame, image_root, out_png, per
     for k, r in enumerate(q.itertuples()):
         x, y = (k % 4) * 2 * thumb, (k // 4) * (thumb + 14)
         for j, iid in enumerate([r.a, r.b]):
-            im = Image.open(Path(image_root) / path[iid]).convert("RGB")
+            im = Image.open(Path(image_root) / path[iid] if image_root else path[iid]).convert("RGB")
             im.thumbnail((thumb, thumb))
             sheet.paste(im, (x + j * thumb, y))
         d.text((x + 2, y + thumb), f"{r.label[:14]} d={r.dist}", fill="black")
