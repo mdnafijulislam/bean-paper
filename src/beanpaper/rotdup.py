@@ -29,7 +29,7 @@ from PIL import Image, ImageOps
 from .audit import _UF, _phash
 
 THRESHOLDS = (4, 6, 8, 10)
-MAX_D = 6   # main grouping threshold (copies 0-4 bits apart in checks by eye; distinct leaves can reach 6-8)
+MAX_D = 4   # main grouping threshold: on the real dataset copies are 0-4 bits apart, distinct leaves/pods from 6 bits (checked by eye)
 
 
 def _mask(img: Image.Image, mask_path: Path | None) -> np.ndarray:
@@ -172,3 +172,93 @@ def pair_sheet(p: pd.DataFrame, manifest: pd.DataFrame, image_root, out_png, per
             sheet.paste(im, (x + j * thumb, y))
         d.text((x + 2, y + thumb), f"{r.label[:14]} d={r.dist}", fill="black")
     sheet.save(out_png)
+
+
+def _sheet(rows, out_png, thumb=110, cols=8, header=None):
+    from PIL import ImageDraw
+    n = len(rows)
+    if not n:
+        return
+    sheet = Image.new("RGB", (cols * thumb, int(np.ceil(n / cols)) * (thumb + 14) + (16 if header else 0)), "white")
+    d = ImageDraw.Draw(sheet)
+    y0 = 16 if header else 0
+    if header:
+        d.text((2, 2), header, fill="black")
+    for k, (path, text) in enumerate(rows):
+        im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+        im.thumbnail((thumb, thumb))
+        x, y = (k % cols) * thumb, y0 + (k // cols) * (thumb + 14)
+        sheet.paste(im, (x, y))
+        d.text((x + 2, y + thumb), text, fill="black")
+    sheet.save(out_png)
+
+
+def group_sheets(df: pd.DataFrame, group: pd.Series, out_dir, path_col: str = "path", per_class: int = 4,
+                 per_group: int = 16, seed: int = 0):
+    """Largest groups of each class, up to ``per_group`` random members each, to check by eye that a group is
+    one physical object (not a chain of look-alikes)."""
+    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    df = df.assign(_g=df["image_id"].map(group))
+    for lab, g in df.groupby("label"):
+        sizes = g.groupby("_g").size().sort_values(ascending=False)
+        rows = []
+        for gid, n in sizes.head(per_class).items():
+            if n < 2:
+                continue
+            mem = g[g["_g"] == gid].sample(min(per_group, n), random_state=seed)
+            rows += [(r[path_col], f"{str(gid)[-6:]} n={n}") for _, r in mem.iterrows()]
+        _sheet(rows, out_dir / f"{lab}.png", header=f"{lab}: largest groups (each row block = one group)")
+
+
+def embed(df: pd.DataFrame, path_col: str = "path", model_name: str = "vit_small_patch14_dinov2.lvd142m",
+          batch: int = 32) -> np.ndarray:
+    """L2-normalised mean embedding of the PCA-aligned object over its 4 flips (independent of the hashes)."""
+    import timm
+    import torch
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    m = timm.create_model(model_name, pretrained=True, num_classes=0, img_size=224).eval().to(dev)
+    cfg = timm.data.resolve_data_config({"input_size": (3, 224, 224)}, model=m)
+    tf = timm.data.create_transform(**{**cfg, "crop_pct": 1.0})
+    feats = []
+    with torch.no_grad():
+        for i in range(0, len(df), batch):
+            xs = []
+            for pth in df[path_col].iloc[i:i + batch]:
+                img = ImageOps.exif_transpose(Image.open(pth)).convert("RGB")
+                img.thumbnail((768, 768))
+                a = aligned(img, _mask(img, None))
+                side = max(a.size)
+                sq = Image.new("RGB", (side, side), "white")
+                sq.paste(a, ((side - a.width) // 2, (side - a.height) // 2))
+                xs += [tf(v) for v in (sq, ImageOps.mirror(sq), ImageOps.flip(sq), ImageOps.flip(ImageOps.mirror(sq)))]
+            f = m(torch.stack(xs).to(dev)).float()
+            f = torch.nn.functional.normalize(f, dim=1).view(-1, 4, f.shape[1]).mean(1)
+            feats.append(torch.nn.functional.normalize(f, dim=1).cpu().numpy())
+    return np.concatenate(feats)
+
+
+def nearest_across_splits(df: pd.DataFrame, emb: np.ndarray) -> pd.DataFrame:
+    """For every val/test image, its most similar train image of the same class (cosine)."""
+    rows = []
+    df = df.reset_index(drop=True)
+    for lab, g in df.groupby("label"):
+        tr = g.index[g["split"] == "train"].to_numpy()
+        ev = g.index[g["split"] != "train"].to_numpy()
+        if not len(tr) or not len(ev):
+            continue
+        sim = emb[ev] @ emb[tr].T
+        j = sim.argmax(1)
+        rows.append(pd.DataFrame({"label": lab, "eval_id": df.loc[ev, "image_id"].to_numpy(),
+                                  "eval_split": df.loc[ev, "split"].to_numpy(),
+                                  "train_id": df.loc[tr[j], "image_id"].to_numpy(), "cosine": sim[np.arange(len(ev)), j]}))
+    return pd.concat(rows, ignore_index=True).sort_values("cosine", ascending=False)
+
+
+def nearest_sheet(nn: pd.DataFrame, df: pd.DataFrame, out_png, n: int = 40, path_col: str = "path"):
+    """Most similar val/test -> train pairs, side by side (eval image left)."""
+    path = dict(zip(df["image_id"], df[path_col]))
+    rows = []
+    for r in nn.head(n).itertuples():
+        rows += [(path[r.eval_id], f"{r.eval_split} {r.cosine:.3f}"), (path[r.train_id], f"train {r.label[:10]}")]
+    _sheet(rows, out_png, header="Closest val/test (left) and train (right) images by DINOv2 on aligned objects")
