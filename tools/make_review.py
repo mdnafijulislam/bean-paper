@@ -30,6 +30,7 @@ MAIN = [
     ("10", "fig_external", "External test on four public sets from other groups, no retraining (raw and plant-on-white).", "09, 10", False),
     ("11", "fig_external_where", "Where the external predictions go (misprediction targets).", "09, 10", False),
     ("12", "fig_fewshot", "Few-shot adaptation (k = 5/10/20 per class) with controls and forgetting check.", "11", False),
+    ("13", "fig_webapp", "Web app (PLACEHOLDER): upload, result and explanation screens, and how a photo flows through the app.", "web app", True),
 ]
 SUPP = [
     ("S1", "figS_quality", "Image-quality statistics per class and source.", "03", True),
@@ -67,6 +68,8 @@ PLACEHOLDER = [
     ("3", "Copy examples at full resolution", "13"),
     ("1", "Illustrated workflow with real photos", "13"),
     ("10", "Example photos of the four external sets", "13"),
+    ("13", "Web app screenshots and flow", "web app"),
+    ("Table 14", "Web app measurements (proposed list; values from the finished app)", "web app"),
 ]
 
 
@@ -100,12 +103,12 @@ def main(out):
                    for i, s, c, nb, n in MAIN + SUPP)
     rows += "".join(f"<tr><td>{t['id'].replace('TS', 'Table S').replace('T', 'Table ')}</td><td>{html.escape(t['title'])}</td><td></td><td>NEW</td></tr>"
                     for t in idx)
-    ph = "".join(f"<li>Fig. {a}: {html.escape(b)} (notebook {c})</li>" for a, b, c in PLACEHOLDER)
+    ph = "".join(f"<li>{'' if a.startswith('Table') else 'Fig. '}{a}: {html.escape(b)} (notebook {c})</li>" for a, b, c in PLACEHOLDER)
     body = [f"""<h1>Draft figures and tables (basic draft, design pass later)</h1>
 <p>Hyacinth bean (<i>Lablab purpureus</i>) and bottle gourd (<i>Lagenaria siceraria</i>) disease recognition.
 {len(MAIN)} main figures, {len(SUPP)} supplementary figures, {sum(not t['id'].startswith('TS') for t in idx)} main tables,
 {sum(t['id'].startswith('TS') for t in idx)} supplementary tables. NEW = not in the previous draft.</p>
-<h2>Waiting for notebook 13 (photos)</h2><ul>{ph}</ul>
+<h2>Placeholders (waiting for notebook 13 or the web app)</h2><ul>{ph}</ul>
 <h2>Map: every item</h2><table class=map><tr><th>Item</th><th>Content</th><th>Notebook</th><th></th></tr>{rows}</table>
 <h2 class=pb>Main figures</h2>"""]
     body += [fig(*m) for m in MAIN]

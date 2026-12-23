@@ -472,9 +472,27 @@ def figS_group_sheets():
     S.save(fig, OUT / "figS_group_sheets"); plt.close(fig)
 
 
+def fig_webapp():
+    """Fig. 13 placeholder: web app (screenshots come from the finished app; nothing invented here)."""
+    fig, axs = plt.subplots(1, 4, figsize=(S.DOUBLE_COL, 2.6), gridspec_kw={"wspace": 0.12})
+    boxes = [("a", "Upload / camera screen", "screenshot of the app\n(phone browser)"),
+             ("b", "Result screen", "screenshot: top-3 classes with\nconfidence, crop and plant part"),
+             ("c", "Explanation screen", "screenshot: LayerCAM overlay\non the uploaded photo"),
+             ("d", "How it works", "photo -> resize 224 px ->\nMobileNetV3-L (ONNX) -> softmax\n-> low-confidence warning\n(out-of-scope photo)")]
+    for ax, (l, t, body) in zip(axs, boxes):
+        ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
+        for sp in ax.spines.values():
+            sp.set_visible(True); sp.set_linestyle("--"); sp.set_color(GREY)
+        ax.text(0.5, 0.5, "PLACEHOLDER\n\n" + body, ha="center", va="center", fontsize=6, color="#555")
+        panel(ax, l, t)
+    fig.text(0.5, -0.02, "To be replaced by real screenshots once the web app is built (no numbers or screens invented).",
+             ha="center", **DRAFT)
+    S.save(fig, OUT / "fig_webapp"); plt.close(fig)
+
+
 def main():
     (OUT / "tables").mkdir(exist_ok=True)
-    for f in [fig_dataset, fig_confusion_perclass, fig_xai_maps, figS_quality, figS_curves, figS_confusions, figS_roc_pr,
+    for f in [fig_webapp, fig_dataset, fig_confusion_perclass, fig_xai_maps, figS_quality, figS_curves, figS_confusions, figS_roc_pr,
               figS_reliability, figS_tsne, figS_stats, figS_finetune, figS_cv, figS_stress_all, figS_nobg,
               figS_cam_energy, figS_gap, figS_source, figS_leakfree_class, figS_group_sheets]:
         try:

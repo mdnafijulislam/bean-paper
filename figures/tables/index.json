@@ -78,6 +78,12 @@
   "file": "T13.csv"
  },
  {
+  "id": "T14",
+  "title": "Web app measurements (PLACEHOLDER: proposed list, values measured on the finished app)",
+  "note": "Separate from Table 5, which is the model cost in the notebook. Hardware and network will be stated with the numbers.",
+  "file": "T14.csv"
+ },
+ {
   "id": "TS1",
   "title": "Copies across the split per class (4-bit invariant hash)",
   "note": "",

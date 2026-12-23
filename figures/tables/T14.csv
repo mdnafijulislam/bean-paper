@@ -1,0 +1,11 @@
+Measurement,How it is measured,Where,Value
+Model file size (MB),ONNX / quantised file on disk,server,to be measured
+Cold-start time (s),first request after the app starts,server,to be measured
+Server inference time (ms/image),median and 95th percentile over 100 test photos,server CPU,to be measured
+End-to-end response time (s),"upload to result shown, median over 100 photos",phone on 4G and on Wi-Fi,to be measured
+Upload size (MB),photo size after in-browser resize,phone,to be measured
+Peak memory (MB),server process during inference,server,to be measured
+Explanation (LayerCAM) time (ms),extra time when the map is requested,server CPU,to be measured
+App accuracy vs notebook,same 590 test photos sent through the app; agreement with notebook predictions (%),server,to be measured
+Out-of-scope warning rate (%),non-plant / other-crop photos flagged as low confidence,server,to be measured
+Field photos (optional),"new phone photos with known label, accuracy (%)",phone,to be measured

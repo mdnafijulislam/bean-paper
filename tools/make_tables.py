@@ -239,9 +239,28 @@ def t_supp():
     put("TS17", "Leak-free accuracy per class (%)", pd.read_csv(R / "leakfree" / "test_accuracy_by_class.csv"))
 
 
+def t_webapp():
+    rows = [
+        ["Model file size (MB)", "ONNX / quantised file on disk", "server"],
+        ["Cold-start time (s)", "first request after the app starts", "server"],
+        ["Server inference time (ms/image)", "median and 95th percentile over 100 test photos", "server CPU"],
+        ["End-to-end response time (s)", "upload to result shown, median over 100 photos", "phone on 4G and on Wi-Fi"],
+        ["Upload size (MB)", "photo size after in-browser resize", "phone"],
+        ["Peak memory (MB)", "server process during inference", "server"],
+        ["Explanation (LayerCAM) time (ms)", "extra time when the map is requested", "server CPU"],
+        ["App accuracy vs notebook", "same 590 test photos sent through the app; agreement with notebook predictions (%)", "server"],
+        ["Out-of-scope warning rate (%)", "non-plant / other-crop photos flagged as low confidence", "server"],
+        ["Field photos (optional)", "new phone photos with known label, accuracy (%)", "phone"],
+    ]
+    df = pd.DataFrame(rows, columns=["Measurement", "How it is measured", "Where"])
+    df["Value"] = "to be measured"
+    put("T14", "Web app measurements (PLACEHOLDER: proposed list, values measured on the finished app)", df,
+        "Separate from Table 5, which is the model cost in the notebook. Hardware and network will be stated with the numbers.")
+
+
 def main():
     for f in [t_dataset, t_literature, t_hyper, t_main, t_compute, t_leak, t_cv, t_stress, t_nobg, t_xai, t_external,
-              t_adapt, t_ibean, t_supp]:
+              t_adapt, t_ibean, t_webapp, t_supp]:
         try:
             f(); print("ok", f.__name__)
         except Exception as e:
