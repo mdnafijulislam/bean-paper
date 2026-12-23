@@ -1,0 +1,11 @@
+label,images,objects,objects_test,objects_train,objects_val
+Bacterial_Pathogen,414,396,61,280,60
+Bean_Halo_Blight,231,51,15,39,16
+Bean_Healthy,991,324,62,230,53
+Bean_No_Disease,420,303,58,219,48
+Bean_Yellow_Mosaic,393,311,44,220,47
+Gourd_Blossom_Rot,303,291,47,202,42
+Gourd_Downy_Mildew,404,197,29,138,30
+Gourd_Gray_Mold,399,365,55,256,55
+Gourd_Healthy,161,103,16,71,16
+Gourd_Healthy_Leaf,406,315,42,224,49

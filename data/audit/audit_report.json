@@ -9,6 +9,8 @@
     "Bean_Healthy"
   ],
   "near_duplicate_pairs": 2586,
+  "invariant_copy_pairs": 5685,
+  "invariant_max_d": 4,
   "groups": 2970,
   "cross_class_near_duplicate_pairs": 0,
   "thresholds": {
@@ -84,8 +86,8 @@
       "images": "original",
       "name": "border_only (background colour)",
       "target": "label",
-      "balanced_accuracy": 0.5774,
-      "accuracy": 0.6247,
+      "balanced_accuracy": 0.5763,
+      "accuracy": 0.6237,
       "chance_balanced": 0.1,
       "n": 4122
     },
@@ -120,8 +122,8 @@
       "images": "standardized",
       "name": "border_only (background colour)",
       "target": "label",
-      "balanced_accuracy": 0.586,
-      "accuracy": 0.6327,
+      "balanced_accuracy": 0.5863,
+      "accuracy": 0.6332,
       "chance_balanced": 0.1,
       "n": 4122
     },
@@ -149,5 +151,5 @@
     "aspect": 1.25,
     "format": "JPEG q95, 4:4:4, no EXIF"
   },
-  "manifest_md5": "1561db6476f2aaaad3ae6b75dbaf1b5a"
+  "manifest_md5": "497ed780327f0014cdc135e882d120de"
 }

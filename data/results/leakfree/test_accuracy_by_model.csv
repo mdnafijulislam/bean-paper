@@ -1,0 +1,11 @@
+model,full,leak_free,dino_strict,leak_free_noBP
+convnext_tiny,99.83,100.0,100.0,100.0
+custom_cnn,99.89,100.0,100.0,100.0
+dinov2_small,99.55,99.47,99.22,99.39
+efficientnet_b0,99.72,99.73,99.61,99.7
+efficientnetv2_b0,99.89,99.87,99.81,99.85
+mobilenetv2,99.38,99.47,99.22,99.39
+mobilenetv3_large,99.55,99.53,99.32,99.47
+resnet50v2,99.6,99.6,99.42,99.54
+swin_tiny,99.89,99.93,99.9,99.92
+vgg16,100.0,100.0,100.0,100.0
