@@ -64,8 +64,8 @@ def ours() -> tuple:
     lo, hi = m.test_accuracy_mean.min() * 100, m.test_accuracy_mean.max() * 100
     return ("This study", "Hyacinth bean leaf and pod; bottle gourd leaf and fruit", "own + Mojumdar et al., 4,122",
             "10 models (CNN, ViT, DINOv2, custom CNN), 3 seeds",
-            f"{lo:.2f}–{hi:.2f}% (copy-free: {lf.leak_free.min():.2f}–{lf.leak_free.max():.2f}%)",
-            "grouped split + copy audit", "yes, 4 public sets", "–")
+            f"{lo:.2f}–{hi:.2f}% (leak-free: {lf.leak_free.min():.2f}–{lf.leak_free.max():.2f}%)",
+            "grouped split + same-object audit", "yes, 4 public sets", "–")
 
 
 def lit_table() -> pd.DataFrame:
@@ -92,10 +92,10 @@ def gap_table() -> pd.DataFrame:
          f"metadata predicts the source 100% → 64% after standardisation; background only gives {rng(bg)} (chance 10%), "
          "about 18–20% after background-free retraining"),
         ("G2 Leakage-aware split", "Images are split at random or within one dataset; no study in Table 1 reports grouping "
-         "near-duplicates, bursts or rotated copies", "Correcting leakage cut 98.70% to 32.77% mAP50 (Gerz et al. 2026); "
-         "Kapoor and Narayanan 2023", "near-duplicate and burst groups; flip- and rotation-invariant copy audit; "
+         "near-duplicates, bursts or repeat photos of the same object", "Correcting leakage cut 98.70% to 32.77% mAP50 (Gerz et al. 2026); "
+         "Kapoor and Narayanan 2023", "near-duplicate and burst groups; flip- and rotation-invariant same-object audit; "
          "leak-free and strict subsets",
-         f"91 of 590 test images had a copy in train/val; accuracy without them {lf.leak_free.min():.2f}–{lf.leak_free.max():.2f}% "
+         f"91 of 590 test images had a photo of the same object in train/val; accuracy without them {lf.leak_free.min():.2f}–{lf.leak_free.max():.2f}% "
          f"(strict {lf.dino_strict.min():.2f}–{lf.dino_strict.max():.2f}%)"),
         ("G3 External validation", "No hyacinth bean or bottle gourd model is tested on another group's images "
          "without retraining", "Lab-trained models fall to 31% on web images (Mohanty et al. 2016)",

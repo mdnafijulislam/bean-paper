@@ -472,7 +472,7 @@ def figS_group_sheets():
         if f.exists():
             ax.imshow(Image.open(f).convert("RGB"))
         ax.axis("off"); ax.set_title(disp(c), fontsize=6, color=CLS_COL[c])
-    fig.suptitle("Copy groups per class (each row = one group of rotated/flipped/rescaled copies)", fontsize=7, y=0.98)
+    fig.suptitle("Same-object groups per class (each row = one group of photos of the same leaf or pod)", fontsize=7, y=0.98)
     S.save(fig, OUT / "figS_group_sheets"); plt.close(fig)
 
 
@@ -543,7 +543,7 @@ def figS_copy_examples():
                     e.set_visible(True); e.set_color({"train": "#0072B2", "val": "#E69F00", "test": "#009E73"}.get(sp, GREY)); e.set_linewidth(1.6)
                 ax.set_xlabel(sp, fontsize=5.5, labelpad=1)
         axs[i, 0].set_ylabel(SHORT_[c], fontsize=6.5)
-    fig.suptitle("One copy group per class: rotated, flipped or rescaled copies of the same object in the source data "
+    fig.suptitle("One same-object group per class: repeat photos of the same leaf, and a pod group that joins look-alike pods "
                  "(frame = split)", fontsize=7, y=0.99)
     S.save(fig, OUT / "figS_copy_examples"); plt.close(fig)
 
@@ -563,7 +563,7 @@ def main():
     imgs = [("/tmp/a5/fig_phash_distance.png", "figS_audit_phash", "Near-duplicate audit: pHash distance of candidate pairs"),
             ("/tmp/a5/fig_colour_distance.png", "figS_audit_colour", "Near-duplicate audit: colour distance of candidate pairs"),
             ("/tmp/a5/fig_size_by_source.png", "figS_audit_size", "Image size and format by source (source-confound check)"),
-            (R / "leakfree" / "sheets" / "invariant_pairs.png", "figS_invariant_pairs", "Rotated/flipped copies found by the invariant hash (closest pairs)"),
+            (R / "leakfree" / "sheets" / "invariant_pairs.png", "figS_invariant_pairs", "Same-object pairs found by the invariant hash (closest pairs)"),
             (R / "leakfree" / "sheets" / "nearest_across_splits.png", "figS_nearest", "DINOv2 nearest training image for leak-free test images"),
             (R / "stress" / "mask_check.png", "figS_mask_check", "Plant masks used for the background stress tests"),
             (R / "nobg" / "nobg_examples.png", "figS_nobg_examples", "Background-free training images (plant on white)"),

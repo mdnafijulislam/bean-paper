@@ -51,12 +51,12 @@ def t_dataset():
                      "Source": " + ".join(f"{src[s]} {n}" for s, n in d.source_guess.value_counts().items()),
                      "Kept": len(d), "Train": (d.split == "train").sum(), "Val": (d.split == "val").sum(),
                      "Test": (d.split == "test").sum(),
-                     "Distinct objects (copy groups)": int(g.loc[c, "objects"]) if c in g.index else len(d)})
+                     "Distinct objects (same-object groups)": int(g.loc[c, "objects"]) if c in g.index else len(d)})
     df = pd.DataFrame(rows)
     df.loc[len(df)] = ["Total", "", "", "", df.Kept.sum(), df.Train.sum(), df.Val.sum(), df.Test.sum(),
                        df.iloc[:, -1].sum()]
     put("T1", "Dataset: classes, plant part, source and grouped split", df,
-        "4,154 files; 32 exact duplicates removed. Copy groups use the 4-bit rotation/flip-invariant hash (a lower bound on distinct objects).")
+        "4,154 files; 32 exact duplicates removed. Same-object groups use the 4-bit rotation/flip-invariant hash (a lower bound on distinct objects; look-alike pods can be joined).")
 
 
 def t_literature():
@@ -68,7 +68,7 @@ def t_literature():
         ["BeanXNet 2026", "Hyacinth bean leaf", "Sirajganj 2025", "97.77", "same dataset", "no"],
         ["Rhee & Akinyemi 2026 (Table 8)", "iBean (common bean)", "iBean", "91.7–99.2", "official split", "no"],
         ["This work", "Hyacinth bean leaf + pod; bottle gourd leaf + fruit", "own + Mojumdar et al.",
-         "99.38–100 (leak-free 99.47–100)", "grouped split + copy audit", "yes, 4 public sets"],
+         "99.38–100 (leak-free 99.47–100)", "grouped split + same-object audit", "yes, 4 public sets"],
     ], columns=["Study", "Crop / parts", "Data", "Reported accuracy (%)", "Split", "External test"])
     put("T2", "Comparison with published studies", df,
         "DRAFT: values copied from the literature census; each will be re-checked against the paper before submission.")
@@ -119,14 +119,14 @@ def t_compute():
 def t_leak():
     t = pd.read_csv(R / "leakfree" / "test_accuracy_by_model.csv")
     t = mlabel(t)
-    put("T6", "Accuracy on test subsets without copies in train/val (%, mean of 3 seeds)", pd.DataFrame({
+    put("T6", "Accuracy on test subsets without a photo of the same object in train/val (%, mean of 3 seeds)", pd.DataFrame({
         "Model": t.model.map(NAME), "Full test (590)": t.full, "Leak-free (499)": t.leak_free,
         "DINOv2-strict (344)": t.dino_strict, "Leak-free, no Bacterial Pathogen": t.leak_free_noBP}),
-        "Leak-free = test images whose copy group has no train/val member. DINOv2-strict also drops images whose nearest training image is as similar as known copies.")
+        "Leak-free = test images whose same-object group has no train/val member. DINOv2-strict also drops images whose nearest training image is as similar as known repeat photos.")
     lk = pd.read_csv(R / "leakfree" / "old_split_invariant_leak.csv")
     lk = lk[lk.threshold == 4]
-    put("TS1", "Copies across the split per class (4-bit invariant hash)", lk.rename(columns={
-        "invariant_groups": "copy groups", "test_with_twin_in_train_or_val": "test images with a copy in train/val"}))
+    put("TS1", "Repeat photos across the split per class (4-bit invariant hash)", lk.rename(columns={
+        "invariant_groups": "same-object groups", "test_with_twin_in_train_or_val": "test images with a repeat in train/val"}))
 
 
 def t_cv():

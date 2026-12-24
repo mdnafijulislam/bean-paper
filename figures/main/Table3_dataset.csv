@@ -1,4 +1,4 @@
-Class,Crop,Plant part,Source,Kept,Train,Val,Test,Distinct objects (copy groups)
+Class,Crop,Plant part,Source,Kept,Train,Val,Test,Distinct objects (same-object groups)
 Bean Bacterial Pathogen,Hyacinth bean,Pod,Mojumdar et al. (PNG) 414,414,291,61,62,396
 Bean Halo Blight,Hyacinth bean,Leaf,Mojumdar et al. (PNG) 231,231,149,40,42,51
 Bean Healthy,Hyacinth bean,Leaf,Mojumdar et al. (PNG) 859 + Authors (phone JPG) 132,991,726,145,120,324

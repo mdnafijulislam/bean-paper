@@ -27,7 +27,7 @@ from make_review import SUPP  # noqa: E402
 F, T = ROOT / "figures", ROOT / "figures" / "tables"
 FIGS = SUPP + [("S30", "figS_layercam_all", "LayerCAM maps of all 10 models on one test photo of every class (Fig. 11a shows 6 classes).", "07", True),
                ("S31", "fig_webapp", "Web app (placeholder until the app is built): upload, result and explanation screens and processing flow.", "web app", True),
-               ("S32", "figS_copy_examples", "One copy group per class at full resolution; frame colour shows the split of each copy (train blue, validation orange, test green).", "13", True),
+               ("S32", "figS_copy_examples", "One same-object group per class (halo blight, healthy, no disease) at full resolution; frame colour shows the split of each image (train blue, validation orange, test green). The leaf groups are one leaf photographed in several positions. The pod group joins several look-alike pods: smooth pods are hard to tell apart with the hash, so pod groups can merge different pods. This only makes the leak-free subset stricter.", "13", True),
                ("S33", "figS_external_examples", "Example photos of the four external test sets (Hasan 2024 and BG-8: bottle gourd; EWU 2024 and Sirajganj 2025: hyacinth bean).", "13", True),
                ("S34", "figS_models", "Model and training schematic: (a) Custom CNN architecture, (b) the shared classification head of the pretrained models, (c) learning-rate schedule of the two stages (from the training code) and the best and last epoch of every run (from the training logs).", "02", True)]
 OLD_MAIN = ["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14"]
@@ -142,7 +142,7 @@ MAP = [  # what the user asked for -> where it is now (24 Dec layout: 12 figures
     ("ROC and per-class F1", "Fig. 3c, d", "Fig. " + FIG_NEW["S13"] + ", Table " + TAB_NEW["S9"]),
     ("Grad-CAM images of all models", "Fig. 11a (LayerCAM, all 10 models, 6 classes)", "Figs. " + ", ".join(FIG_NEW[k] for k in ("S23", "S24", "S25", "S26", "S30"))),
     ("Web app figure and measurements", "Fig. 13 and Table 8 (placeholders)", "–"),
-    ("Class photos (notebook 13)", "Figs. 1, 2a", "Figs. " + FIG_NEW["S32"] + " (copy groups), " + FIG_NEW["S33"] + " (external sets)"),
+    ("Class photos (notebook 13)", "Figs. 1, 2a", "Figs. " + FIG_NEW["S32"] + " (same-object groups), " + FIG_NEW["S33"] + " (external sets)"),
 ]
 
 

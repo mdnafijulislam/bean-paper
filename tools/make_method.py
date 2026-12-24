@@ -165,10 +165,10 @@ def fig_data():
     # ---------------- b: audit, copy grouping, grouped split
     yb0, yb1 = 0.395, 0.695
     fig.text(0.005, yb1, "b", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.03, yb1, "Audit: duplicates, copies and a grouped split", fontsize=7.2, fontweight="semibold", va="top")
+    fig.text(0.03, yb1, "Audit: duplicates, repeat photos and a grouped split", fontsize=7.2, fontweight="semibold", va="top")
     ax = canvas(fig, [0.0, yb0, 0.62, yb1 - yb0 - 0.03], 62, 30)
     steps = [(f"{rep['files_found']:,} files", "all readable"),
-             (f"−{rep['dropped']['exact duplicate (same class)']} exact copies", "same MD5, same class"),
+             (f"−{rep['dropped']['exact duplicate (same class)']} duplicates", "same MD5, same class"),
              (f"{rep['kept']:,} images", "kept"),
              (f"{rep['groups']:,} groups", "near-duplicates\n+ phone bursts ≤ 3 s"),
              ("70 / 15 / 15 split", "20 stratified group\nfolds: 14 / 3 / 3")]
@@ -186,8 +186,8 @@ def fig_data():
     # copy group strip
     ax.text(0.8, 16.6, "near-duplicate: pHash ≤ 6 and dHash ≤ 8 bits, colour distance ≤ 10; no group is split between "
             "train, validation and test", fontsize=4.8, color=MUTED, va="center")
-    ax.text(0.8, 12.9, "Rotated, flipped or rescaled copies of one object (halo blight, group g00408) are found with a "
-            "PCA-aligned,\nflip-invariant pHash (≤ 4 bits) and kept as one object; frame = split of each copy", fontsize=5.0, color=INK, va="center")
+    ax.text(0.8, 12.9, "Repeat photos of one leaf in other positions (halo blight, group g00408) are found with a "
+            "PCA-aligned,\nflip-invariant pHash (≤ 4 bits) and kept as one object; frame = split of each image", fontsize=5.0, color=INK, va="center")
     fs = sorted((PHOTOS / "copies" / "Bean_Halo_Blight" / "g00408").glob("*.jpg"))[:8]
     cw = 0.062
     for j, f in enumerate(fs):
@@ -195,8 +195,8 @@ def fig_data():
         r = [0.012 + j * (cw + 0.006), yb0 + 0.03, cw, cw * W / H]
         a2 = img_at(fig, r, square(Image.open(f).convert("RGB")), edge=SPLIT_COL[sp], lw=1.6)
         a2.text(0.5, -0.04, sp, transform=a2.transAxes, ha="center", va="top", fontsize=4.8, color=dark(SPLIT_COL[sp], 0.85))
-    ax.text(0.8 + 8 * 6.8 + 0.2, 7.0, f"{rep['invariant_copy_pairs']:,} copy pairs\n→ {man.copy_group.nunique():,} objects\n"
-            f"{int((~man.leak_free_test & (man.split == 'test')).sum())} test images have\na copy in train/val:\n"
+    ax.text(0.8 + 8 * 6.8 + 0.2, 7.0, f"{rep['invariant_copy_pairs']:,} same-object pairs\n→ {man.copy_group.nunique():,} objects\n"
+            f"{int((~man.leak_free_test & (man.split == 'test')).sum())} test images have\na repeat in train/val:\n"
             "reported separately\n(leak-free subset)", fontsize=4.9, color=INK, va="center", linespacing=1.2)
 
     # ---------------- c: standardisation and the metadata shortcut
@@ -317,15 +317,15 @@ def fig_overview():
     ax.text(11.35, y0 + 3.0, "10 classes: 5 hyacinth bean, 5 bottle gourd", ha="center", va="top", fontsize=5.0, color=INK)
 
     panel(24.4, y0, 23.5, h0, "data", "Audit and split", 2)
-    copies = sorted((PHOTOS / "copies" / "Bean_No_Disease" / "g00780").glob("*.jpg"))[:3]
+    copies = sorted((PHOTOS / "copies" / "Bean_Halo_Blight" / "g00408").glob("*.jpg"))[:3]
     for j, f in enumerate(copies):
         sp = f.stem.split("_")[1]
         img_at(fig, F(25.6 + j * 7.2, y0 + 15.2, 6.6, 6.6 * W / H * CH / CW), square(Image.open(f).convert("RGB")),
                edge=SPLIT_COL[sp], lw=1.2)
-    ax.text(36.1, y0 + 14.4, "copies of one pod = one object", ha="center", va="top", fontsize=4.8, color=MUTED)
+    ax.text(36.1, y0 + 14.4, "photos of one leaf = one object", ha="center", va="top", fontsize=4.8, color=MUTED)
     tr, va, te = [(man.split == s_).sum() for s_ in ("train", "val", "test")]
-    bullets(25.4, y0 + 11.4, ["exact duplicates removed (32)", "near-duplicates, bursts and rotated",
-                              "copies grouped; file clues removed", f"grouped split {tr:,} / {va} / {te}"], fs=5.1, dy=2.2)
+    bullets(25.4, y0 + 11.4, ["exact duplicates removed (32)", "near-duplicates, bursts and repeat",
+                              "photos grouped; file clues removed", f"grouped split {tr:,} / {va} / {te}"], fs=5.1, dy=2.2)
 
     panel(50.2, y0, 49.2, h0, "models", "Training: 10 architectures × 3 seeds", 3)
     fams = {}

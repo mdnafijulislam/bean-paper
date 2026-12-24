@@ -17,4 +17,4 @@ Preotee et al. 2024,"Bottle and bitter gourd + 4 crops, leaf",Hasan 2024 (public
 Nuhash et al. 2025,"Bottle gourd, leaf and fruit","own, 2,772 (7,000 after augmentation)","10 CNN/ViT + stacking, 4 CAM methods",99.52%,70/15/15 after augmentation,no,full text
 Khan et al. 2025,"Bottle and bitter gourd + 4 crops, leaf",Hasan 2024 (public),soft-voting ensemble,97%,within one dataset,no,abstract
 Shivaraj et al. 2026,"Bottle and bitter gourd, leaf (downy mildew)",Hasan 2024 (public),"VGG19, DenseNet201, MobileNetV2",100% (42.6% with noise and lighting changes),70/15/15 within one dataset,no,full text
-This study,Hyacinth bean leaf and pod; bottle gourd leaf and fruit,"own + Mojumdar et al., 4,122","10 models (CNN, ViT, DINOv2, custom CNN), 3 seeds",99.38–100.00% (copy-free: 99.47–100.00%),grouped split + copy audit,"yes, 4 public sets",–
+This study,Hyacinth bean leaf and pod; bottle gourd leaf and fruit,"own + Mojumdar et al., 4,122","10 models (CNN, ViT, DINOv2, custom CNN), 3 seeds",99.38–100.00% (leak-free: 99.47–100.00%),grouped split + same-object audit,"yes, 4 public sets",–

@@ -5,4 +5,4 @@ Khan et al. 2025 (SPICSCON),Bottle gourd leaf,Hasan 2024 (public),97,same datase
 Shivaraj et al. 2026,Bottle gourd,own,100 (42.6 under noise/lighting),same dataset,no
 BeanXNet 2026,Hyacinth bean leaf,Sirajganj 2025,97.77,same dataset,no
 Rhee & Akinyemi 2026 (Table 8),iBean (common bean),iBean,91.7–99.2,official split,no
-This work,Hyacinth bean leaf + pod; bottle gourd leaf + fruit,own + Mojumdar et al.,99.38–100 (leak-free 99.47–100),grouped split + copy audit,"yes, 4 public sets"
+This work,Hyacinth bean leaf + pod; bottle gourd leaf + fruit,own + Mojumdar et al.,99.38–100 (leak-free 99.47–100),grouped split + same-object audit,"yes, 4 public sets"
