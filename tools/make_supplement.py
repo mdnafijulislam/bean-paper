@@ -26,7 +26,9 @@ from make_review import SUPP  # noqa: E402
 
 F, T = ROOT / "figures", ROOT / "figures" / "tables"
 FIGS = SUPP + [("S30", "figS_layercam_all", "LayerCAM maps of all 10 models on one test photo of every class (Fig. 5a shows 6 classes).", "07", True),
-               ("S31", "fig_webapp", "Web app (placeholder until the app is built): upload, result and explanation screens and processing flow.", "web app", True)]
+               ("S31", "fig_webapp", "Web app (placeholder until the app is built): upload, result and explanation screens and processing flow.", "web app", True),
+               ("S32", "figS_copy_examples", "One copy group per class at full resolution; frame colour shows the split of each copy (train blue, validation orange, test green).", "13", True),
+               ("S33", "figS_external_examples", "Example photos of the four external test sets (Hasan 2024 and BG-8: bottle gourd; EWU 2024 and Sirajganj 2025: hyacinth bean).", "13", True)]
 OLD_MAIN = ["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14"]
 TABLES = [(f"S{i}", f"TS{i}") for i in range(1, 18)] + [(f"S{17 + k}", t) for k, t in enumerate(OLD_MAIN, start=1)]
 
@@ -109,6 +111,7 @@ MAP = [  # what the user asked for -> where it is now
     ("Table S14 McNemar", "Fig. 2e", "Table S14"),
     ("Table S15 fine-tuning gain", "Fig. 2d", "Table S15"),
     ("Web app figure and measurements", "–", "Fig. S31, Table S30 (placeholders)"),
+    ("Class photos (notebook 13)", "Fig. 1a", "Figs. S32 (copy groups), S33 (external sets)"),
 ]
 
 
@@ -129,7 +132,7 @@ td{padding:1.5pt 3pt;border-bottom:0.3pt solid #e3e3e3}tbody tr:last-child td{bo
 Every item is cited in the main text.</p>
 <h2>Where each requested item is</h2><table class=map><thead><tr><th>Item asked for</th><th>Main paper</th><th>Supplement (full version)</th></tr></thead>
 <tbody>{rows}</tbody></table>
-<p class=ph>Placeholders: Fig. S31 and Table S30 (web app). Fig. 1a photos come from notebook 13.</p>"""]
+<p class=ph>Placeholders: Fig. S31 and Table S30 (web app).</p>"""]
     parts.append("<h2 class=pb>Supplementary figures</h2>")
     tmp = Path("/tmp/supp_img"); tmp.mkdir(exist_ok=True)
     for i, stem, cap, nb, _ in FIGS:

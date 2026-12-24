@@ -494,11 +494,68 @@ def fig_webapp():
     S.save(fig, OUT / "fig_webapp"); plt.close(fig)
 
 
+def _sq(f, side=400):
+    im = Image.open(f).convert("RGB"); im.thumbnail((side, side))
+    c = Image.new("RGB", (side, side), tuple(int(v) for v in np.median(np.asarray(im).reshape(-1, 3), 0)))
+    c.paste(im, ((side - im.width) // 2, (side - im.height) // 2)); return np.asarray(c)
+
+
+def figS_external_examples():
+    base = MM.PHOTOS / "external"
+    sets = [("hasan2024", "Hasan 2024"), ("bg8", "BG-8"), ("ewu2024", "EWU 2024"), ("sirajganj2025", "Sirajganj 2025")]
+    if not base.exists():
+        return
+    fig, axs = plt.subplots(4, 8, figsize=(S.DOUBLE_COL, 3.9), gridspec_kw={"wspace": 0.04, "hspace": 0.12})
+    for i, (st, name) in enumerate(sets):
+        cls = sorted(p.name for p in (base / st).iterdir())
+        for k, c in enumerate(cls):
+            fs = sorted((base / st / c).glob("*.jpg"))[:4]
+            for j in range(4):
+                ax = axs[i, k * 4 + j]; ax.set_xticks([]); ax.set_yticks([])
+                for sp in ax.spines.values():
+                    sp.set_visible(True); sp.set_color(CLS_COL[c]); sp.set_linewidth(1.2)
+                if j < len(fs):
+                    ax.imshow(_sq(fs[j]))
+                if j == 0:
+                    ax.text(0.03, 0.95, MM.SHORT[c].lower(), transform=ax.transAxes, fontsize=5.8, va="top",
+                            color="white", bbox=dict(boxstyle="round,pad=0.2", fc=MM.CTXT[c], ec="none"))
+            if k == 0:
+                axs[i, 0].set_ylabel(name, fontsize=6.5)
+    fig.suptitle("Example photos of the four external test sets (other groups; not used for training)", fontsize=7.5, y=0.97)
+    S.save(fig, OUT / "figS_external_examples"); plt.close(fig)
+
+
+def figS_copy_examples():
+    base = MM.PHOTOS / "copies"
+    if not base.exists():
+        return
+    cls = ["Bean_Halo_Blight", "Bean_Healthy", "Bean_No_Disease"]
+    fig, axs = plt.subplots(3, 8, figsize=(S.DOUBLE_COL, 2.9), gridspec_kw={"wspace": 0.04, "hspace": 0.25})
+    for i, c in enumerate(cls):
+        g = sorted((base / c).iterdir())[0]
+        fs = sorted(g.glob("*.jpg"))[:8]
+        for j in range(8):
+            ax = axs[i, j]; ax.set_xticks([]); ax.set_yticks([])
+            if j < len(fs):
+                ax.imshow(_sq(fs[j]))
+                sp = fs[j].stem.split("_")[-1]
+                for e in ax.spines.values():
+                    e.set_visible(True); e.set_color({"train": "#0072B2", "val": "#E69F00", "test": "#009E73"}.get(sp, GREY)); e.set_linewidth(1.6)
+                ax.set_xlabel(sp, fontsize=5.5, labelpad=1)
+        axs[i, 0].set_ylabel(SHORT_[c], fontsize=6.5)
+    fig.suptitle("One copy group per class: rotated, flipped or rescaled copies of the same object in the source data "
+                 "(frame = split)", fontsize=7, y=0.99)
+    S.save(fig, OUT / "figS_copy_examples"); plt.close(fig)
+
+
+SHORT_ = {"Bean_Halo_Blight": "Halo blight", "Bean_Healthy": "Bean healthy", "Bean_No_Disease": "No disease"}
+
+
 def main():
     (OUT / "tables").mkdir(exist_ok=True)
     for f in [fig_webapp, fig_dataset, fig_confusion_perclass, fig_xai_maps, figS_quality, figS_curves, figS_confusions, figS_roc_pr,
               figS_reliability, figS_tsne, figS_stats, figS_finetune, figS_cv, figS_stress_all, figS_nobg,
-              figS_cam_energy, figS_gap, figS_source, figS_leakfree_class, figS_group_sheets]:
+              figS_cam_energy, figS_gap, figS_source, figS_leakfree_class, figS_group_sheets, figS_external_examples, figS_copy_examples]:
         try:
             f(); print("ok", f.__name__)
         except Exception as e:  # keep going; report at the end

@@ -9,6 +9,7 @@ sheets (/tmp/a5/class_sheets) and are marked as placeholders.
 from __future__ import annotations
 
 import html
+import os
 import sys
 from pathlib import Path
 
@@ -108,28 +109,63 @@ def preds(m, s):
     return pd.read_csv(M / m / s / "predictions_test.csv.gz")
 
 
-def thumbs():
-    """One audit-sheet thumbnail per class (96 px cells); placeholder until notebook 13 photos exist."""
-    out = {}
+PHOTOS = Path(os.environ.get("FIG_PHOTOS", "/mnt/project-files/figures/photos"))  # notebook 13 output (figure_photos.zip)
+PICK = {"Bacterial_Pathogen": 0, "Bean_Halo_Blight": 1, "Bean_Healthy": 0, "Bean_No_Disease": 3, "Bean_Yellow_Mosaic": 3,
+        "Gourd_Blossom_Rot": 1, "Gourd_Downy_Mildew": 4, "Gourd_Gray_Mold": 3, "Gourd_Healthy": 3, "Gourd_Healthy_Leaf": 5}
+
+
+def fit(im, aspect):
+    """Bring a photo to the given width/height ratio: crop up to a third of the long side, then extend the plain
+    backdrop by repeating and softening its edge pixels (no new content is drawn)."""
+    from PIL import ImageFilter
+    w, h = im.size
+    if w / h > aspect:  # too wide: crop width (at most 1/3), pad height
+        cw = max(int(h * aspect), int(w * 2 / 3)); im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
+    else:
+        ch = max(int(w / aspect), int(h * 2 / 3)); im = im.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch))
+    w, h = im.size
+    a = np.asarray(im)
+    if w / h > aspect:
+        p = int(round(w / aspect)) - h; pad = ((p // 2, p - p // 2), (0, 0), (0, 0))
+    else:
+        p = int(round(h * aspect)) - w; pad = ((0, 0), (p // 2, p - p // 2), (0, 0))
+    (t, bt), (l, r), _ = pad
+    big = np.zeros((h + t + bt, w + l + r, 3), np.uint8)
+    sides = {"t": np.median(a[:3].reshape(-1, 3), 0), "b": np.median(a[-3:].reshape(-1, 3), 0),
+             "l": np.median(a[:, :3].reshape(-1, 3), 0), "r": np.median(a[:, -3:].reshape(-1, 3), 0)}
+    big[:t] = sides["t"]; big[t + h:] = sides["b"]; big[:, :l] = sides["l"]; big[:, l + w:] = sides["r"]
+    big[t:t + h, l:l + w] = a
+    soft = np.asarray(Image.fromarray(big).filter(ImageFilter.GaussianBlur(4)))
+    seam = np.zeros(big.shape[:2], bool)  # soften only a thin band at the joins
+    for y in (t, t + h):
+        if 0 < y < big.shape[0]:
+            seam[max(0, y - 4):y + 4] = True
+    for x in (l, l + w):
+        if 0 < x < big.shape[1]:
+            seam[:, max(0, x - 4):x + 4] = True
+    big[seam] = soft[seam]
+    return big
+
+
+def thumbs(aspect=0.64):
+    """One photo per class from notebook 13; falls back to the audit contact sheets (placeholder)."""
+    out, real = {}, True
     for c in CLASSES:
+        fs = sorted((PHOTOS / "samples" / c).glob("*.jpg"))
+        if fs:
+            out[c] = fit(Image.open(fs[min(PICK[c], len(fs) - 1)]).convert("RGB"), aspect)
+            continue
+        real = False
         f = Path("/tmp/a5/class_sheets") / f"{c}.png"
         if f.exists():
-            im = np.asarray(Image.open(f).convert("RGB"))
-            best, bs = None, -1
-            for r in range(3):
-                for k in range(8):
-                    t = im[r * 96:r * 96 + 86, k * 96:k * 96 + 96]
-                    score = (t.mean(2) < 235).mean()
-                    if 0.25 < score < 0.75 and score > bs:
-                        best, bs = t, score
-            out[c] = best if best is not None else im[:86, :96]
-    return out
+            out[c] = np.asarray(Image.open(f).convert("RGB"))[:86, :96]
+    return out, real
 
 
 # ============================================================================ Fig 1 workflow + classes
 def fig1():
     man = pd.read_csv(A / "split_manifest.csv")
-    th = thumbs()
+    th, real = thumbs(aspect=(0.088 * S.DOUBLE_COL) / (0.25 * 3.75))
     W, H = S.DOUBLE_COL, 3.75
     fig = plt.figure(figsize=(W, H))
     # a: class photos, explicit layout in figure fractions
@@ -150,7 +186,8 @@ def fig1():
     fig.text(xg, 0.955, "Bottle gourd (Lagenaria siceraria)", ha="center", fontsize=6.8, fontweight="bold",
              color=CTXT["Gourd_Blossom_Rot"], style="italic")
     fig.text(0.005, 0.955, "a", fontsize=8.5, fontweight="bold")
-    fig.text(0.995, 0.515, "placeholder thumbnails (audit sheets); final photos from notebook 13", ha="right", **PLACE)
+    if not real:
+        fig.text(0.995, 0.515, "placeholder thumbnails (audit sheets); final photos from notebook 13", ha="right", **PLACE)
     # b: pipeline
     ax = fig.add_axes([0.0, 0.0, 1.0, 0.48]); ax.set_xlim(0, 100); ax.set_ylim(0, 40); ax.axis("off")
     ax.text(0.5, 39.5, "b", fontsize=8.5, fontweight="bold", va="top")
@@ -678,7 +715,7 @@ tr:last-child td{border-bottom:1.2pt solid #222}.land{width:267mm}.note{font-siz
     parts = [f"""<div class=item><h1>Main display items, designed draft</h1>
 <p>Scientific Reports allows 8 display items (figures and tables together). This draft uses 6 figures and 2 tables.
 Every other result is in the supplement and is cited in the text with its key number.</p>
-<p class=ph>Placeholders: Fig. 1a photos (notebook 13); web app (supplement, after the app is built).</p></div>"""]
+<p class=ph>Placeholder: web app (supplement, after the app is built).</p></div>"""]
     for k in range(1, 7):
         parts.append(f"<div class=item><img src='{(OUT / f'Fig{k}.png').as_uri()}'><p class=leg>{LEG[f'Fig{k}']}</p></div>")
     parts.append("<div class=item><p class=leg><b>Table 1. Dataset.</b> Classes, plant part, source, grouped split and number of "
