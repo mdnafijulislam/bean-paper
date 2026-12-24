@@ -25,10 +25,11 @@ from make_main import ABBR, SHORT  # noqa: E402
 from make_review import SUPP  # noqa: E402
 
 F, T = ROOT / "figures", ROOT / "figures" / "tables"
-FIGS = SUPP + [("S30", "figS_layercam_all", "LayerCAM maps of all 10 models on one test photo of every class (Fig. 5a shows 6 classes).", "07", True),
+FIGS = SUPP + [("S30", "figS_layercam_all", "LayerCAM maps of all 10 models on one test photo of every class (Fig. 6a shows 6 classes).", "07", True),
                ("S31", "fig_webapp", "Web app (placeholder until the app is built): upload, result and explanation screens and processing flow.", "web app", True),
                ("S32", "figS_copy_examples", "One copy group per class at full resolution; frame colour shows the split of each copy (train blue, validation orange, test green).", "13", True),
-               ("S33", "figS_external_examples", "Example photos of the four external test sets (Hasan 2024 and BG-8: bottle gourd; EWU 2024 and Sirajganj 2025: hyacinth bean).", "13", True)]
+               ("S33", "figS_external_examples", "Example photos of the four external test sets (Hasan 2024 and BG-8: bottle gourd; EWU 2024 and Sirajganj 2025: hyacinth bean).", "13", True),
+               ("S34", "figS_models", "Model and training schematic: (a) Custom CNN architecture, (b) the shared classification head of the pretrained models, (c) learning-rate schedule of the two stages (from the training code) and the best and last epoch of every run (from the training logs).", "02", True)]
 OLD_MAIN = ["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14"]
 TABLES = [(f"S{i}", f"TS{i}") for i in range(1, 18)] + [(f"S{17 + k}", t) for k, t in enumerate(OLD_MAIN, start=1)]
 
@@ -94,24 +95,25 @@ def table_html(df, max_chars=150):
 
 
 MAP = [  # what the user asked for -> where it is now
-    ("All main tables of the first draft", "Table 1 (dataset) and Table 2 (all models on every test)", "Tables S18–S30 (each old main table, complete)"),
+    ("All main tables of the first draft", "Table 1 (dataset), Tables 2–3 (all models on every test)", "Tables S18–S30 (each old main table, complete)"),
     ("Fig. S1 image quality", "cited in Methods", "Fig. S1, Table S11"),
-    ("Fig. S9 training curves", "Fig. 3a (best model)", "Fig. S9 (all 10 models, 3 seeds)"),
-    ("Fig. S10 loss curves", "Fig. 3b (best model)", "Fig. S10"),
-    ("Fig. S11 fine-tuning gain", "Fig. 2d", "Fig. S11, Table S15"),
-    ("Fig. S12 confusion matrices", "Fig. 3c (best model)", "Fig. S12 (all 10 models)"),
-    ("Fig. S13 ROC / PR", "Fig. 3e (ROC, all models)", "Fig. S13 (ROC, PR, per class)"),
-    ("Fig. S15 t-SNE", "Fig. 3d (best model)", "Fig. S15 (all 10 models)"),
-    ("Fig. S16 McNemar", "Fig. 2e (all 45 pairs)", "Fig. S16, Table S14"),
-    ("Fig. S17 cross-validation", "Fig. 2b (every fold)", "Fig. S17, Tables S2, S23"),
-    ("Fig. S22 background-free", "Fig. 4c", "Fig. S22, Table S25"),
-    ("Grad-CAM images of all models", "Fig. 5a (LayerCAM, all 10 models, 6 classes)", "Figs. S23–S26, S30 (all classes, all three methods)"),
-    ("Table S2 CV per fold", "Fig. 2b", "Table S2"),
-    ("Table S9 per-class metrics", "Fig. 3f (F1, all models)", "Table S9 (precision, recall, F1)"),
-    ("Table S14 McNemar", "Fig. 2e", "Table S14"),
-    ("Table S15 fine-tuning gain", "Fig. 2d", "Table S15"),
+    ("Fig. S9 training curves", "Fig. 4a (best model)", "Fig. S9 (all 10 models, 3 seeds)"),
+    ("Fig. S10 loss curves", "Fig. 4b (best model)", "Fig. S10"),
+    ("Fig. S11 fine-tuning gain", "Fig. 3d", "Fig. S11, Table S15"),
+    ("Fig. S12 confusion matrices", "Fig. 4c (best model)", "Fig. S12 (all 10 models)"),
+    ("Fig. S13 ROC / PR", "Fig. 4e (ROC, all models)", "Fig. S13 (ROC, PR, per class)"),
+    ("Fig. S15 t-SNE", "Fig. 4d (best model)", "Fig. S15 (all 10 models)"),
+    ("Fig. S16 McNemar", "Fig. 3e (all 45 pairs)", "Fig. S16, Table S14"),
+    ("Fig. S17 cross-validation", "Fig. 3b (every fold)", "Fig. S17, Tables S2, S23"),
+    ("Fig. S22 background-free", "Fig. 5c", "Fig. S22, Table S25"),
+    ("Grad-CAM images of all models", "Fig. 6a (LayerCAM, all 10 models, 6 classes)", "Figs. S23–S26, S30 (all classes, all three methods)"),
+    ("Table S2 CV per fold", "Fig. 3b", "Table S2"),
+    ("Table S9 per-class metrics", "Fig. 4f (F1, all models)", "Table S9 (precision, recall, F1)"),
+    ("Table S14 McNemar", "Fig. 3e", "Table S14"),
+    ("Table S15 fine-tuning gain", "Fig. 3d", "Table S15"),
     ("Web app figure and measurements", "–", "Fig. S31, Table S30 (placeholders)"),
-    ("Class photos (notebook 13)", "Fig. 1a", "Figs. S32 (copy groups), S33 (external sets)"),
+    ("Class photos (notebook 13)", "Figs. 1, 2a", "Figs. S32 (copy groups), S33 (external sets)"),
+    ("Preprocessing, workflow, system design", "Fig. 1 (overview), Fig. 2 (dataset and preprocessing)", "Fig. S34 (model and training schematic)"),
 ]
 
 

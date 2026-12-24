@@ -1,6 +1,6 @@
-"""Main-paper display items (Scientific Reports: 8 items = 6 figures + 2 tables), designed draft.
+"""Main-paper display items: 7 figures + 3 tables, designed draft (Figs. 1-2 are drawn by make_method.py).
 
-    python tools/make_main.py           # figures/main/Fig{1..6}.{pdf,png}, figures/main/Table{1,2}.csv
+    python tools/make_main.py           # figures/main/Fig{1..7}.{pdf,png}, figures/main/Table{1,2}.csv
     python tools/make_main.py --pdf OUT # also a review PDF with legends
 
 Everything comes from committed results. Photo panels that need notebook 13 use the small audit contact
@@ -162,60 +162,7 @@ def thumbs(aspect=0.64):
     return out, real
 
 
-# ============================================================================ Fig 1 workflow + classes
-def fig1():
-    man = pd.read_csv(A / "split_manifest.csv")
-    th, real = thumbs(aspect=(0.088 * S.DOUBLE_COL) / (0.25 * 3.75))
-    W, H = S.DOUBLE_COL, 3.75
-    fig = plt.figure(figsize=(W, H))
-    # a: class photos, explicit layout in figure fractions
-    tw, gap, crop_gap, x0, y0, th_h = 0.088, 0.008, 0.03, 0.025, 0.60, 0.25
-    for k, c in enumerate(CLASSES):
-        x = x0 + k * (tw + gap) + (crop_gap if k >= 5 else 0)
-        ax = fig.add_axes([x, y0, tw, th_h]); ax.set_xticks([]); ax.set_yticks([])
-        if c in th:
-            ax.imshow(th[c], interpolation="lanczos", aspect="auto")
-        for sp in ax.spines.values():
-            sp.set_color(CLS_COL[c]); sp.set_linewidth(1.4)
-        ax.text(0.5, 1.04, SHORT[c], transform=ax.transAxes, ha="center", va="bottom", fontsize=5.9, color=INK)
-        ax.text(0.5, -0.05, f"{PLANT_PART[c].lower()} · n = {(man.label == c).sum()}", transform=ax.transAxes,
-                ha="center", va="top", fontsize=5.2, color=MUTED)
-    xb = x0 + 2.5 * (tw + gap) - gap / 2; xg = x0 + 7.5 * (tw + gap) + crop_gap - gap / 2
-    fig.text(xb, 0.955, "Hyacinth bean (Lablab purpureus)", ha="center", fontsize=6.8, fontweight="bold",
-             color=CTXT["Bacterial_Pathogen"], style="italic")
-    fig.text(xg, 0.955, "Bottle gourd (Lagenaria siceraria)", ha="center", fontsize=6.8, fontweight="bold",
-             color=CTXT["Gourd_Blossom_Rot"], style="italic")
-    fig.text(0.005, 0.955, "a", fontsize=8.5, fontweight="bold")
-    if not real:
-        fig.text(0.995, 0.515, "placeholder thumbnails (audit sheets); final photos from notebook 13", ha="right", **PLACE)
-    # b: pipeline
-    ax = fig.add_axes([0.0, 0.0, 1.0, 0.48]); ax.set_xlim(0, 100); ax.set_ylim(0, 40); ax.axis("off")
-    ax.text(0.5, 39.5, "b", fontsize=8.5, fontweight="bold", va="top")
-    steps = [
-        ("Audit & split", "#3D4B5C", ["4,154 files, 4,122 kept", "near-duplicates and", "rotated/flipped copies", "grouped 70/15/15 split", "source-confound tests"]),
-        ("Training", "#0072B2", ["10 architectures", "× 3 seeds", "two-stage fine-tuning", "custom CNN from scratch", "macro-F1 selection"]),
-        ("Evaluation", "#009E73", ["test set (590)", "leak-free (499)", "DINOv2-strict (344)", "grouped 5-fold CV", "McNemar, latency"]),
-        ("Shortcuts & XAI", "#8E44AD", ["background / border", "25 corruption levels", "background-free retrain", "Grad-, Layer-, Score-CAM", "deletion faithfulness"]),
-        ("Other datasets", "#D55E00", ["4 public sets from", "other groups", "no retraining", "few-shot k = 5/10/20", "iBean benchmark"]),
-        ("Web app", "#B87500", ["MobileNetV3-L", "photo upload", "diagnosis + LayerCAM", "app measurements", "(supplement)"]),
-    ]
-    w, gp = 14.6, 1.9
-    for i, (head, col, lines) in enumerate(steps):
-        x = 1.6 + i * (w + gp)
-        ax.add_patch(FancyBboxPatch((x, 1.5), w, 33, boxstyle="round,pad=0,rounding_size=1.0", fc="#fbfbfb", ec=col, lw=1.0))
-        ax.add_patch(FancyBboxPatch((x, 28.5), w, 6, boxstyle="round,pad=0,rounding_size=1.0", fc=col, ec=col, lw=1.0))
-        ax.add_patch(plt.Rectangle((x, 28.5), w, 2.2, fc=col, ec="none"))
-        ax.text(x + 1.0, 31.6, str(i + 1), ha="left", va="center", fontsize=7, color="white", fontweight="bold")
-        ax.text(x + w / 2 + 0.8, 31.6, head, ha="center", va="center", fontsize=6.0, color="white", fontweight="bold")
-        for j, t in enumerate(lines):
-            ax.text(x + 1.0, 24.6 - j * 4.9, t, ha="left", va="center", fontsize=5.5, color=INK)
-        if i < len(steps) - 1:
-            ax.annotate("", xy=(x + w + gp - 0.2, 18), xytext=(x + w + 0.2, 18),
-                        arrowprops=dict(arrowstyle="-|>", color="#9a9a9a", lw=1.0, mutation_scale=6))
-    fig.savefig(OUT / "Fig1.pdf"); fig.savefig(OUT / "Fig1.png", dpi=600); plt.close(fig)
-
-
-# ============================================================================ Fig 2 model comparison
+# ============================================================================ Fig 3 model comparison
 def fig2():
     ci = pd.read_csv(R / "bootstrap_ci_test.csv"); ci = ci[ci.metric == "accuracy"].set_index("model")
     lf = pd.read_csv(R / "leakfree" / "test_accuracy_by_model.csv").set_index("model")
@@ -303,10 +250,10 @@ def fig2():
     cb.set_label("discordant images", fontsize=5.5)
     lab(ax, "e", "Pairwise disagreement (majority vote of seeds)", x=0.1)
     fam_legend(fig, 1.0)
-    S.save(fig, OUT / "Fig2"); plt.close(fig)
+    S.save(fig, OUT / "Fig3"); plt.close(fig)
 
 
-# ============================================================================ Fig 3 best model + per class
+# ============================================================================ Fig 4 best model + per class
 def fig3():
     best = "convnext_tiny"
     fig = plt.figure(figsize=(S.DOUBLE_COL, 5.0))
@@ -393,10 +340,10 @@ def fig3():
     ax.text(0.03, 1.06, "Per-class F1, every model (mean of 3 seeds)", transform=ax.transAxes, fontsize=6.8, va="bottom")
     fig.text(0.5, 0.005, "   ".join(f"{ABBR[c]} {SHORT[c].lower()} ({PLANT_PART[c].lower()})" for c in CLASSES),
              ha="center", fontsize=5, color=MUTED)
-    S.save(fig, OUT / "Fig3"); plt.close(fig)
+    S.save(fig, OUT / "Fig4"); plt.close(fig)
 
 
-# ============================================================================ Fig 4 background + robustness
+# ============================================================================ Fig 5 background + robustness
 def fig4():
     st = pd.read_csv(R / "stress" / "stress_summary.csv"); nb = pd.read_csv(R / "nobg" / "stress_summary.csv")
     bpc = pd.read_csv(R / "stress" / "stress_background_per_class.csv")
@@ -483,10 +430,10 @@ def fig4():
             ax.set_ylabel("Test accuracy (%)")
         if k == 0:
             lab(ax, "d", "Image corruptions (bold: Custom CNN, DINOv2, MobileNetV3-L)", x=0.0, y=1.05)
-    S.save(fig, OUT / "Fig4"); plt.close(fig)
+    S.save(fig, OUT / "Fig5"); plt.close(fig)
 
 
-# ============================================================================ Fig 5 explanations
+# ============================================================================ Fig 6 explanations
 def fig5():
     src = np.asarray(Image.open(R / "gradcam" / "fig_layercam_all_models.png").convert("RGB"))
     rows = [(191, 471), (494, 774), (797, 1077), (1100, 1380), (1403, 1683), (1706, 1986), (2009, 2289), (2312, 2592),
@@ -536,10 +483,10 @@ def fig5():
         model_ticks(ax, y) if k == 0 else ax.set_yticks(y, [])
         ax.set_xlabel(xl); ax.legend(frameon=False, fontsize=5.8, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, columnspacing=0.8)
         lab(ax, letter, title)
-    S.save(fig, OUT / "Fig5"); plt.close(fig)
+    S.save(fig, OUT / "Fig6"); plt.close(fig)
 
 
-# ============================================================================ Fig 6 external + few-shot
+# ============================================================================ Fig 7 external + few-shot
 def fig6():
     g = pd.read_csv(R / "external" / "external_runs.csv"); g["condition"] = "raw"
     b = pd.read_csv(R / "external_bean" / "external_runs.csv")
@@ -609,7 +556,7 @@ def fig6():
             ax.set_yticklabels([])
             ax.text(0.1, 8, "× = control: same steps,\n    our data only", fontsize=5, color=MUTED)
         lab(ax, "cd"[k], title)
-    S.save(fig, OUT / "Fig6"); plt.close(fig)
+    S.save(fig, OUT / "Fig7"); plt.close(fig)
 
 
 # ============================================================================ Tables
@@ -645,39 +592,47 @@ def tables():
 
 
 LEG = {
-    "Fig1": "<b>Figure 1. Dataset and study design.</b> (<b>a</b>) One photo of each of the ten classes, five of hyacinth bean "
-            "(<i>Lablab purpureus</i>) and five of bottle gourd (<i>Lagenaria siceraria</i>), with the plant part and the number of "
-            "images kept after removing exact duplicates. Frame colours are used for the classes in all figures. (<b>b</b>) The six "
-            "stages of the study. The audit removes duplicates and groups near-duplicates and rotated or flipped copies so that no "
-            "group is split between training, validation and test. Every model is trained with three seeds and tested on the same "
-            "held-out images, on subsets that exclude any image with a copy in the training data, and by grouped five-fold "
-            "cross-validation. Shortcut tests, corruptions and attribution maps check what the models use. Four public datasets "
-            "from other groups test the models without retraining.",
-    "Fig2": "<b>Figure 2. All ten models reach 99.4–100% on the held-out test set and do not differ from each other.</b> "
+    "Fig1": "<b>Figure 1. Study overview and system design.</b> (<b>1</b>) Images come from two sources: the public dataset of "
+            "Mojumdar et al. (four hyacinth bean classes and part of the healthy class) and the authors' own phone photos. "
+            "(<b>2</b>) The audit removes exact duplicates, groups near-duplicates, capture bursts and rotated or flipped copies, "
+            "removes file clues, and makes a grouped 70/15/15 split (Fig. 2). (<b>3</b>) Ten architectures from five families are "
+            "trained with one recipe and three seeds: pretrained CNNs and Swin-T are fine-tuned in two stages, DINOv2 is kept "
+            "frozen with a trained linear head, and the Custom CNN is trained from scratch (Supplementary Fig. S34). (<b>4–7</b>) Every model is evaluated on the same held-out images and subsets, tested for shortcuts and "
+            "corruptions, explained with three attribution methods, and tested on four datasets of other groups without "
+            "retraining. (<b>8</b>) The web app (MobileNetV3-L) is planned; its screenshots and measurements will be added.",
+    "Fig2": "<b>Figure 2. Dataset and preprocessing.</b> (<b>a</b>) One photo of each class with plant part, number of images, "
+            "source, number of distinct objects and the grouped split. (<b>b</b>) Audit steps and one group of rotated or flipped "
+            "copies of the same halo blight leaf in the source data; the frame shows the split of each copy. Test images with a "
+            "copy in training or validation are reported separately as the leak-free subset. (<b>c</b>) Standardisation gives every "
+            "image the same size, format and orientation; a classifier that sees only file metadata then predicts the source and "
+            "the class much less well (5-fold grouped CV, balanced accuracy). (<b>d</b>) Input for validation and test, and five "
+            "real draws of the training augmentation of one photo. (<b>e</b>) IS-Net plant mask and the plant-only and "
+            "background-only images used in the shortcut tests (Fig. 5).",
+    "Fig3": "<b>Figure 3. All ten models reach 99.4–100% on the held-out test set and do not differ from each other.</b> "
             "(<b>a</b>) Test accuracy with 95% bootstrap confidence interval (590 images, three seeds), and accuracy on the "
             "499 leak-free and 344 DINOv2-strict images. (<b>b</b>) Accuracy of each fold of grouped five-fold cross-validation. "
             "(<b>c</b>) Accuracy against CPU latency per image; bubble area is proportional to the number of parameters. "
             "(<b>d</b>) Validation macro-F1 with the pretrained backbone frozen (open circle) and after fine-tuning (arrow head). "
             "(<b>e</b>) Number of test images on which two models disagree (majority vote of seeds); no pair differs after Holm "
             "correction (exact McNemar test). Colours mark the model family.",
-    "Fig3": "<b>Figure 3. Learning behaviour of the best model and per-class performance of all models.</b> (<b>a,b</b>) Training "
+    "Fig4": "<b>Figure 4. Learning behaviour of the best model and per-class performance of all models.</b> (<b>a,b</b>) Training "
             "and validation accuracy and loss of ConvNeXt-T for the three seeds (seed 42 bold); the grey band is the stage with "
             "the backbone frozen. Loss stays above zero because of label smoothing. (<b>c</b>) Test confusion matrix of ConvNeXt-T, "
             "three seeds pooled; colour is the row percentage and numbers are images. (<b>d</b>) t-SNE of the penultimate-layer "
             "features of the test images. (<b>e</b>) Micro-averaged ROC curves of all models on a logarithmic false-positive axis. "
             "(<b>f</b>) F1 per class and model, mean of three seeds. Class abbreviations are given under the figure.",
-    "Fig4": "<b>Figure 4. Background shortcuts and robustness.</b> (<b>a</b>) Test accuracy when only the plant is kept (on white or "
+    "Fig5": "<b>Figure 5. Background shortcuts and robustness.</b> (<b>a</b>) Test accuracy when only the plant is kept (on white or "
             "grey), or only the image border or background is kept; chance is 10%. The bottom three rows are models retrained on "
             "plant-on-white images. (<b>b</b>) Accuracy from background only, per class, for the original models (filled) and "
             "the background-free models (open). (<b>c</b>) Effect of background-free retraining on original photos, plant-on-white "
             "photos and background-only images. (<b>d</b>) Test accuracy under increasing noise, blur, JPEG compression, "
             "brightness and contrast change (mean of three seeds); all 25 levels are in Supplementary Table S3.",
-    "Fig5": "<b>Figure 5. What the models look at.</b> (<b>a</b>) LayerCAM maps of all ten models on one test photo of six classes; "
+    "Fig6": "<b>Figure 6. What the models look at.</b> (<b>a</b>) LayerCAM maps of all ten models on one test photo of six classes; "
             "the other classes and Grad-CAM and Score-CAM maps are in Supplementary Figs. S23–S25. (<b>b</b>) Share of map "
             "energy on the plant divided by the plant's share of the image (median over test images); values above 1 mean the "
             "map concentrates on the plant. (<b>c</b>) Deletion AUC when pixels are removed in the order of the map, compared "
             "with a random map; lower is more faithful.",
-    "Fig6": "<b>Figure 6. Out-of-dataset test and few-shot adaptation.</b> (<b>a</b>) Accuracy on four public datasets from other "
+    "Fig7": "<b>Figure 7. Out-of-dataset test and few-shot adaptation.</b> (<b>a</b>) Accuracy on four public datasets from other "
             "groups without retraining, weighted by capture group (mean and range of three seeds). Bottle gourd: Hasan 2024 and "
             "BG-8 (downy mildew and healthy leaf); hyacinth bean: EWU 2024 and Sirajganj 2025 (healthy and yellow mosaic), raw and "
             "with the plant placed on white. Vertical marks give gourd accuracy when the crop is known. (<b>b</b>) Classes "
@@ -693,13 +648,13 @@ def grouped(t2):
                ("Copy-free subsets", ["Leak-free", "Strict"]), ("Grouped CV", ["5-fold CV"])],
               [("", ["Model"]), ("Stress tests", ["Plant on white", "Bg. only", "Noise σ40"]),
                ("External sets, no retraining", ["Hasan", "BG-8", "EWU", "Sirajganj"]), ("Benchmark", ["iBean"])]]
-    out = ""
+    out = []
     for k, blk in enumerate(blocks):
         cols = [c for _, cs in blk for c in cs]
         top = "".join(f"<th colspan={len(cs)} class=grp>{g}</th>" for g, cs in blk)
         sub = "".join(f"<th>{html.escape(c)}</th>" for c in cols)
         rows = "".join("<tr>" + "".join(f"<td>{html.escape(str(r[c]))}</td>" for c in cols) + "</tr>" for _, r in t2.iterrows())
-        out += f"<p class=blk>{'a' if k == 0 else 'b'}</p><table><thead><tr>{top}</tr><tr>{sub}</tr></thead><tbody>{rows}</tbody></table>"
+        out.append(f"<table><thead><tr>{top}</tr><tr>{sub}</tr></thead><tbody>{rows}</tbody></table>")
     return out
 
 
@@ -713,19 +668,23 @@ padding:2pt 3pt;text-align:left;font-weight:bold;background:#fff}td{padding:1.6p
 tr:last-child td{border-bottom:1.2pt solid #222}.land{width:267mm}.note{font-size:7pt;color:#555}
 .grp{text-align:center;border-bottom:0.6pt solid #222}.blk{font-weight:bold;margin:8pt 0 2pt}.ph{color:#B03A2E;font-style:italic}"""
     parts = [f"""<div class=item><h1>Main display items, designed draft</h1>
-<p>Scientific Reports allows 8 display items (figures and tables together). This draft uses 6 figures and 2 tables.
-Every other result is in the supplement and is cited in the text with its key number.</p>
+<p>7 figures and 3 tables. Scientific Reports sets no binding limit on the number of figures and tables in its
+submission checklists. Every table is one single part and plain (no shaded cells, no images), as the revised-submission checklist
+asks. Every other result is in the supplement and is cited in the text with its key number.</p>
 <p class=ph>Placeholder: web app (supplement, after the app is built).</p></div>"""]
-    for k in range(1, 7):
+    for k in range(1, 8):
         parts.append(f"<div class=item><img src='{(OUT / f'Fig{k}.png').as_uri()}'><p class=leg>{LEG[f'Fig{k}']}</p></div>")
     parts.append("<div class=item><p class=leg><b>Table 1. Dataset.</b> Classes, plant part, source, grouped split and number of "
                  "distinct objects (copy groups; a lower bound).</p>" + t1.to_html(index=False, border=0, na_rep="") + "</div>")
-    parts.append("<div class=item><p class=leg><b>Table 2. All models on every test.</b> (<b>a</b>) Held-out test: 590 images, mean ± SD of "
-                 "three seeds; leak-free (499) and DINOv2-strict (344) subsets; grouped five-fold CV, mean ± SD over folds. (<b>b</b>) Stress "
-                 "tests (plant on white, background only, Gaussian noise σ = 40); external sets: group-weighted accuracy without retraining "
-                 "(2 classes each); iBean: official test split after retraining with the same recipe. All values in %, except MCC. "
-                 "Size and CPU latency: Fig. 2c and Supplementary Table S21.</p>"
-                 + grouped(t2) + "</div>")
+    ta, tb = grouped(t2)
+    parts.append("<div class=item><p class=leg><b>Table 2. All models on the held-out test, copy-free subsets and grouped "
+                 "cross-validation.</b> Held-out test: 590 images, mean ± SD of three seeds; leak-free (499) and DINOv2-strict (344) "
+                 "subsets; grouped five-fold CV, mean ± SD over folds. All values in %, except MCC. Size and CPU latency: Fig. 3c "
+                 "and Supplementary Table S21.</p>" + ta + "</div>")
+    parts.append("<div class=item><p class=leg><b>Table 3. All models under stress tests and on data of other groups.</b> Stress "
+                 "tests: plant on white, background only, Gaussian noise σ = 40 (mean of three seeds). External sets: group-weighted "
+                 "accuracy without retraining (2 classes each). iBean: official test split after retraining with the same recipe. "
+                 "All values in %.</p>" + tb + "</div>")
     page = OUT / "_review.html"
     page.write_text(f"<html><head><meta charset=utf-8><style>{css}</style></head><body>{''.join(parts)}</body></html>")
     import subprocess
@@ -736,7 +695,8 @@ Every other result is in the supplement and is cited in the text with its key nu
 
 
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6):
+    import make_method
+    for f in (make_method.fig_overview, make_method.fig_data, fig2, fig3, fig4, fig5, fig6):
         f(); print("ok", f.__name__)
     tables()
     if "--pdf" in sys.argv:
