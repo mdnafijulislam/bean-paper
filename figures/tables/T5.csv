@@ -1,0 +1,11 @@
+Model,Parameters (M),GMACs,CPU latency (ms/image),"GPU throughput (img/s, T4)",Training time (min)
+VGG16,134.3,15.47,558.9 ± 140.4,204,21.6
+ResNet50V2,23.52,4.09,81.5 ± 5.8,265,15.5
+EfficientNet-B0,4.02,0.38,55.6 ± 6.0,757,22.2
+EfficientNetV2-B0,5.87,0.72,53.1 ± 2.4,826,15.1
+MobileNetV2,2.24,0.3,36.7 ± 0.5,1039,19.9
+MobileNetV3-L,4.21,0.22,26.1 ± 9.4,1357,18.1
+ConvNeXt-T,27.83,4.45,91.7 ± 36.1,263,15.6
+Swin-T,27.53,4.49,171.3 ± 9.1,234,18.2
+DINOv2 ViT-S/14,21.63,6.12,74.4 ± 0.9,231,8.8
+Custom CNN,0.39,0.74,43.1 ± 2.0,1674,42.7

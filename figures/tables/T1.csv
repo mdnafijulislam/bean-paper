@@ -1,0 +1,12 @@
+Class,Crop,Plant part,Source,Kept,Train,Val,Test,Distinct objects (copy groups)
+Bean Bacterial Pathogen,Hyacinth bean,Pod,Mojumdar et al. (PNG) 414,414,291,61,62,396
+Bean Halo Blight,Hyacinth bean,Leaf,Mojumdar et al. (PNG) 231,231,149,40,42,51
+Bean Healthy,Hyacinth bean,Leaf,Mojumdar et al. (PNG) 859 + Authors (phone JPG) 132,991,726,145,120,324
+Bean No Disease,Hyacinth bean,Pod,Mojumdar et al. (PNG) 420,420,292,63,65,303
+Bean Yellow Mosaic,Hyacinth bean,Leaf,Authors (phone JPG) 393,393,277,60,56,311
+Gourd Blossom Rot,Bottle gourd,Fruit,Authors (phone JPG) 303,303,213,42,48,291
+Gourd Downy Mildew,Bottle gourd,Leaf,Authors (phone JPG) 404,404,296,51,57,197
+Gourd Gray Mold,Bottle gourd,Leaf,Authors (phone JPG) 399,399,277,63,59,365
+Gourd Healthy,Bottle gourd,Fruit,Authors (phone JPG) 161,161,105,33,23,103
+Gourd Healthy Leaf,Bottle gourd,Leaf,Authors (phone JPG) 406,406,290,58,58,315
+Total,,,,4122,2916,616,590,2656

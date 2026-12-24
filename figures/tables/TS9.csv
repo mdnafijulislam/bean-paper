@@ -1,0 +1,101 @@
+model,class,precision,recall,f1
+VGG16,Gourd_Downy_Mildew,100.0,100.0,100.0
+VGG16,Gourd_Gray_Mold,100.0,100.0,100.0
+VGG16,Bean_Healthy,100.0,100.0,100.0
+VGG16,Bean_No_Disease,100.0,100.0,100.0
+VGG16,Bacterial_Pathogen,100.0,100.0,100.0
+VGG16,Bean_Halo_Blight,100.0,100.0,100.0
+VGG16,Gourd_Healthy,100.0,100.0,100.0
+VGG16,Gourd_Healthy_Leaf,100.0,100.0,100.0
+VGG16,Gourd_Blossom_Rot,100.0,100.0,100.0
+VGG16,Bean_Yellow_Mosaic,100.0,100.0,100.0
+ResNet50V2,Bean_Halo_Blight,99.22,96.83,97.97
+ResNet50V2,Bacterial_Pathogen,99.47,100.0,99.73
+ResNet50V2,Gourd_Downy_Mildew,100.0,100.0,100.0
+ResNet50V2,Gourd_Gray_Mold,100.0,99.44,99.72
+ResNet50V2,Gourd_Healthy_Leaf,99.44,100.0,99.72
+ResNet50V2,Gourd_Healthy,100.0,100.0,100.0
+ResNet50V2,Bean_Healthy,98.91,99.72,99.31
+ResNet50V2,Bean_No_Disease,100.0,99.49,99.74
+ResNet50V2,Bean_Yellow_Mosaic,100.0,100.0,100.0
+ResNet50V2,Gourd_Blossom_Rot,100.0,100.0,100.0
+EfficientNet-B0,Bacterial_Pathogen,98.96,100.0,99.47
+EfficientNet-B0,Bean_Halo_Blight,100.0,100.0,100.0
+EfficientNet-B0,Gourd_Gray_Mold,100.0,100.0,100.0
+EfficientNet-B0,Gourd_Downy_Mildew,100.0,100.0,100.0
+EfficientNet-B0,Gourd_Healthy_Leaf,100.0,100.0,100.0
+EfficientNet-B0,Gourd_Healthy,100.0,97.1,98.52
+EfficientNet-B0,Bean_No_Disease,100.0,98.97,99.48
+EfficientNet-B0,Bean_Healthy,100.0,99.72,99.86
+EfficientNet-B0,Gourd_Blossom_Rot,98.64,100.0,99.31
+EfficientNet-B0,Bean_Yellow_Mosaic,99.42,100.0,99.71
+EfficientNetV2-B0,Gourd_Blossom_Rot,99.32,100.0,99.66
+EfficientNetV2-B0,Bean_Yellow_Mosaic,99.42,100.0,99.71
+EfficientNetV2-B0,Gourd_Gray_Mold,100.0,100.0,100.0
+EfficientNetV2-B0,Gourd_Downy_Mildew,100.0,100.0,100.0
+EfficientNetV2-B0,Gourd_Healthy_Leaf,100.0,100.0,100.0
+EfficientNetV2-B0,Gourd_Healthy,100.0,98.55,99.26
+EfficientNetV2-B0,Bean_No_Disease,100.0,100.0,100.0
+EfficientNetV2-B0,Bean_Healthy,100.0,99.72,99.86
+EfficientNetV2-B0,Bean_Halo_Blight,100.0,100.0,100.0
+EfficientNetV2-B0,Bacterial_Pathogen,100.0,100.0,100.0
+MobileNetV2,Gourd_Blossom_Rot,100.0,100.0,100.0
+MobileNetV2,Bean_Yellow_Mosaic,100.0,100.0,100.0
+MobileNetV2,Gourd_Gray_Mold,100.0,100.0,100.0
+MobileNetV2,Gourd_Downy_Mildew,100.0,100.0,100.0
+MobileNetV2,Gourd_Healthy_Leaf,100.0,100.0,100.0
+MobileNetV2,Gourd_Healthy,100.0,100.0,100.0
+MobileNetV2,Bean_No_Disease,100.0,97.95,98.96
+MobileNetV2,Bean_Healthy,98.1,100.0,99.04
+MobileNetV2,Bean_Halo_Blight,100.0,94.44,97.12
+MobileNetV2,Bacterial_Pathogen,97.9,100.0,98.94
+MobileNetV3-L,Gourd_Downy_Mildew,100.0,100.0,100.0
+MobileNetV3-L,Gourd_Gray_Mold,100.0,100.0,100.0
+MobileNetV3-L,Bean_Healthy,100.0,98.33,99.16
+MobileNetV3-L,Bean_No_Disease,100.0,98.97,99.48
+MobileNetV3-L,Gourd_Healthy,98.61,100.0,99.29
+MobileNetV3-L,Gourd_Healthy_Leaf,99.44,100.0,99.72
+MobileNetV3-L,Gourd_Blossom_Rot,100.0,100.0,100.0
+MobileNetV3-L,Bean_Yellow_Mosaic,97.68,100.0,98.83
+MobileNetV3-L,Bean_Halo_Blight,100.0,100.0,100.0
+MobileNetV3-L,Bacterial_Pathogen,98.96,100.0,99.47
+ConvNeXt-T,Gourd_Gray_Mold,100.0,100.0,100.0
+ConvNeXt-T,Gourd_Downy_Mildew,100.0,100.0,100.0
+ConvNeXt-T,Bean_No_Disease,100.0,98.46,99.22
+ConvNeXt-T,Bean_Healthy,100.0,100.0,100.0
+ConvNeXt-T,Bean_Yellow_Mosaic,100.0,100.0,100.0
+ConvNeXt-T,Gourd_Blossom_Rot,100.0,100.0,100.0
+ConvNeXt-T,Bacterial_Pathogen,98.41,100.0,99.2
+ConvNeXt-T,Bean_Halo_Blight,100.0,100.0,100.0
+ConvNeXt-T,Gourd_Healthy,100.0,100.0,100.0
+ConvNeXt-T,Gourd_Healthy_Leaf,100.0,100.0,100.0
+Swin-T,Bean_Healthy,100.0,99.72,99.86
+Swin-T,Bean_No_Disease,100.0,99.49,99.74
+Swin-T,Gourd_Healthy_Leaf,100.0,100.0,100.0
+Swin-T,Gourd_Healthy,100.0,100.0,100.0
+Swin-T,Gourd_Blossom_Rot,100.0,100.0,100.0
+Swin-T,Bean_Yellow_Mosaic,100.0,100.0,100.0
+Swin-T,Gourd_Gray_Mold,100.0,100.0,100.0
+Swin-T,Gourd_Downy_Mildew,100.0,100.0,100.0
+Swin-T,Bacterial_Pathogen,99.47,100.0,99.73
+Swin-T,Bean_Halo_Blight,99.22,100.0,99.61
+DINOv2 ViT-S/14,Bean_Healthy,100.0,98.89,99.44
+DINOv2 ViT-S/14,Bean_No_Disease,100.0,99.49,99.74
+DINOv2 ViT-S/14,Bean_Yellow_Mosaic,99.42,100.0,99.71
+DINOv2 ViT-S/14,Gourd_Blossom_Rot,100.0,100.0,100.0
+DINOv2 ViT-S/14,Bean_Halo_Blight,97.67,100.0,98.82
+DINOv2 ViT-S/14,Bacterial_Pathogen,99.47,100.0,99.73
+DINOv2 ViT-S/14,Gourd_Healthy_Leaf,100.0,100.0,100.0
+DINOv2 ViT-S/14,Gourd_Healthy,100.0,100.0,100.0
+DINOv2 ViT-S/14,Gourd_Gray_Mold,99.44,98.87,99.15
+DINOv2 ViT-S/14,Gourd_Downy_Mildew,98.85,99.42,99.13
+Custom CNN,Gourd_Healthy,100.0,100.0,100.0
+Custom CNN,Gourd_Healthy_Leaf,100.0,100.0,100.0
+Custom CNN,Gourd_Downy_Mildew,100.0,100.0,100.0
+Custom CNN,Gourd_Gray_Mold,100.0,100.0,100.0
+Custom CNN,Bean_Halo_Blight,100.0,100.0,100.0
+Custom CNN,Bacterial_Pathogen,98.94,100.0,99.47
+Custom CNN,Gourd_Blossom_Rot,100.0,100.0,100.0
+Custom CNN,Bean_Yellow_Mosaic,100.0,100.0,100.0
+Custom CNN,Bean_No_Disease,100.0,98.97,99.48
+Custom CNN,Bean_Healthy,100.0,100.0,100.0

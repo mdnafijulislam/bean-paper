@@ -1,11 +1,11 @@
-"""Builds notebooks/10_external_bean.ipynb (our checkpoints, no retraining, on public shim/bean leaf photos)."""
+"""Builds notebooks/10_external_bean.ipynb (our checkpoints, no retraining, on public hyacinth bean leaf photos)."""
 from pathlib import Path
 
 import nbformat as nbf
 
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 cells = [
-md("""# 10 · External test, bean (shim) leaves: our models on other groups' public photos (Kaggle)
+md("""# 10 · External test, hyacinth bean leaves: our models on other groups' public photos (Kaggle)
 
 **No retraining.** Every trained checkpoint (10 models × 3 seeds, plus VGG16, MobileNetV3-L and the Custom CNN trained
 background-free × 3 seeds) predicts on independently collected public bean leaf images of the classes that match ours:

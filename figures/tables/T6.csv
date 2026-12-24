@@ -1,0 +1,11 @@
+Model,Full test (590),Leak-free (499),DINOv2-strict (344),"Leak-free, no Bacterial Pathogen"
+VGG16,100.0,100.0,100.0,100.0
+ResNet50V2,99.6,99.6,99.42,99.54
+EfficientNet-B0,99.72,99.73,99.61,99.7
+EfficientNetV2-B0,99.89,99.87,99.81,99.85
+MobileNetV2,99.38,99.47,99.22,99.39
+MobileNetV3-L,99.55,99.53,99.32,99.47
+ConvNeXt-T,99.83,100.0,100.0,100.0
+Swin-T,99.89,99.93,99.9,99.92
+DINOv2 ViT-S/14,99.55,99.47,99.22,99.39
+Custom CNN,99.89,100.0,100.0,100.0

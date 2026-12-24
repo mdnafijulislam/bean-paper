@@ -1,0 +1,21 @@
+Split,Model,Accuracy (%),Macro-F1 (%)
+grouped,ConvNeXt-T,97.44 ± 0.00,97.44
+grouped,Custom CNN,90.43 ± 1.48,90.32
+grouped,DINOv2 ViT-S/14,90.77 ± 0.89,90.84
+grouped,EfficientNet-B0,89.74 ± 2.71,89.74
+grouped,EfficientNetV2-B0,93.50 ± 1.94,93.51
+grouped,MobileNetV2,86.50 ± 0.78,86.44
+grouped,MobileNetV3-L,89.40 ± 3.00,89.44
+grouped,ResNet50V2,95.38 ± 0.51,95.41
+grouped,Swin-T,96.75 ± 0.30,96.78
+grouped,VGG16,97.44 ± 0.89,97.43
+official,ConvNeXt-T,96.88 ± 0.78,96.91
+official,Custom CNN,92.71 ± 1.19,92.68
+official,DINOv2 ViT-S/14,90.62 ± 0.78,90.70
+official,EfficientNet-B0,89.32 ± 2.51,89.30
+official,EfficientNetV2-B0,94.79 ± 1.19,94.80
+official,MobileNetV2,83.85 ± 2.51,83.66
+official,MobileNetV3-L,91.93 ± 2.74,91.95
+official,ResNet50V2,95.57 ± 1.19,95.60
+official,Swin-T,95.83 ± 1.19,95.87
+official,VGG16,95.05 ± 0.90,95.09

@@ -51,7 +51,7 @@ IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
 
 # Names shown in the paper, final figures, tables and the web app. Internal labels (folder names, manifests,
 # checkpoints, result CSVs) stay as in the dataset, so no retraining or re-run is needed. The author renamed
-# Bacterial_Pathogen to show that it is a bean (shim, Lablab purpureus) class like the others.
+# Bacterial_Pathogen to show that it is a bean (hyacinth bean, Lablab purpureus) class like the others.
 DISPLAY_NAMES = {c: c for c in CLASSES} | {"Bacterial_Pathogen": "Bean_Bacterial_Pathogen"}
 
 

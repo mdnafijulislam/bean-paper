@@ -17,7 +17,7 @@ external set and our 4,122 images, and between the two external sets. Burst shot
 external set are grouped, and a group-weighted accuracy (each group counts once) is reported next
 to the per-image accuracy.
 
-Bean (shim, *Lablab purpureus*): East West University set (Rashid et al. 2024, Mendeley ykvcrjffzd, CC BY 4.0),
+Hyacinth bean (*Lablab purpureus*): East West University set (Rashid et al. 2024, Mendeley ykvcrjffzd, CC BY 4.0),
 Bean / Fresh Leaf (554) -> Bean_Healthy and Bean / Mosaic Virus (562) -> Bean_Yellow_Mosaic; its Blight and Rust
 folders and the whole Cowpea folder are not used (no matching class). Optional second bean source: Sirajganj
 field set (Islam et al. 2025, Mendeley 6m8ms6ptd4, CC BY 4.0), Healthy Leaf (300) -> Bean_Healthy and Yellow

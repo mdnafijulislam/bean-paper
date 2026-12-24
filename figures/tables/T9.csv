@@ -1,0 +1,7 @@
+label,training,original,fg_white,fg_grey,bg_only,border_only
+Custom CNN,background-free,95.3 ± 0.4,99.4 ± 0.2,45.4 ± 1.9,20.0 ± 2.4,24.0 ± 2.5
+Custom CNN,original,99.9 ± 0.1,87.6 ± 0.4,27.8 ± 4.6,33.0 ± 0.3,4.0 ± 0.0
+MobileNetV3-L,background-free,99.0 ± 0.4,99.4 ± 0.3,95.7 ± 1.4,17.8 ± 0.9,18.7 ± 4.8
+MobileNetV3-L,original,99.5 ± 0.2,95.6 ± 0.7,94.1 ± 0.2,29.2 ± 9.7,16.8 ± 5.7
+VGG16,background-free,99.4 ± 0.3,99.2 ± 0.1,99.0 ± 0.7,18.9 ± 3.3,16.1 ± 2.2
+VGG16,original,100.0 ± 0.0,97.5 ± 0.5,98.2 ± 0.3,32.5 ± 4.4,10.1 ± 1.6

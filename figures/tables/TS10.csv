@@ -1,0 +1,9 @@
+images,name,target,balanced_accuracy,accuracy,chance_balanced,n
+original,"metadata_only (size, bytes, format, EXIF)",label,0.4631,0.5036,0.1,4122
+original,border_only (background colour),label,0.5763,0.6237,0.1,4122
+original,"metadata_only (size, bytes, format, EXIF)",source_guess,1.0,1.0,0.5,4122
+original,border_only (background colour),source_guess,0.9588,0.9566,0.5,4122
+standardized,"metadata_only (size, bytes, format, EXIF)",label,0.2228,0.2562,0.1,4122
+standardized,border_only (background colour),label,0.5863,0.6332,0.1,4122
+standardized,"metadata_only (size, bytes, format, EXIF)",source_guess,0.6362,0.6378,0.5,4122
+standardized,border_only (background colour),source_guess,0.9586,0.9563,0.5,4122

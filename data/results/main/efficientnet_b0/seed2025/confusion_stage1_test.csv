@@ -1,0 +1,11 @@
+,Bacterial_Pathogen,Bean_Halo_Blight,Bean_Healthy,Bean_No_Disease,Bean_Yellow_Mosaic,Gourd_Blossom_Rot,Gourd_Downy_Mildew,Gourd_Gray_Mold,Gourd_Healthy,Gourd_Healthy_Leaf
+Bacterial_Pathogen,60,0,0,0,0,1,0,0,1,0
+Bean_Halo_Blight,0,42,0,0,0,0,0,0,0,0
+Bean_Healthy,0,11,89,0,11,3,2,3,1,0
+Bean_No_Disease,5,0,0,59,0,0,0,0,1,0
+Bean_Yellow_Mosaic,0,6,2,0,47,0,1,0,0,0
+Gourd_Blossom_Rot,0,0,0,0,0,47,0,0,1,0
+Gourd_Downy_Mildew,0,1,0,0,0,0,50,3,0,3
+Gourd_Gray_Mold,0,1,0,0,0,0,7,49,1,1
+Gourd_Healthy,0,0,0,2,0,2,0,0,19,0
+Gourd_Healthy_Leaf,0,0,0,0,0,0,0,10,2,46
