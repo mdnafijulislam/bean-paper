@@ -1,0 +1,46 @@
+Model A,Model B,A only,B only,p,p (Holm)
+VGG16,MobileNetV2,3,0,0.250,1.00
+EfficientNet-B0,MobileNetV2,3,0,0.250,1.00
+EfficientNetV2-B0,MobileNetV2,3,0,0.250,1.00
+MobileNetV2,Swin-T,0,3,0.250,1.00
+EfficientNet-B0,DINOv2 ViT-S/14,2,0,0.500,1.00
+EfficientNetV2-B0,DINOv2 ViT-S/14,2,0,0.500,1.00
+ResNet50V2,MobileNetV2,2,0,0.500,1.00
+VGG16,DINOv2 ViT-S/14,2,0,0.500,1.00
+MobileNetV2,Custom CNN,0,2,0.500,1.00
+Swin-T,DINOv2 ViT-S/14,2,0,0.500,1.00
+MobileNetV2,ConvNeXt-T,0,2,0.500,1.00
+MobileNetV2,MobileNetV3-L,1,3,0.625,1.00
+VGG16,EfficientNetV2-B0,0,0,1.000,1.00
+VGG16,Custom CNN,1,0,1.000,1.00
+VGG16,Swin-T,0,0,1.000,1.00
+VGG16,EfficientNet-B0,0,0,1.000,1.00
+ResNet50V2,DINOv2 ViT-S/14,2,1,1.000,1.00
+ResNet50V2,Swin-T,0,1,1.000,1.00
+ResNet50V2,ConvNeXt-T,1,1,1.000,1.00
+ResNet50V2,MobileNetV3-L,1,1,1.000,1.00
+ResNet50V2,EfficientNetV2-B0,0,1,1.000,1.00
+ResNet50V2,EfficientNet-B0,0,1,1.000,1.00
+EfficientNet-B0,EfficientNetV2-B0,0,0,1.000,1.00
+ResNet50V2,Custom CNN,1,1,1.000,1.00
+EfficientNet-B0,Custom CNN,1,0,1.000,1.00
+EfficientNet-B0,Swin-T,0,0,1.000,1.00
+EfficientNet-B0,ConvNeXt-T,1,0,1.000,1.00
+EfficientNet-B0,MobileNetV3-L,1,0,1.000,1.00
+EfficientNetV2-B0,Swin-T,0,0,1.000,1.00
+VGG16,MobileNetV3-L,1,0,1.000,1.00
+VGG16,ConvNeXt-T,1,0,1.000,1.00
+VGG16,ResNet50V2,1,0,1.000,1.00
+EfficientNetV2-B0,Custom CNN,1,0,1.000,1.00
+EfficientNetV2-B0,MobileNetV3-L,1,0,1.000,1.00
+EfficientNetV2-B0,ConvNeXt-T,1,0,1.000,1.00
+MobileNetV2,DINOv2 ViT-S/14,2,3,1.000,1.00
+MobileNetV3-L,Swin-T,0,1,1.000,1.00
+MobileNetV3-L,DINOv2 ViT-S/14,1,0,1.000,1.00
+MobileNetV3-L,Custom CNN,1,1,1.000,1.00
+MobileNetV3-L,ConvNeXt-T,1,1,1.000,1.00
+ConvNeXt-T,Swin-T,0,1,1.000,1.00
+ConvNeXt-T,DINOv2 ViT-S/14,2,1,1.000,1.00
+ConvNeXt-T,Custom CNN,0,0,1.000,1.00
+Swin-T,Custom CNN,1,0,1.000,1.00
+DINOv2 ViT-S/14,Custom CNN,1,2,1.000,1.00

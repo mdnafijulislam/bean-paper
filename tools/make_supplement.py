@@ -1,9 +1,9 @@
-"""Supplementary Information PDF (one file): map page, Figs S1-S31, Tables S1-S30, all portrait.
+"""Supplementary Information PDF (one file): map page, supplementary figures and tables, all portrait.
 
     python tools/make_supp.py && python tools/make_tables.py && python tools/make_supplement.py OUT.pdf
 
-Numbering of Figs S1-S29 and Tables S1-S17 is kept from the first full draft; the old main tables that
-left the main paper follow as Tables S18-S30.
+Items are listed under their old numbers (Figs S1-S34, Tables S1-S30) and renumbered at the end, after the items that
+moved to the main paper (FIG_TO_MAIN, TAB_TO_MAIN) are taken out; ``renum`` rewrites old references in captions.
 """
 from __future__ import annotations
 
@@ -25,13 +25,44 @@ from make_main import ABBR, SHORT  # noqa: E402
 from make_review import SUPP  # noqa: E402
 
 F, T = ROOT / "figures", ROOT / "figures" / "tables"
-FIGS = SUPP + [("S30", "figS_layercam_all", "LayerCAM maps of all 10 models on one test photo of every class (Fig. 6a shows 6 classes).", "07", True),
+FIGS = SUPP + [("S30", "figS_layercam_all", "LayerCAM maps of all 10 models on one test photo of every class (Fig. 11a shows 6 classes).", "07", True),
                ("S31", "fig_webapp", "Web app (placeholder until the app is built): upload, result and explanation screens and processing flow.", "web app", True),
                ("S32", "figS_copy_examples", "One copy group per class at full resolution; frame colour shows the split of each copy (train blue, validation orange, test green).", "13", True),
                ("S33", "figS_external_examples", "Example photos of the four external test sets (Hasan 2024 and BG-8: bottle gourd; EWU 2024 and Sirajganj 2025: hyacinth bean).", "13", True),
                ("S34", "figS_models", "Model and training schematic: (a) Custom CNN architecture, (b) the shared classification head of the pretrained models, (c) learning-rate schedule of the two stages (from the training code) and the best and last epoch of every run (from the training logs).", "02", True)]
 OLD_MAIN = ["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14"]
 TABLES = [(f"S{i}", f"TS{i}") for i in range(1, 18)] + [(f"S{17 + k}", t) for k, t in enumerate(OLD_MAIN, start=1)]
+
+# Items moved to the main paper (user, 24 Dec): old supplementary number -> main item
+FIG_TO_MAIN = {"S9": "Fig. 5", "S10": "Fig. 6", "S11": "Fig. 7", "S12": "Fig. 8", "S15": "Fig. 9", "S17": "Fig. 4", "S31": "Fig. 13"}
+TAB_TO_MAIN = {"S14": "Table 5", "S18": "Table 1", "S29": "Table 7", "S30": "Table 8"}
+FIG_NEW = {old: f"S{k}" for k, old in enumerate([i for i, *_ in FIGS if i not in FIG_TO_MAIN], start=1)}
+TAB_NEW = {old: f"S{k}" for k, old in enumerate([i for i, _ in TABLES if i not in TAB_TO_MAIN], start=1)}
+FIGS = [(FIG_NEW[i], *rest) for i, *rest in FIGS if i not in FIG_TO_MAIN]
+TABLES = [(TAB_NEW[i], t) for i, t in TABLES if i not in TAB_TO_MAIN]
+
+
+def renum(text: str) -> str:
+    """Rewrite old supplementary references ('Supplementary Fig. S23', 'Table S3', 'Figs. S23–S25') to the new numbers."""
+    import re
+
+    def one(kind, num):
+        old = f"S{num}"
+        new = (FIG_NEW if kind == "F" else TAB_NEW).get(old)
+        if new:
+            return new
+        main = (FIG_TO_MAIN if kind == "F" else TAB_TO_MAIN).get(old)
+        return f"[{main} in main]" if main else old
+
+    def sub(m):
+        kind = "F" if m.group(1).startswith("Fig") else "T"
+        single = re.fullmatch(r"S(\d+)", m.group(2).strip())
+        moved = (FIG_TO_MAIN if kind == "F" else TAB_TO_MAIN)
+        if single and f"S{single.group(1)}" in moved:
+            return moved[f"S{single.group(1)}"] + " of the main text" + m.group(2)[len(m.group(2).rstrip()):]
+        nums = re.sub(r"S(\d+)", lambda n: one(kind, n.group(1)), m.group(2))
+        return m.group(1) + nums
+    return re.sub(r"(Figs?\.\s|Tables?\s)((?:S\d+(?:\s*[–,-]\s*|,\s|\sand\s)?)+)", sub, text)
 
 SETS = {"hasan2024": "Hasan 2024", "bg8": "BG-8", "ewu2024": "EWU 2024", "sirajganj2025": "Sirajganj 2025",
         "ibean_healthy": "iBean healthy"}
@@ -94,26 +125,24 @@ def table_html(df, max_chars=150):
     return out
 
 
-MAP = [  # what the user asked for -> where it is now
-    ("All main tables of the first draft", "Table 1 (dataset), Tables 2–3 (all models on every test)", "Tables S18–S30 (each old main table, complete)"),
-    ("Fig. S1 image quality", "cited in Methods", "Fig. S1, Table S11"),
-    ("Fig. S9 training curves", "Fig. 4a (best model)", "Fig. S9 (all 10 models, 3 seeds)"),
-    ("Fig. S10 loss curves", "Fig. 4b (best model)", "Fig. S10"),
-    ("Fig. S11 fine-tuning gain", "Fig. 3d", "Fig. S11, Table S15"),
-    ("Fig. S12 confusion matrices", "Fig. 4c (best model)", "Fig. S12 (all 10 models)"),
-    ("Fig. S13 ROC / PR", "Fig. 4e (ROC, all models)", "Fig. S13 (ROC, PR, per class)"),
-    ("Fig. S15 t-SNE", "Fig. 4d (best model)", "Fig. S15 (all 10 models)"),
-    ("Fig. S16 McNemar", "Fig. 3e (all 45 pairs)", "Fig. S16, Table S14"),
-    ("Fig. S17 cross-validation", "Fig. 3b (every fold)", "Fig. S17, Tables S2, S23"),
-    ("Fig. S22 background-free", "Fig. 5c", "Fig. S22, Table S25"),
-    ("Grad-CAM images of all models", "Fig. 6a (LayerCAM, all 10 models, 6 classes)", "Figs. S23–S26, S30 (all classes, all three methods)"),
-    ("Table S2 CV per fold", "Fig. 3b", "Table S2"),
-    ("Table S9 per-class metrics", "Fig. 4f (F1, all models)", "Table S9 (precision, recall, F1)"),
-    ("Table S14 McNemar", "Fig. 3e", "Table S14"),
-    ("Table S15 fine-tuning gain", "Fig. 3d", "Table S15"),
-    ("Web app figure and measurements", "–", "Fig. S31, Table S30 (placeholders)"),
-    ("Class photos (notebook 13)", "Figs. 1, 2a", "Figs. S32 (copy groups), S33 (external sets)"),
-    ("Preprocessing, workflow, system design", "Fig. 1 (overview), Fig. 2 (dataset and preprocessing)", "Fig. S34 (model and training schematic)"),
+MAP = [  # what the user asked for -> where it is now (24 Dec layout: 12 figures + 8 tables in main)
+    ("Literature review and gap analysis", "Table 1 (published studies, incl. old Table S18), Table 2 (gaps G1–G8)", "–"),
+    ("Dataset table", "Table 3; Fig. 2a", "–"),
+    ("Preprocessing, workflow, system design", "Fig. 1 (overview), Fig. 2 (dataset and preprocessing)", "Fig. " + FIG_NEW["S34"] + " (model and training schematic)"),
+    ("Old Fig. S9 training curves", "Fig. 5 (all models, 3 seeds)", "–"),
+    ("Old Fig. S10 loss curves", "Fig. 6 (all models, 3 seeds)", "–"),
+    ("Old Fig. S11 fine-tuning gain", "Fig. 7", "Table " + TAB_NEW["S15"]),
+    ("Old Fig. S12 confusion matrices", "Fig. 8 (all 10 models)", "–"),
+    ("Old Fig. S15 t-SNE", "Fig. 9 (all 10 models)", "–"),
+    ("Old Fig. S17 cross-validation", "Fig. 4", "Tables " + TAB_NEW["S2"] + ", " + TAB_NEW["S23"]),
+    ("Old Table S14 McNemar", "Table 5 (all 45 pairs)", "Fig. " + FIG_NEW["S16"]),
+    ("Old Table S18 published studies", "Table 1", "–"),
+    ("Old Table S29 iBean benchmark", "Table 7", "–"),
+    ("Old Table S30 web-app measurements", "Table 8 (placeholder)", "–"),
+    ("ROC and per-class F1", "Fig. 3c, d", "Fig. " + FIG_NEW["S13"] + ", Table " + TAB_NEW["S9"]),
+    ("Grad-CAM images of all models", "Fig. 11a (LayerCAM, all 10 models, 6 classes)", "Figs. " + ", ".join(FIG_NEW[k] for k in ("S23", "S24", "S25", "S26", "S30"))),
+    ("Web app figure and measurements", "Fig. 13 and Table 8 (placeholders)", "–"),
+    ("Class photos (notebook 13)", "Figs. 1, 2a", "Figs. " + FIG_NEW["S32"] + " (copy groups), " + FIG_NEW["S33"] + " (external sets)"),
 ]
 
 
@@ -134,7 +163,7 @@ td{padding:1.5pt 3pt;border-bottom:0.3pt solid #e3e3e3}tbody tr:last-child td{bo
 Every item is cited in the main text.</p>
 <h2>Where each requested item is</h2><table class=map><thead><tr><th>Item asked for</th><th>Main paper</th><th>Supplement (full version)</th></tr></thead>
 <tbody>{rows}</tbody></table>
-<p class=ph>Placeholders: Fig. S31 and Table S30 (web app).</p>"""]
+<p class=ph>The web-app figure and measurements are main Fig. 13 and Table 8 (placeholders).</p>"""]
     parts.append("<h2 class=pb>Supplementary figures</h2>")
     tmp = Path("/tmp/supp_img"); tmp.mkdir(exist_ok=True)
     for i, stem, cap, nb, _ in FIGS:
@@ -143,15 +172,15 @@ Every item is cited in the main text.</p>
             parts.append(f"<p class=ph>Fig. {i}: missing ({stem})</p>"); continue
         small = tmp / f"{stem}.jpg"
         im = Image.open(p).convert("RGB"); im.thumbnail((2200, 2600)); im.save(small, quality=90)
-        parts.append(f"<div class=fig><img src='{small.as_uri()}'><p class=leg><b>Supplementary Figure {i}.</b> {html.escape(cap)}</p></div>")
+        parts.append(f"<div class=fig><img src='{small.as_uri()}'><p class=leg><b>Supplementary Figure {i}.</b> {html.escape(renum(cap))}</p></div>")
     parts.append("<h2 class=pb>Supplementary tables</h2>")
     for sid, tid in TABLES:
         t = idx.get(tid)
         if not t:
             continue
         df = pd.read_csv(T / t["file"])
-        parts.append(f"<div class=tab><p class=leg><b>Supplementary Table {sid}.</b> {html.escape(t['title'])}</p>{table_html(df)}"
-                     f"<p class=note>{html.escape(t['note'])}</p></div>")
+        parts.append(f"<div class=tab><p class=leg><b>Supplementary Table {sid}.</b> {html.escape(renum(t['title']))}</p>{table_html(df)}"
+                     f"<p class=note>{html.escape(renum(t['note']))}</p></div>")
     page = F / "_supp.html"
     page.write_text(f"<html><head><meta charset=utf-8><style>{css}</style></head><body>{''.join(parts)}</body></html>")
     subprocess.run(["/opt/pw-browsers/chromium", "--headless", "--no-sandbox", "--no-pdf-header-footer", f"--print-to-pdf={out}",
