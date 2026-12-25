@@ -1,7 +1,7 @@
 threshold,label,images,same-object groups,test_images,test images with a repeat in train/val
-4,Bacterial_Pathogen,426,396,62,1
-4,Bean_Halo_Blight,288,54,42,18
-4,Bean_Healthy,1018,336,129,46
+4,Bacterial_Pathogen,414,396,62,1
+4,Bean_Halo_Blight,231,54,42,18
+4,Bean_Healthy,991,336,120,46
 4,Bean_No_Disease,420,304,65,19
 4,Bean_Yellow_Mosaic,393,363,56,0
 4,Gourd_Blossom_Rot,303,295,48,0

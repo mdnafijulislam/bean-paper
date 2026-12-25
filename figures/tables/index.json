@@ -169,7 +169,7 @@
  },
  {
   "id": "TS15",
-  "title": "Gain from fine-tuning (validation macro-F1)",
+  "title": "Gain from fine-tuning (test macro-F1 of the stage-1 and stage-2 checkpoints)",
   "note": "",
   "file": "TS15.csv"
  },
