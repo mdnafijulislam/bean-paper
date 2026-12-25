@@ -137,6 +137,22 @@ def copies(n):
     return [(f, f.stem.split("_")[1]) for f in sorted((PHOTOS / "copies" / "Bean_Halo_Blight" / "g00408").glob("*.jpg"))[:n]]
 
 
+def stage2_lr():
+    """Backbone learning rate of stage 2 per fine-tuned model, from the saved run configs; the head uses 10 times as much."""
+    lr = {}
+    for f in (R / "run_configs").glob("*.json"):
+        c = json.loads(f.read_text())
+        if c["mode"] == "finetune":
+            assert abs(c["lr_head"] / c["lr_backbone"] - 10) < 1e-6 and lr.setdefault(c["model"], c["lr_backbone"]) == c["lr_backbone"], f
+    swin = lr.pop("swin_tiny")
+    assert len(lr) == 7 and len(set(lr.values())) == 1, lr
+    return lr["vgg16"], swin
+
+
+def sci(v):
+    return f"{v:.0e}".replace("e-0", "e-")
+
+
 def split_n(man):
     return [int((man.split == s).sum()) for s in ("train", "val", "test")]
 
@@ -189,7 +205,7 @@ def fig_overview():
 
     # ---- 4 training
     p4 = d.panel(4, 328, 1036, 236, f"Training: 10 architectures × {len(MM.SEEDS)} seeds, one recipe", STAGE["models"], 4)
-    B = STAGE["models"]
+    B = STAGE["models"]; lr_cnn, lr_swin = stage2_lr()
     lanes = [([m for m in ORDER if m not in ("dinov2_small", "custom_cnn")], 44, 66), (["dinov2_small"], 120, 38), (["custom_cnn"], 168, 38)]
     fin = node(d, 924, 44, 100, 162, "<b>Best epoch</b><br>by validation<br>macro-F1<br>is kept", B, p4, f=0.30)
     names = {"dinov2_small": "DINOv2 ViT-S/14", "custom_cnn": "Custom CNN"}
@@ -208,7 +224,7 @@ def fig_overview():
         d.edge(lane, w0, parent=p4)
         if len(ms) > 1:
             s1 = node(d, 636, y, 112, h, two("Stage 1: head", f"{TR['stage1_epochs']} epochs<br>lr 1e-3"), B, p4)
-            s2 = node(d, 770, y, 132, h, two("Stage 2: all layers", f"≤ {TR['stage2_epochs']} epochs, patience {TR['patience']}<br>lr 3e-5, head 3e-4", 11), B, p4, f=0.2)
+            s2 = node(d, 770, y, 132, h, two("Stage 2: all layers", f"≤ {TR['stage2_epochs']} epochs, patience {TR['patience']}<br>lr {sci(lr_cnn)} (Swin-T {sci(lr_swin)}),<br>head 10 × higher", 11), B, p4, f=0.2)
             d.edge(w0, s1, parent=p4); d.edge(s1, s2, parent=p4); last = s2
         elif ms[0] == "dinov2_small":
             last = node(d, 636, y, 266, h, two("Linear probe: head only", f"≤ {TR['probe_epochs']} epochs, patience {TR['patience']}, lr 1e-3"), B, p4)
@@ -468,13 +484,15 @@ def schedule_plot() -> bytes:
     t1, f1 = sched(e1); t2, f2 = sched(e2)
     axc.axvspan(0, e1, color="#eeeeee", lw=0)
     axc.plot(t1, 1e3 * TR["stage1_lr"] * f1, color=STAGE["models"], lw=1.4, label="head")
-    axc.plot(e1 + t2, 1e3 * TR["lr_head"] * f2, color=STAGE["models"], lw=1.4)
-    axc.plot(e1 + t2, 1e3 * TR["lr_backbone"] * f2, color=STAGE["ext"], lw=1.4, label="backbone (frozen in stage 1)")
-    axc.set_ylim(0, 1.25); axc.set_yticks([0, 0.25, 0.5, 0.75, 1]); axc.set_xlim(0, e1 + e2)
+    for lr, ls in zip(stage2_lr(), ("-", "--")):
+        axc.plot(e1 + t2, 1e4 * lr * f2, color=STAGE["models"], lw=1.4, ls=ls)
+        axc.plot(e1 + t2, 1e3 * lr * f2, color=STAGE["ext"], lw=1.4, ls=ls, label="backbone" if ls == "-" else None)
+    axc.plot([], [], color=MUTED, lw=1.4, ls="--", label="Swin-T")
+    axc.set_ylim(0, 1.5); axc.set_yticks([0, 0.25, 0.5, 0.75, 1]); axc.set_xlim(0, e1 + e2)
     axc.set_xlabel("epoch"); axc.set_ylabel(r"learning rate ($\times 10^{-3}$)")
-    axc.text(e1 / 2, 1.24, "stage 1", ha="center", va="top", fontsize=6.2, color=MUTED)
-    axc.text(e1 + e2 / 2, 1.24, f"stage 2 (stops after {TR['patience']} epochs without gain)", ha="center", va="top", fontsize=6.2, color=MUTED)
-    axc.legend(frameon=False, fontsize=6.5, loc="center right", bbox_to_anchor=(1, 0.6))
+    axc.text(e1 / 2, 1.48, "stage 1", ha="center", va="top", fontsize=6.2, color=MUTED)
+    axc.text(e1 + e2 / 2, 1.48, f"stage 2 (stops after {TR['patience']} epochs without gain)", ha="center", va="top", fontsize=6.2, color=MUTED)
+    axc.legend(frameon=False, fontsize=6.5, loc="upper right", bbox_to_anchor=(1, 0.93), ncol=3, columnspacing=1.5)
     axs = fig.add_axes([0.655, 0.21, 0.335, 0.69]); MM.clean(axs, "x")
     y = np.arange(len(ORDER))[::-1]
     for yi, m in zip(y, ORDER):
@@ -522,16 +540,16 @@ def figS_models():
 
     y = 392
     d.label("c", "How each model is trained", y)
-    rows = [("Eight pretrained CNNs and Swin-T", [("Stage 1: head only", f"{TR['stage1_epochs']} epochs, lr 1e-3, backbone frozen"),
-                                                 ("Stage 2: all layers", f"≤ {TR['stage2_epochs']} epochs, patience {TR['patience']}, lr 3e-5 (head 3e-4)")]),
+    lr_cnn, lr_swin = stage2_lr()
+    rows = [("Seven CNNs and Swin-T", [("Stage 1: head only", f"{TR['stage1_epochs']} epochs, lr 1e-3, backbone frozen"),
+                                                 ("Stage 2: all layers", f"≤ {TR['stage2_epochs']} epochs, patience {TR['patience']}, lr {sci(lr_cnn)} (Swin-T {sci(lr_swin)}), head 10 × higher")]),
             ("DINOv2 ViT-S/14", [("Linear probe: head only", f"≤ {TR['probe_epochs']} epochs, patience {TR['patience']}, lr 1e-3")]),
             ("Custom CNN", [("From scratch: all layers", f"≤ {TR['scratch_epochs']} epochs, patience {TR['scratch_patience']}, lr 1e-3")])]
-    rows[0] = ("Seven CNNs and Swin-T", rows[0][1])
     for r, (t, st) in enumerate(rows):
         prev = d.text(4, y + 32 + r * 44, 190, 36, t, bold=True)
-        w = 400 if len(st) == 2 else 822
         for k, (a, b) in enumerate(st):
-            q = node(d, 218 + k * 422, y + 32 + r * 44, w, 36, f'<b>{a}</b>&nbsp; <font style="font-size:12px" color="{MUTED}">{b}</font>', B, f=0.12 + 0.1 * k)
+            w = (326, 474)[k] if len(st) == 2 else 822
+            q = node(d, 218 + k * 348, y + 32 + r * 44, w, 36, f'<b>{a}</b>&nbsp; <font style="font-size:12px" color="{MUTED}">{b}</font>', B, f=0.12 + 0.1 * k)
             d.edge(prev, q); prev = q
     y = 566
     d.label("d", "Learning-rate schedule and the epoch where each run stopped (three seeds)", y)
