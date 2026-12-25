@@ -1,14 +1,19 @@
-"""Method figures: study overview (Fig. 1), dataset and preprocessing (Fig. 2), model schematic (Fig. S34).
+"""Method figures as draw.io diagrams: workflow (Fig. 1), dataset and split (Fig. 2), preprocessing and augmentation
+(Fig. 3), web app (Fig. 14, planned) and model schematic (Supplementary Fig. S27).
 
-    python tools/make_method.py      # figures/main/Fig1, Fig2 and figures/figS_models
+    python tools/make_method.py [workflow data prep webapp models]     # .drawio, .pdf and .png; needs DRAWIO_WEBAPP (drawio.py)
 
-Everything drawn here is what the code does: the photos are the notebook 13 exports (FIG_PHOTOS), the
-augmentations are real draws of ``beanpaper.data.train_transform``, the plant masks are computed with the same
-IS-Net weights and code as the stress tests (``beanpaper.stress.isnet_mask``), and every number is read from the
-committed audit and result files.
+This script writes the .drawio files, so running it again overwrites changes made by hand in draw.io. To export a file that
+was changed by hand, use ``python tools/drawio.py FILE.drawio`` instead.
+
+Everything drawn here is what the code does: the photos are the notebook 13 exports (FIG_PHOTOS), the augmentations are real
+draws of ``beanpaper.data.train_transform``, the plant masks are computed with the same IS-Net weights and code as the stress
+tests (``beanpaper.stress.isnet_mask``), and the numbers are read from the committed audit and result files.
 """
 from __future__ import annotations
 
+import io
+import json
 import sys
 from pathlib import Path
 
@@ -16,57 +21,45 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import torch
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_main as MM  # noqa: E402  (style, palette, paths)
-from make_main import (CLS_COL, CTXT, FAM_COL, INK, MUTED, NAME, ORDER, PHOTOS, PICK, SHORT, S, A, R, OUT,  # noqa: E402
-                       CLASSES, PLANT_PART, FAMILY, TCOL, dark, fit)
+from drawio import INK, MUTED, Diagram, bullets, export, two  # noqa: E402
+from make_main import CLASSES, CLS_COL, CTXT, FAM_COL, FAMILY, NAME, ORDER, OUT, PHOTOS, PICK, PLANT_PART, SHORT, A, R, S, dark, fit  # noqa: E402
 
 sys.path.insert(0, str(MM.ROOT / "src"))
 from beanpaper import data as D  # noqa: E402
 from beanpaper.stress import _apply, isnet_mask, isnet_model  # noqa: E402
+from beanpaper.train import DEFAULTS as TR  # noqa: E402
 
 SPLIT_COL = dict(S.SPLIT_COLORS)  # same as every other split figure
-STAGE = {"data": "#3D4B5C", "models": "#0072B2", "eval": "#009E73", "shortcut": "#8E44AD",
+STAGE = {"data": "#3D4B5C", "prep": "#00797F", "models": "#0072B2", "eval": "#009E73", "shortcut": "#8E44AD",
          "xai": "#C51B7D", "ext": "#D55E00", "app": "#B87500"}
 MASKS = Path("/tmp/fig_masks")
+SUPP_OUT = MM.ROOT / "figures"
+AUG_SEED = 3  # a draw in which every step can be seen
 
 
-# ----------------------------------------------------------------------------------------------- helpers
-def canvas(fig, rect, w=100, h=100):
-    ax = fig.add_axes(rect); ax.set_xlim(0, w); ax.set_ylim(0, h); ax.axis("off")
-    return ax
+def tint(c, f=0.12):
+    """Pale version of a colour for fills."""
+    r, g, b = plt.matplotlib.colors.to_rgb(c)
+    return plt.matplotlib.colors.to_hex([1 - f * (1 - v) for v in (r, g, b)])
 
 
-def box(ax, x, y, w, h, col, fc="#fbfbfb", lw=1.0, r=1.2, z=1):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=col, lw=lw, zorder=z))
+def hexd(c, f=0.75):
+    return plt.matplotlib.colors.to_hex(dark(c, f))
 
 
-def header(ax, x, y, w, h, col, text, num=None, fs=6.4):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.0", fc=col, ec=col, lw=1, zorder=2))
-    ax.text(x + w / 2 + (1.4 if num is not None else 0), y + h / 2, text, ha="center", va="center", fontsize=fs,
-            color="white", fontweight="bold", zorder=3)
-    if num is not None:
-        ax.text(x + 1.2, y + h / 2, str(num), ha="left", va="center", fontsize=fs + 0.6, color="white",
-                fontweight="bold", zorder=3)
+def node(d, x, y, w, h, value, col, parent=None, f=0.12, **kw):
+    return d.box(x, y, w, h, value, fill=tint(col, f), stroke=col, parent=parent, **kw)
 
 
-def arrow(ax, p, q, col="#8a8a8a", lw=1.1, ms=7, rad=0.0, z=4):
-    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=ms, color=col, lw=lw,
-                                 connectionstyle=f"arc3,rad={rad}", zorder=z, shrinkA=0, shrinkB=0))
+def write(d, path):
+    d.save(path); export(path); print("ok", path.name)
 
 
-def img_at(fig, rect, im, edge=None, lw=1.0):
-    ax = fig.add_axes(rect); ax.imshow(im, interpolation="lanczos", aspect="auto"); ax.set_xticks([]); ax.set_yticks([])
-    for s in ax.spines.values():
-        s.set_visible(edge is not None)
-        if edge is not None:
-            s.set_color(edge); s.set_linewidth(lw)
-    return ax
-
-
+# ----------------------------------------------------------------------------------------------- photos
 def sample(c, k=None):
     fs = sorted((PHOTOS / "samples" / c).glob("*.jpg"))
     return Image.open(fs[PICK[c] if k is None else k]).convert("RGB")
@@ -114,165 +107,6 @@ def square(im, side=None):
     return a[(h - s) // 2:(h - s) // 2 + s, (w - s) // 2:(w - s) // 2 + s]
 
 
-# ============================================================================== Fig 2 dataset + preprocessing
-def fig_data():
-    man = pd.read_csv(A / "split_manifest.csv")
-    rep = pd.read_json(A / "audit_report.json", typ="series")
-    conf = pd.read_csv(A / "confound_tests.csv")
-    W, H = S.DOUBLE_COL, 7.3
-    fig = plt.figure(figsize=(W, H))
-    fx = lambda v: v / 100  # noqa: E731
-
-    # ---------------- a: class cards (replaces the dataset table)
-    fig.text(0.005, 0.985, "a", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.03, 0.985, "Ten classes, their source and the grouped split", fontsize=7.2, fontweight="semibold", va="top")
-    tw, gap, cg, x0 = 0.0885, 0.0075, 0.026, 0.022
-    top, ph = 0.925, 0.135
-    asp = (tw * W) / (ph * H)
-    for k, c in enumerate(CLASSES):
-        x = x0 + k * (tw + gap) + (cg if k >= 5 else 0)
-        img_at(fig, [x, top - ph, tw, ph], fit(sample(c), asp), edge=CLS_COL[c], lw=1.4)
-        fig.text(x + tw / 2, top + 0.006, SHORT[c], ha="center", va="bottom", fontsize=5.9, color=CTXT[c], fontweight="bold")
-        d = man[man.label == c]
-        src = d.source_guess.value_counts()
-        pub, own = src.get("public_[37]", 0), src.get("authors_phone", 0)
-        tag = " · ".join(t for t in (f"P {pub}" if pub else "", f"O {own}" if own else "") if t)
-        y = top - ph - 0.008
-        fig.text(x + tw / 2, y, f"{PLANT_PART[c].lower()} · n = {len(d)}", ha="center", va="top", fontsize=5.2, color=INK)
-        ax = fig.add_axes([x, y - 0.031, tw, 0.014]); ax.set_xlim(0, len(d)); ax.set_ylim(0, 1); ax.axis("off")
-        acc = 0
-        for s_ in ("train", "val", "test"):
-            n = (d.split == s_).sum()
-            ax.add_patch(Rectangle((acc, 0), n, 1, fc=SPLIT_COL[s_], ec="white", lw=0.6))
-            if s_ == "train":
-                ax.text(acc + n / 2, 0.5, str(n), ha="center", va="center", fontsize=4.7, color="white")
-            acc += n
-        fig.text(x + tw / 2, y - 0.036, f"{tag} · {d.copy_group.nunique()} obj.", ha="center", va="top",
-                 fontsize=4.9, color=MUTED)
-    xb = x0 + 2.5 * (tw + gap) - gap / 2; xg = x0 + 7.5 * (tw + gap) + cg - gap / 2
-    fig.text(xb, 0.955, "Hyacinth bean (Lablab purpureus)", ha="center", fontsize=6.6, fontweight="bold",
-             color=CTXT["Bacterial_Pathogen"], style="italic")
-    fig.text(xg, 0.955, "Bottle gourd (Lagenaria siceraria)", ha="center", fontsize=6.6, fontweight="bold",
-             color=CTXT["Gourd_Blossom_Rot"], style="italic")
-    lx = 0.735
-    for i, (s, lab) in enumerate((("train", "train"), ("val", "validation"), ("test", "test"))):
-        fig.patches.append(Rectangle((lx + i * 0.088, 0.718), 0.012, 0.009, fc=SPLIT_COL[s], ec="none",
-                                     transform=fig.transFigure, figure=fig))
-        fig.text(lx + i * 0.088 + 0.016, 0.7225, lab, fontsize=5.4, va="center", color=INK)
-    fig.text(0.022, 0.7225, "P = public images of Mojumdar et al. (PNG) · O = the authors' phone photos (JPG) · "
-             "obj. = distinct leaves, pods or fruits", fontsize=5.2, va="center", color=MUTED)
-
-    # ---------------- b: audit, copy grouping, grouped split
-    yb0, yb1 = 0.395, 0.695
-    fig.text(0.005, yb1, "b", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.03, yb1, "Audit: duplicates, repeat photos and a grouped split", fontsize=7.2, fontweight="semibold", va="top")
-    ax = canvas(fig, [0.0, yb0, 0.62, yb1 - yb0 - 0.03], 62, 30)
-    steps = [(f"{rep['files_found']:,} files", "all readable"),
-             (f"−{rep['dropped']['exact duplicate (same class)']} duplicates", "same MD5, same class"),
-             (f"{rep['kept']:,} images", "kept"),
-             (f"{rep['groups']:,} groups", "near-duplicates\n+ phone bursts ≤ 3 s"),
-             ("70 / 15 / 15 split", "20 stratified group\nfolds: 14 / 3 / 3")]
-    bw, bh, gx = 10.6, 8.6, 1.75
-    for i, (a, b) in enumerate(steps):
-        x = 0.8 + i * (bw + gx)
-        box(ax, x, 19.8, bw, bh, STAGE["data"], fc="#f4f6f8")
-        ax.text(x + bw / 2, 19.8 + bh - 2.0, a, ha="center", va="center", fontsize=5.9, fontweight="bold", color=INK)
-        ax.text(x + bw / 2, 19.8 + 2.9, b, ha="center", va="center", fontsize=4.6, color=MUTED, linespacing=1.15)
-        if i:
-            arrow(ax, (x - gx + 0.15, 19.8 + bh / 2), (x - 0.15, 19.8 + bh / 2))
-    tr, va, te = [(man.split == s).sum() for s in ("train", "val", "test")]
-    ax.text(0.8 + 4 * (bw + gx) + bw / 2, 18.6, f"{tr:,} / {va} / {te}", ha="center", va="top", fontsize=5.6,
-            color=INK, fontweight="bold")
-    # copy group strip
-    ax.text(0.8, 16.6, "near-duplicate: pHash ≤ 6 and dHash ≤ 8 bits, colour distance ≤ 10; no group is split between "
-            "train, validation and test", fontsize=4.8, color=MUTED, va="center")
-    ax.text(0.8, 12.9, "Repeat photos of one leaf in other positions (halo blight, group g00408) are found with a "
-            "PCA-aligned,\nflip-invariant pHash (≤ 4 bits) and kept as one object; frame = split of each image", fontsize=5.0, color=INK, va="center")
-    fs = sorted((PHOTOS / "copies" / "Bean_Halo_Blight" / "g00408").glob("*.jpg"))[:8]
-    cw = 0.062
-    for j, f in enumerate(fs):
-        sp = f.stem.split("_")[1]
-        r = [0.012 + j * (cw + 0.006), yb0 + 0.03, cw, cw * W / H]
-        a2 = img_at(fig, r, square(Image.open(f).convert("RGB")), edge=SPLIT_COL[sp], lw=1.6)
-        a2.text(0.5, -0.04, sp, transform=a2.transAxes, ha="center", va="top", fontsize=4.8, color=dark(SPLIT_COL[sp], 0.85))
-    ax.text(0.8 + 8 * 6.8 + 0.2, 7.0, f"{rep['invariant_copy_pairs']:,} same-object pairs\n→ {man.copy_group.nunique():,} objects\n"
-            f"{int((~man.leak_free_test & (man.split == 'test')).sum())} test images have\na repeat in train/val:\n"
-            "reported separately\n(leak-free subset)", fontsize=4.9, color=INK, va="center", linespacing=1.2)
-
-    # ---------------- c: standardisation and the metadata shortcut
-    fig.text(0.64, yb1, "c", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.665, yb1, "Standardisation removes file clues", fontsize=7.2, fontweight="semibold", va="top")
-    ax = canvas(fig, [0.64, yb0 + 0.135, 0.36, yb1 - yb0 - 0.165], 36, 16)
-    for i, (t1, t2, col) in enumerate((("phone JPG", "3060 × 4080, EXIF", "#7A8B99"), ("public PNG", "768 × 960", "#7A8B99"))):
-        y = 9.0 - i * 6.6
-        box(ax, 0.6, y, 9.6, 5.2, col, fc="#f4f6f8")
-        ax.text(5.4, y + 3.5, t1, ha="center", va="center", fontsize=5.6, fontweight="bold", color=INK)
-        ax.text(5.4, y + 1.5, t2, ha="center", va="center", fontsize=4.8, color=MUTED)
-        arrow(ax, (10.4, y + 2.6), (13.6, 7.4 + (1 - i) * 1.6 - 0.8))
-    box(ax, 13.8, 2.4, 21.6, 11.2, STAGE["data"], fc="#ffffff")
-    for j, t in enumerate(["EXIF orientation applied", "rotated to portrait", "short side 768 px (Lanczos)",
-                           "centre crop to 4 : 5 (768 × 960)", "JPEG q95, 4:4:4, no EXIF"]):
-        ax.text(15.0, 12.0 - j * 2.15, f"{j + 1}  {t}", fontsize=5.2, color=INK, va="center")
-    # bars: metadata-only classifier before / after
-    ax = fig.add_axes([0.715, yb0 + 0.012, 0.27, 0.09])
-    c0 = conf[conf.name.str.startswith("metadata")].set_index(["images", "target"]).balanced_accuracy * 100
-    rows = [("source", 50), ("class", 10)]
-    for i, (t, ch) in enumerate(rows):
-        tgt = "source_guess" if t == "source" else "label"
-        for j, (im, col) in enumerate((("original", "#B0B7BF"), ("standardized", STAGE["data"]))):
-            v = c0[(im, tgt)]
-            ax.barh(i * 1.0 + (-0.18 if j == 0 else 0.18), v, height=0.32, color=col, lw=0)
-            ax.text(v + 1.5, i * 1.0 + (-0.18 if j == 0 else 0.18), f"{v:.0f}%", va="center", fontsize=5.0, color=INK)
-        ax.plot([ch, ch], [i - 0.42, i + 0.42], color=INK, lw=1.0, ls=":")
-    ax.set_yticks([0, 1], ["source", "class"]); ax.set_xlim(0, 112); ax.set_xticks([0, 50, 100], ["0", "50", "100%"])
-    ax.invert_yaxis(); MM.clean(ax, None); ax.tick_params(labelsize=5.4)
-    ax.set_title("Metadata-only classifier (balanced accuracy)", fontsize=5.4, loc="left", pad=8)
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color="#B0B7BF", label="original files"), Patch(color=STAGE["data"], label="standardised"),
-                       plt.Line2D([], [], color=INK, ls=":", lw=1, label="chance")], ncol=3, frameon=False, fontsize=4.8,
-              loc="lower left", bbox_to_anchor=(0, 0.98), handlelength=1.2, columnspacing=1, borderaxespad=0)
-
-    # ---------------- d: model input and train-only augmentation
-    yd1 = 0.345
-    fig.text(0.005, yd1, "d", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.03, yd1, "Model input (224 px) and train-only augmentation", fontsize=7.2, fontweight="semibold", va="top")
-    c = "Bean_Yellow_Mosaic"
-    img = sample(c)
-    side = 0.1; sh = side * W / H; yi = 0.18
-    a0 = img_at(fig, [0.02, yi, side * 0.8, sh], np.asarray(img))
-    a0.set_title("standardised\n768 × 960", fontsize=5.2, pad=2)
-    a1 = img_at(fig, [0.135, yi, side, sh], eval_view(img))
-    a1.set_title("val / test: resize,\ncentre crop", fontsize=5.2, pad=2)
-    ax = canvas(fig, [0.0, 0.0, 1, 1], 100, 100)
-    arrow(ax, (10.7, yi * 100 + sh * 50), (13.1, yi * 100 + sh * 50))
-    arrow(ax, (24.2, yi * 100 + sh * 50), (26.6, yi * 100 + sh * 50))
-    aug = augment(img, 5, seed=3)
-    for j, a in enumerate(aug):
-        img_at(fig, [0.265 + j * (side * 0.8 + 0.006), yi + sh * 0.1, side * 0.8, sh * 0.8], a)
-    fig.text(0.265, yi + sh * 0.9 + 0.008, "train: 5 random draws of the same photo", fontsize=5.2, va="bottom")
-    ops = ["random resized crop (scale 0.7–1.0, ratio 3:4–4:3)", "horizontal and vertical flip (p = 0.5)",
-           "rotation ±20° (white fill)", "brightness ±0.2, contrast ±0.2, saturation ±0.1",
-           "no offline augmentation, no oversampling, no denoising"]
-    for j, t in enumerate(ops):
-        fig.text(0.265, yi + sh * 0.06 - 0.006 - j * 0.0175, "•  " + t, fontsize=5.0, va="top", color=INK if j < 4 else MUTED)
-
-    # ---------------- e: background control (IS-Net)
-    fig.text(0.70, yd1, "e", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.725, yd1, "Plant mask for shortcut tests", fontsize=7.2, fontweight="semibold", va="top")
-    c = "Gourd_Blossom_Rot"
-    img, m = mask_of(c)
-    views = [("photo", np.asarray(img)), ("IS-Net mask", np.where(m[..., None], 40, 235).astype(np.uint8).repeat(3, 2)),
-             ("plant on white", np.asarray(_apply(img, m.astype(float), "fg_white", 0))),
-             ("background only", np.asarray(_apply(img, m, "bg_only", 0)))]
-    pw = 0.066
-    for j, (t, v) in enumerate(views):
-        r = [0.71 + (j % 2) * (pw * 2.08), 0.19 - (j // 2) * 0.155, pw * 1.95, 0.125]
-        a = img_at(fig, r, fit(Image.fromarray(v), (r[2] * W) / (r[3] * H)), edge="#cccccc", lw=0.6)
-        a.set_title(t, fontsize=5.2, pad=2)
-    fig.savefig(OUT / "Fig2.pdf"); fig.savefig(OUT / "Fig2.png", dpi=600); plt.close(fig)
-
-
-# ============================================================================== Fig 1 study overview
 def cam_tile(c="Gourd_Downy_Mildew", m="convnext_tiny"):
     src = np.asarray(Image.open(R / "gradcam" / "fig_layercam_all_models.png").convert("RGB"))
     r0 = 191 + CLASSES.index(c) * 303
@@ -287,223 +121,444 @@ def ext_photo(set_, c):
     return square(Image.open(fs[0]).convert("RGB"))
 
 
+def augment_steps(img, seed):
+    """The image after each random step of the training transform (one real draw, in the order of the code)."""
+    cfg = cfg224(); torch.manual_seed(seed)
+    x, out = img, []
+    for t in D.train_transform(cfg).transforms:
+        x = t(x)
+        out.append((type(t).__name__, x))
+    steps = {k: v for k, v in out if k not in ("ToDtype", "Normalize")}
+    arr = lambda k: steps[k].permute(1, 2, 0).numpy()  # noqa: E731
+    return [arr("RandomResizedCrop"), arr("RandomVerticalFlip"), arr("RandomRotation"), arr("ColorJitter")]
+
+
+def copies(n):
+    return [(f, f.stem.split("_")[1]) for f in sorted((PHOTOS / "copies" / "Bean_Halo_Blight" / "g00408").glob("*.jpg"))[:n]]
+
+
+def stage2_lr():
+    """Backbone learning rate of stage 2 per fine-tuned model, from the saved run configs; the head uses 10 times as much."""
+    lr = {}
+    for f in (R / "run_configs").glob("*.json"):
+        c = json.loads(f.read_text())
+        if c["mode"] == "finetune":
+            assert abs(c["lr_head"] / c["lr_backbone"] - 10) < 1e-6 and lr.setdefault(c["model"], c["lr_backbone"]) == c["lr_backbone"], f
+    swin = lr.pop("swin_tiny")
+    assert len(lr) == 7 and len(set(lr.values())) == 1, lr
+    return lr["vgg16"], swin
+
+
+def sci(v):
+    return f"{v:.0e}".replace("e-0", "e-")
+
+
+def split_n(man):
+    return [int((man.split == s).sum()) for s in ("train", "val", "test")]
+
+
+# ============================================================================== Fig 1 workflow
 def fig_overview():
     man = pd.read_csv(A / "split_manifest.csv")
+    rep = json.loads((A / "audit_report.json").read_text())
     comp = pd.read_csv(R / "table_compute.csv").set_index("model")
-    W, H, CW, CH = S.DOUBLE_COL, 4.7, 100, 64
-    fig = plt.figure(figsize=(W, H))
-    ax = canvas(fig, [0, 0, 1, 1], CW, CH)
-    F = lambda x, y, w, h: [x / CW, y / CH, w / CW, h / CH]  # noqa: E731
-    hh = 3.4
+    strict = len(json.loads((R / "leakfree" / "dino_strict_test_ids.json").read_text()))
+    tr, va, te = split_n(man); lf = int(man.leak_free_test.sum())
+    d = Diagram("Fig1_workflow", 1044, 872)
 
-    def panel(x, y, w, h, key, title, num):
-        box(ax, x, y, w, h, STAGE[key], fc="#fcfcfc", lw=1.1)
-        header(ax, x, y + h - hh, w, hh, STAGE[key], title, num, fs=6.2)
-
-    def bullets(x, y, lines, fs=5.2, dy=2.35, col=INK):
-        for j, t in enumerate(lines):
-            ax.text(x, y - j * dy, t, fontsize=fs, va="top", color=col)
-
-    # ---- top row
-    y0, h0 = 33.5, 29.5
-    panel(0.6, y0, 21.5, h0, "data", "Data sources", 1)
+    # ---- 1 sources
+    p1 = d.panel(4, 4, 236, 290, "Data sources", STAGE["data"], 1)
     src = man.source_guess.value_counts()
-    for j, (c, t1, t2) in enumerate((("Bacterial_Pathogen", "Mojumdar et al.", f"public · {src['public_[37]']:,} images"),
-                                     ("Gourd_Gray_Mold", "Authors' photos", f"phone · {src['authors_phone']:,} images"))):
-        xi = 1.6 + j * 10.3
-        img_at(fig, F(xi, y0 + 9.6, 9.2, 13.6), fit(sample(c), (9.2 * W / CW) / (13.6 * H / CH)), edge="#9aa5b1", lw=0.8)
-        ax.text(xi + 4.6, y0 + 8.6, t1, ha="center", va="top", fontsize=5.3, fontweight="bold", color=INK)
-        ax.text(xi + 4.6, y0 + 6.3, t2, ha="center", va="top", fontsize=4.9, color=MUTED)
-    ax.text(11.35, y0 + 3.0, "10 classes: 5 hyacinth bean, 5 bottle gourd", ha="center", va="top", fontsize=5.0, color=INK)
+    for j, (c, t, s) in enumerate((("Bacterial_Pathogen", "Mojumdar et al.", f"public, PNG<br>{src['public_[37]']:,} images"),
+                                   ("Gourd_Gray_Mold", "Authors", f"phone, JPG<br>{src['authors_phone']:,} images"))):
+        x = 12 + j * 110
+        d.image(x, 46, 102, 132, fit(sample(c), 102 / 132), p1)
+        d.text(x - 4, 182, 110, 52, two(t, s), p1, align="center", valign="top")
+    node(d, 12, 240, 212, 40, "5 hyacinth bean classes<br>5 bottle gourd classes", STAGE["data"], p1, f=0.08)
 
-    panel(24.4, y0, 23.5, h0, "data", "Audit and split", 2)
-    copies = sorted((PHOTOS / "copies" / "Bean_Halo_Blight" / "g00408").glob("*.jpg"))[:3]
-    for j, f in enumerate(copies):
-        sp = f.stem.split("_")[1]
-        img_at(fig, F(25.6 + j * 7.2, y0 + 15.2, 6.6, 6.6 * W / H * CH / CW), square(Image.open(f).convert("RGB")),
-               edge=SPLIT_COL[sp], lw=1.2)
-    ax.text(36.1, y0 + 14.4, "photos of one leaf = one object", ha="center", va="top", fontsize=4.8, color=MUTED)
-    tr, va, te = [(man.split == s_).sum() for s_ in ("train", "val", "test")]
-    bullets(25.4, y0 + 11.4, ["exact duplicates removed (32)", "near-duplicates, bursts and repeat",
-                              "photos grouped; file clues removed", f"grouped split {tr:,} / {va} / {te}"], fs=5.1, dy=2.2)
+    # ---- 2 audit and split
+    p2 = d.panel(260, 4, 400, 290, "Audit and grouped split", STAGE["data"], 2)
+    steps = [f"<b>{rep['files_found']:,} files</b>",
+             two(f"{rep['kept']:,} images", f"{rep['dropped']['exact duplicate (same class)']} exact duplicates removed"),
+             two(f"{rep['groups']:,} groups", "near-duplicates, phone bursts"),
+             two("70 / 15 / 15 grouped split", f"{tr:,} / {va} / {te} images")]
+    ids = [node(d, 12, 46 + k * 60, 186, 42, t, STAGE["data"], p2, f=0.10 if k < 3 else 0.22) for k, t in enumerate(steps)]
+    for a, b in zip(ids, ids[1:]):
+        d.edge(a, b, parent=p2)
+    for j, (f, sp) in enumerate(copies(3)):
+        d.image(222 + j * 57, 46, 52, 52, square(Image.open(f).convert("RGB")), p2, frame=SPLIT_COL[sp], lw=2.5)
+    aud = node(d, 222, 106, 166, 60, two("Same-object audit", "repeat photos of one leaf<br>or pod = one object"), STAGE["eval"], p2)
+    leak = node(d, 222, 226, 166, 42, two("Leak-free test subset", f"{lf} of {te} images"), STAGE["eval"], p2, f=0.25)
+    d.edge(ids[1], aud, parent=p2, out=(1, 0.5), into=(0, 21 / 60)); d.edge(aud, leak, parent=p2); d.edge(ids[3], leak, parent=p2)
 
-    panel(50.2, y0, 49.2, h0, "models", "Training: 10 architectures × 3 seeds", 3)
-    fams = {}
-    for m in ORDER:
-        fams.setdefault(FAMILY[m], []).append(m)
-    yy = y0 + h0 - hh - 2.2
-    for f, ms in fams.items():
-        ax.text(51.4, yy, f.replace(" (scratch)", ""), fontsize=5.0, va="top", color=dark(FAM_COL[f], 0.8), fontweight="bold")
-        xx = 61.0
-        for m in ms:
-            t = NAME[m].replace(" ViT-S/14", " ViT-S")
-            if m == "custom_cnn":
-                t = "Custom CNN"
-            wd = 1.2 + (len(t) + (15 if m == "custom_cnn" else 0)) * 0.5
-            ax.add_patch(FancyBboxPatch((xx, yy - 2.05), wd, 2.1, boxstyle="round,pad=0,rounding_size=0.6",
-                                        fc=FAM_COL[f], ec="none", alpha=0.16, zorder=2))
-            ax.text(xx + wd / 2, yy - 1.0, t + (" (from scratch)" if m == "custom_cnn" else ""), ha="center", va="center", fontsize=4.7, color=TCOL[m], zorder=3)
-            xx += wd + 0.7
-        yy -= 2.75
-    # recipe strip
-    ry = y0 + 5.0
-    stages = [("ImageNet-1k\nweights", "#e9eef3"), ("stage 1: head only\n5 epochs, lr 1e-3", "#d7e6f3"),
-              ("stage 2: all layers ≤ 30 epochs\nlr 3e-5 / 3e-4, early stop 7", "#b9d5ec"), ("best val\nmacro-F1", "#e9eef3")]
-    xs, ws = 51.4, [8.2, 11.4, 16.2, 7.4]
-    for (t, fc), w_ in zip(stages, ws):
-        ax.add_patch(FancyBboxPatch((xs, ry), w_, 5.0, boxstyle="round,pad=0,rounding_size=0.8", fc=fc, ec="#7da7cc", lw=0.6))
-        ax.text(xs + w_ / 2, ry + 2.5, t, ha="center", va="center", fontsize=4.6, color=INK, linespacing=1.1)
-        xs += w_ + 1.0
-        if xs < 97:
-            arrow(ax, (xs - 0.95, ry + 2.5), (xs - 0.05, ry + 2.5), ms=4, lw=0.8)
-    ax.text(51.4, ry - 0.6, "AdamW, cosine schedule, class-weighted cross-entropy, label smoothing 0.1, 224 px input. DINOv2: backbone\n"
-            "kept frozen (linear probe, ≤ 30 epochs). Custom CNN: trained from scratch (one stage, ≤ 60 epochs)", fontsize=4.6, va="top", color=MUTED)
+    # ---- 3 preprocessing and augmentation
+    p3 = d.panel(680, 4, 360, 290, "Preprocessing and augmentation", STAGE["prep"], 3)
+    img = sample("Bean_Yellow_Mosaic")
+    a0 = d.image(12, 82, 92, 115, img, p3)
+    d.text(6, 200, 104, 68, two("Standardised", "768 × 960 JPEG,<br>no EXIF, same for<br>both sources"), p3, align="center", valign="top")
+    ev = d.image(142, 46, 72, 72, eval_view(img), p3)
+    d.text(222, 46, 130, 72, two("Validation, test", "resize and centre<br>crop to 224 px,<br>no augmentation"), p3)
+    aug = augment(img, 3, seed=3)
+    tiles = [d.image(142 + j * 71, 150, 66, 66, a, p3) for j, a in enumerate(aug)]
+    d.text(142, 221, 210, 54, two("Training only: random draws", "crop, flips, rotation ±20°,<br>brightness, contrast, saturation"), p3, valign="top")
+    d.edge(a0, ev, parent=p3, out=(1, 0.3), into=(0, 0.5)); d.edge(a0, tiles[0], parent=p3, out=(1, 0.7), into=(0, 0.5))
 
-    # ---- connectors
-    arrow(ax, (22.3, y0 + h0 / 2), (24.2, y0 + h0 / 2))
-    arrow(ax, (48.1, y0 + h0 / 2), (50.0, y0 + h0 / 2))
-    ax.plot([74.8, 74.8], [y0 - 0.2, 31.6], color="#8a8a8a", lw=1.1)
-    ax.plot([10.0, 74.8], [31.6, 31.6], color="#8a8a8a", lw=1.1)
-    for xc in (10.0, 29.6, 49.2, 68.8):
-        arrow(ax, (xc, 31.6), (xc, 29.9))
+    # ---- 4 training
+    p4 = d.panel(4, 328, 1036, 236, f"Training: 10 architectures × {len(MM.SEEDS)} seeds, one recipe", STAGE["models"], 4)
+    B = STAGE["models"]; lr_cnn, lr_swin = stage2_lr()
+    lanes = [([m for m in ORDER if m not in ("dinov2_small", "custom_cnn")], 44, 66), (["dinov2_small"], 120, 38), (["custom_cnn"], 168, 38)]
+    fin = node(d, 924, 44, 100, 162, "<b>Best epoch</b><br>by validation<br>macro-F1<br>is kept", B, p4, f=0.30)
+    names = {"dinov2_small": "DINOv2 ViT-S/14", "custom_cnn": "Custom CNN"}
+    for ms, y, h in lanes:
+        lane = d.box(12, y, 468, h, "", fill="#F6F8FA", stroke="#D3DAE1", parent=p4, strokeWidth=1)
+        cw = 110
+        for k, m in enumerate(ms):
+            c = FAM_COL[FAMILY[m]]
+            d.box(8 + (k % 4) * (cw + 4), 6 + (k // 4) * 28, cw if len(ms) > 1 else 130, 26, NAME[m] if len(ms) > 1 else names[m],
+                  fill=tint(c, 0.18), stroke=c, parent=lane, fontColor=hexd(c, 0.6), fontSize=12, strokeWidth=1, arc=5, spacing=0)
+        if len(ms) == 1:
+            d.text(148, 0, 316, h, {"dinov2_small": "foundation model, backbone stays frozen",
+                                    "custom_cnn": "small baseline, no pretraining"}[ms[0]], lane, color=MUTED, size=12)
+        w0 = node(d, 502, y, 112, h, {8: "ImageNet-1k<br>weights"}.get(len(ms), "LVD-142M weights" if ms[0] == "dinov2_small" else "random weights"),
+                  "#7C8A99", p4, fontSize=12)
+        d.edge(lane, w0, parent=p4)
+        if len(ms) > 1:
+            s1 = node(d, 636, y, 112, h, two("Stage 1: head", f"{TR['stage1_epochs']} epochs<br>lr 1e-3"), B, p4)
+            s2 = node(d, 770, y, 132, h, two("Stage 2: all layers", f"≤ {TR['stage2_epochs']} epochs, patience {TR['patience']}<br>lr {sci(lr_cnn)} (Swin-T {sci(lr_swin)}),<br>head 10 × higher", 11), B, p4, f=0.2)
+            d.edge(w0, s1, parent=p4); d.edge(s1, s2, parent=p4); last = s2
+        elif ms[0] == "dinov2_small":
+            last = node(d, 636, y, 266, h, two("Linear probe: head only", f"≤ {TR['probe_epochs']} epochs, patience {TR['patience']}, lr 1e-3"), B, p4)
+            d.edge(w0, last, parent=p4)
+        else:
+            last = node(d, 636, y, 266, h, two("From scratch: all layers", f"≤ {TR['scratch_epochs']} epochs, patience {TR['scratch_patience']}, lr 1e-3"), B, p4)
+            d.edge(w0, last, parent=p4)
+        d.edge(last, fin, parent=p4, out=(1, 0.5), into=(0, (y + h / 2 - 44) / 162))
+    d.text(12, 209, 1012, 22, "224 px input · AdamW · cosine schedule with one warm-up epoch · training loss: class-weighted "
+           "cross-entropy with label smoothing 0.1", p4, color=MUTED, size=12.5, align="center")
 
-    # ---- bottom row
-    y1, h1, bw = 0.6, 29.0, 18.4
-    xsb = [0.6 + i * (bw + 1.2) for i in range(5)]
-    panel(xsb[0], y1, bw, h1, "eval", "Accuracy & statistics", 4)
-    # mini confusion matrix (real, ConvNeXt-T seed 42 pooled is in Fig. 3; here an icon of the test design)
-    ax.text(xsb[0] + bw / 2, y1 + h1 - hh - 1.6, f"test {te}  ·  leak-free 499  ·  strict 344", ha="center",
-            va="top", fontsize=5.0, color=INK, fontweight="bold")
-    bullets(xsb[0] + 1.0, y1 + h1 - hh - 4.8, ["grouped 5-fold cross-validation", "95% bootstrap confidence intervals",
-                                               "McNemar tests, Holm correction", "macro-F1, MCC, calibration (ECE)",
-                                               "fine-tuning gain (stage 1 vs 2)", "parameters, CPU and GPU speed"])
-
-    panel(xsb[1], y1, bw, h1, "shortcut", "Shortcuts & robustness", 5)
-    img, m = mask_of("Gourd_Blossom_Rot")
-    for j, (v, t) in enumerate(((np.asarray(_apply(img, m.astype(float), "fg_white", 0)), "plant only"),
-                                (np.asarray(_apply(img, m, "bg_only", 0)), "background only"))):
-        xi = xsb[1] + 1.2 + j * 8.3
-        img_at(fig, F(xi, y1 + 12.2, 7.6, 9.6), fit(Image.fromarray(v), (7.6 * W / CW) / (9.6 * H / CH)), edge="#c9c9c9", lw=0.6)
-        ax.text(xi + 3.8, y1 + 11.5, t, ha="center", va="top", fontsize=4.8, color=MUTED)
-    bullets(xsb[1] + 1.0, y1 + 8.0, ["plant, border or background only", "21 noise, blur, JPEG and light levels",
-                                     "background-free retraining"], fs=5.0, dy=2.25)
-
-    panel(xsb[2], y1, bw, h1, "xai", "Explanations", 6)
+    # ---- 5-9 evaluation
+    y, w, h = 600, 196, 268
+    X = [4 + k * 210 for k in range(5)]
+    heads = [("Accuracy, statistics", "eval"), ("Shortcuts, robustness", "shortcut"), ("Explanations", "xai"),
+             ("Other datasets", "ext"), ("Web app (planned)", "app")]
+    P = [d.panel(x, y, w, h, t, STAGE[k], n, size=14) for x, (t, k), n in zip(X, heads, range(5, 10))]
+    for k, (n, t) in enumerate(((te, "test"), (lf, "leak-free"), (strict, "strict"))):
+        node(d, 10 + k * 60, 44, 56, 44, two(str(n), t), STAGE["eval"], P[0], f=0.18, spacing=0)
+    txt = lambda p, y0, L: d.text(10, y0, w - 16, h - y0 - 6, bullets(L), p, valign="top")  # noqa: E731
+    txt(P[0], 98, ["grouped 5-fold cross-validation", "95% bootstrap confidence intervals", "McNemar tests with Holm correction",
+                   "macro-F1, MCC, calibration", "size and speed"])
+    im, m = mask_of("Gourd_Blossom_Rot")
     cam, ph = cam_tile()
-    for j, (v, t) in enumerate(((ph, "test photo"), (cam, "LayerCAM"))):
-        xi = xsb[2] + 1.2 + j * 8.3
-        img_at(fig, F(xi, y1 + 12.2, 7.6, 9.6), fit(Image.fromarray(v), (7.6 * W / CW) / (9.6 * H / CH)), edge="#c9c9c9", lw=0.6)
-        ax.text(xi + 3.8, y1 + 11.5, t, ha="center", va="top", fontsize=4.8, color=MUTED)
-    bullets(xsb[2] + 1.0, y1 + 8.0, ["Grad-CAM, LayerCAM, Score-CAM", "map energy on the plant",
-                                     "deletion test against random maps"], fs=5.0, dy=2.25)
+    pairs = [(P[1], [(np.asarray(_apply(im, m.astype(float), "fg_white", 0)), "plant only"), (np.asarray(_apply(im, m, "bg_only", 0)), "background only")],
+              ["plant, border or background only", "noise, blur, JPEG and light changes", "background-free retraining"]),
+             (P[2], [(ph, "test photo"), (cam, "LayerCAM")],
+              ["Grad-CAM, LayerCAM and Score-CAM", "map energy on the plant", "deletion test against random maps"]),
+             (P[3], [(ext_photo("hasan2024", "Gourd_Downy_Mildew"), "Hasan 2024"), (ext_photo("ewu2024", "Bean_Yellow_Mosaic"), "EWU 2024")],
+              ["four sets of other groups, no retraining", "few-shot: 5, 10, 20 photos per class", "iBean benchmark"])]
+    for p, ims, L in pairs:
+        for j, (v, t) in enumerate(ims):
+            d.image(10 + j * 90, 44, 86, 96, fit(Image.fromarray(np.asarray(v)), 86 / 96), p)
+            d.text(6 + j * 90, 142, 94, 18, t, p, align="center", color=MUTED, size=12)
+        txt(p, 164, L)
+    phone = d.box(62, 44, 72, 116, "", fill="#2B2F36", stroke="#2B2F36", parent=P[4], arc=8)
+    d.image(6, 10, 60, 72, fit(sample("Bean_Halo_Blight"), 60 / 72), phone, frame="none")
+    d.box(6, 87, 60, 20, "class + map", fill=STAGE["app"], stroke="none", parent=phone, arc=4, fontColor="#FFFFFF", fontSize=10.5, spacing=0)
+    mm = comp.loc["mobilenetv3_large"]
+    txt(P[4], 164, [f"MobileNetV3-L: {mm.params_M:.1f} M parameters, {mm.cpu_ms_mean:.0f} ms per photo on CPU", "photo in, class and map out"])
 
-    panel(xsb[3], y1, bw, h1, "ext", "Other datasets", 7)
-    for j, (st, c, t) in enumerate((("hasan2024", "Gourd_Downy_Mildew", "Hasan 2024"), ("ewu2024", "Bean_Yellow_Mosaic", "EWU 2024"))):
-        xi = xsb[3] + 1.2 + j * 8.3
-        img_at(fig, F(xi, y1 + 12.2, 7.6, 9.6), fit(Image.fromarray(ext_photo(st, c)), (7.6 * W / CW) / (9.6 * H / CH)),
-               edge="#c9c9c9", lw=0.6)
-        ax.text(xi + 3.8, y1 + 11.5, t, ha="center", va="top", fontsize=4.8, color=MUTED)
-    bullets(xsb[3] + 1.0, y1 + 8.0, ["4 sets of other groups, no retraining", "few-shot: k = 5, 10, 20 per class",
-                                     "iBean benchmark (retrained)"], fs=5.0, dy=2.25)
-
-    panel(xsb[4], y1, bw, h1, "app", "Web app (planned)", 8)
-    px, py, pw, phh = xsb[4] + 5.6, y1 + 7.6, 7.2, 16.4
-    ax.add_patch(FancyBboxPatch((px, py), pw, phh, boxstyle="round,pad=0,rounding_size=1.2", fc="#2b2b2b", ec="#2b2b2b"))
-    img_at(fig, F(px + 0.6, py + 3.4, pw - 1.2, phh - 5.0), fit(sample("Bean_Halo_Blight"), ((pw - 1.2) * W / CW) /
-           ((phh - 5.0) * H / CH)))
-    ax.add_patch(FancyBboxPatch((px + 0.6, py + 0.9), pw - 1.2, 2.0, boxstyle="round,pad=0,rounding_size=0.4",
-                                fc=STAGE["app"], ec="none", zorder=3))
-    ax.text(px + pw / 2, py + 1.9, "Halo blight", ha="center", va="center", fontsize=4.4, color="white", zorder=4,
-            fontweight="bold")
-    mm = "mobilenetv3_large"
-    bullets(xsb[4] + 1.0, y1 + 6.2, [f"MobileNetV3-L ({comp.loc[mm, 'params_M']:.1f} M,", f"{comp.loc[mm, 'cpu_ms_mean']:.0f} ms per image on CPU)",
-                                     "photo → class + map"], fs=5.0, dy=2.1)
-    arrow(ax, (xsb[3] + bw + 0.05, y1 + h1 / 2), (xsb[4] - 0.05, y1 + h1 / 2))
-    fig.savefig(OUT / "Fig1.pdf"); fig.savefig(OUT / "Fig1.png", dpi=600); plt.close(fig)
+    # ---- links between the panels
+    d.edge(p1, p2, out=(1, 0.5), into=(0, 0.5), lw=3); d.edge(p2, p3, out=(1, 0.5), into=(0, 0.5), lw=3)
+    d.edge(p3, p4, out=(0.5, 1), into=((860 - 4) / 1036, 0), lw=3)
+    for k, p in enumerate(P):
+        d.edge(p4, p, out=((X[k] + w / 2 - 4) / 1036, 1), into=(0.5, 0), lw=3, dashed=k == 4)
+    write(d, OUT / "Fig1.drawio")
 
 
-# ============================================================================== Fig S34 models and training
-def figS_models():
-    comp = pd.read_csv(R / "table_compute.csv").set_index("model")
-    W, H = S.DOUBLE_COL, 5.6
-    fig = plt.figure(figsize=(W, H))
-    # a: Custom CNN
-    ax = canvas(fig, [0.0, 0.70, 1.0, 0.27], 100, 22)
-    fig.text(0.005, 0.985, "a", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.03, 0.985, f"Custom CNN (trained from scratch, {comp.loc['custom_cnn', 'params_M']:.2f} M parameters)",
-             fontsize=7.2, fontweight="semibold", va="top")
-    blocks = [("input", "224 × 224 × 3", "#e9eef3", 8)]
-    side = 224
-    for c in (32, 64, 128, 256):
-        side //= 2
-        blocks.append((f"block: {c} filters", f"conv 3×3 · BN · ReLU\nmax-pool 2 → {side} × {side} × {c}", "#d7e6f3", 13.4))
-    blocks += [("global avg. pool", "256", "#e9eef3", 8.6), ("dropout 0.3", "", "#e9eef3", 7.4), ("linear", "256 → 10", "#f6dfc0", 7.6)]
-    x = 0.8
-    for i, (t, sub, fc, w) in enumerate(blocks):
-        hgt = 15 if "block" not in t else 15 - 0
-        ax.add_patch(FancyBboxPatch((x, 3), w, hgt, boxstyle="round,pad=0,rounding_size=1.0", fc=fc, ec="#7da7cc", lw=0.7))
-        ax.text(x + w / 2, 3 + hgt - 3.2, t, ha="center", va="center", fontsize=5.0, fontweight="bold", color=INK)
-        ax.text(x + w / 2, 3 + hgt / 2 - 2.0, sub, ha="center", va="center", fontsize=4.8, color=INK, linespacing=1.2)
-        x += w + 1.6
-        if i < len(blocks) - 1:
-            arrow(ax, (x - 1.5, 10.5), (x - 0.1, 10.5), ms=5, lw=0.8)
-    # b: shared head
-    ax = canvas(fig, [0.0, 0.52, 1.0, 0.15], 100, 12)
-    fig.text(0.005, 0.67, "b", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.03, 0.67, "Pretrained models: own backbone, one shared head", fontsize=7.2, fontweight="semibold", va="top")
-    x = 0.8
-    for i, (t, fc, w) in enumerate((("pretrained backbone (timm, ImageNet-1k; DINOv2: LVD-142M)", "#d7e6f3", 40),
-                                    ("global avg. pool", "#e9eef3", 13), ("dropout 0.3", "#e9eef3", 11),
-                                    ("linear → 10 classes (new)", "#f6dfc0", 20))):
-        ax.add_patch(FancyBboxPatch((x, 1.5), w, 6.5, boxstyle="round,pad=0,rounding_size=1.0", fc=fc, ec="#7da7cc", lw=0.7))
-        ax.text(x + w / 2, 4.75, t, ha="center", va="center", fontsize=5.3, color=INK)
-        x += w + 2.0
-        if i < 3:
-            arrow(ax, (x - 1.9, 4.75), (x - 0.1, 4.75), ms=5, lw=0.8)
-    # c: learning-rate schedule (the code's cosine_with_warmup, per stage) and real stopping epochs
-    axc = fig.add_axes([0.07, 0.08, 0.46, 0.33]); MM.clean(axc, "y")
-    fig.text(0.005, 0.47, "c", fontsize=9, fontweight="bold", va="top")
-    fig.text(0.03, 0.47, "Two-stage schedule and where each run stopped", fontsize=7.2, fontweight="semibold", va="top")
-    import math
+# ============================================================================== Fig 2 dataset, audit, split
+def fig_data():
+    man = pd.read_csv(A / "split_manifest.csv")
+    rep = json.loads((A / "audit_report.json").read_text())
+    strict = len(json.loads((R / "leakfree" / "dino_strict_test_ids.json").read_text()))
+    tr, va, te = split_n(man); lf = int(man.leak_free_test.sum())
+    d = Diagram("Fig2_dataset", 1044, 836)
+    D_, G = STAGE["data"], STAGE["eval"]
+
+    # ---- a: class cards
+    d.label("a", "Ten classes, their source and their split", 2)
+    for i, (s, t) in enumerate((("train", "training"), ("val", "validation"), ("test", "test"))):
+        d.box(770 + i * 94, 8, 14, 14, "", fill=SPLIT_COL[s], stroke="none", arc=2)
+        d.text(789 + i * 94, 5, 72, 20, t)
+    cw, ch, gap = 199.2, 164, 10
+    for r, (crop, latin) in enumerate((("Hyacinth bean", "Lablab purpureus"), ("Bottle gourd", "Lagenaria siceraria"))):
+        y = 30 + r * (ch + 30)
+        d.text(4, y, 500, 22, f"<b>{crop}</b> (<i>{latin}</i>)", size=14, color=hexd(CLS_COL[CLASSES[5 * r]], 0.8))
+        for k, c in enumerate(CLASSES[5 * r:5 * r + 5]):
+            m = man[man.label == c]; n = len(m); col = CLS_COL[c]; src = m.source_guess.value_counts()
+            card = d.box(4 + k * (cw + gap), y + 24, cw, ch, "", fill="#FFFFFF", stroke=col, container=1, collapsible=0)
+            d.image(8, 8, 92, 116, fit(sample(c), 92 / 116), card, frame="none")
+            so = [f"{t} {src[s]}" for s, t in (("public_[37]", "public"), ("authors_phone", "own")) if s in src]
+            d.text(107, 8, 90, 116, f'<font color="{hexd(col, 0.72)}" style="font-size:14px"><b>{SHORT[c]}</b></font><br>{PLANT_PART[c].lower()}<br>'
+                   f'<b>{n} images</b><br><font color="{MUTED}" style="font-size:12px">{"<br>".join(so)}<br>{m.copy_group.nunique()} objects</font>', card, valign="top")
+            x, W = 8, cw - 16
+            for s in ("train", "val", "test"):
+                q = int((m.split == s).sum())
+                d.box(x, 134, W * q / n, 21, str(q), fill=SPLIT_COL[s], stroke="#FFFFFF", parent=card, rounded=0, strokeWidth=1, spacing=0,
+                      fontColor="#FFFFFF" if s != "val" else INK, fontSize=11.5)
+                x += W * q / n
+    y = 30 + 2 * (ch + 30) + 2
+    d.text(4, y, 1036, 18, "public = Mojumdar et al. (PNG) · own = the authors' phone photos (JPG) · objects = distinct leaves, pods or fruits (lower bound)", color=MUTED, size=12)
+
+    # ---- b: audit and split
+    y = 450
+    d.label("b", "Audit and grouped 70 / 15 / 15 split", y)
+    ys, hs = y + 42, 60
+    spec = [(4, 116, f"<b>{rep['files_found']:,} files</b>"),
+            (158, 190, two(f"{rep['kept']:,} images", f"{rep['dropped']['exact duplicate (same class)']} exact duplicates removed<br>(same MD5)")),
+            (386, 226, two(f"{rep['groups']:,} groups", "near-duplicates (pHash ≤ 6, dHash ≤ 8,<br>colour ≤ 10) and phone bursts ≤ 3 s", 11.5)),
+            (650, 206, two("Split by group", "20 stratified folds: 14 / 3 / 3;<br>no group is in two splits"))]
+    ids = [node(d, x, ys, w, hs, t, D_, f=0.08 + 0.05 * k) for k, (x, w, t) in enumerate(spec)]
+    for a, b in zip(ids, ids[1:]):
+        d.edge(a, b)
+    for k, (s, n, t) in enumerate((("train", tr, "training"), ("val", va, "validation"), ("test", te, "test"))):
+        q = d.box(900, y + 24 + k * 34, 140, 28, f"<b>{n:,}</b> {t}", fill=SPLIT_COL[s], stroke="none", arc=6, fontColor="#FFFFFF" if s != "val" else INK)
+        d.edge(ids[-1], q, out=(1, 0.5), into=(0, 0.5))
+        test = q
+
+    # ---- c: same-object audit
+    y = 588
+    d.label("c", "Same-object audit after the split, for a leak-free test subset", y)
+    n8 = copies(8)
+    for j, (f, sp) in enumerate(n8):
+        d.image(6 + j * 87, y + 32, 78, 78, square(Image.open(f).convert("RGB")), frame=SPLIT_COL[sp], lw=3)
+        d.text(6 + j * 87, y + 113, 78, 16, {"train": "training", "val": "validation"}.get(sp, sp), align="center", size=12, color=hexd(SPLIT_COL[sp], 0.72))
+    d.text(712, y + 30, 328, 100, "Eight photos of <b>one halo blight leaf</b>, taken in slightly different positions. The near-duplicate rule in b does not "
+           "always join such repeat photos, so one leaf can be in two splits. Frame colour = split.")
+    ys = y + 150
+    pairs = rep["invariant_copy_pairs"]
+    spec = [(4, 180, two(f"{rep['kept']:,} images", "all three splits")),
+            (222, 226, two("Same-object search", f"plant turned to its main axis,<br>flip-invariant pHash ≤ {rep['invariant_max_d']} bits")),
+            (486, 158, two(f"{man.copy_group.nunique():,} objects", f"{pairs:,} image pairs")),
+            (682, 168, two(f"− {te - lf} test images", "with a repeat photo in<br>training or validation"))]
+    ids = [node(d, x, ys, w, 66, t, G, f=0.08 + 0.05 * k) for k, (x, w, t) in enumerate(spec)]
+    for a, b in zip(ids, ids[1:]):
+        d.edge(a, b)
+    out = d.box(888, ys - 4, 152, 74, two(f"Leak-free test: {lf}", f"DINOv2-strict: {strict}", 13, "#FFFFFF"), fill=G, stroke="none", fontColor="#FFFFFF")
+    d.edge(ids[-1], out)
+    d.text(4, ys + 76, 1036, 34, "Both test sets are reported: all 590 images and the leak-free subset. Look-alike pods can be joined, so the number of objects is a "
+           "minimum and 91 is a maximum.".replace("590", str(te)).replace("91", str(te - lf)), color=MUTED, size=12, valign="top")
+    write(d, OUT / "Fig2.drawio")
+
+
+# ============================================================================== Fig 3 preprocessing, augmentation
+def fig_prep():
+    conf = pd.read_csv(A / "confound_tests.csv")
+    d = Diagram("Fig3_preprocessing_augmentation", 1044, 1024)
+    T = STAGE["prep"]
+
+    # ---- a: standardisation
+    d.label("a", "Standardisation: one size, one shape and one file format for both sources", 2)
+    s1 = node(d, 4, 38, 138, 52, two("Phone JPG (own)", "3060 × 4080, EXIF"), S.SOURCE_COLORS["authors_phone"], f=0.18)
+    s2 = node(d, 4, 106, 138, 52, two("Public PNG", "768 × 960"), S.SOURCE_COLORS["public_[37]"], f=0.14)
+    steps = [("1  Orientation", "apply the EXIF<br>rotation tag"), ("2  Portrait", "turn landscape<br>photos upright"), ("3  Resize", "short side 768 px<br>(Lanczos)"),
+             ("4  Crop", "centre, 4 : 5<br>768 × 960 px"), ("5  Save", "JPEG quality 95,<br>4:4:4, no EXIF")]
+    ids = [node(d, 176 + k * 134, 62, 114, 72, two(a, b), T, f=0.08 + 0.05 * k) for k, (a, b) in enumerate(steps)]
+    d.edge(s1, ids[0], out=(1, 0.5), into=(0, 0.35)); d.edge(s2, ids[0], out=(1, 0.5), into=(0, 0.65))
+    for a, b in zip(ids, ids[1:]):
+        d.edge(a, b)
+    o1 = d.image(858, 38, 88, 110, sample("Bean_Yellow_Mosaic"), frame=S.SOURCE_COLORS["authors_phone"], lw=2)
+    d.image(952, 38, 88, 110, sample("Bean_Halo_Blight"), frame=S.SOURCE_COLORS["public_[37]"], lw=2)
+    d.text(858, 150, 88, 18, "own", align="center", size=12, color=MUTED); d.text(952, 150, 88, 18, "public", align="center", size=12, color=MUTED)
+    d.edge(ids[-1], o1, into=(0, 60 / 110))
+
+    # ---- b: augmentation
+    y = 178
+    d.label("b", "Augmentation: random, made during training, and only for the training images", y)
+    g = SPLIT_COL["train"]
+    p = d.panel(4, y + 30, 1036, 408, "Training images: a new random version in every epoch", g)
+    img = sample("Bean_Yellow_Mosaic")
+    prev = d.image(14, 50, 104, 130, img, p)
+    d.text(6, 184, 120, 40, two("Standardised", "768 × 960 px"), p, align="center", valign="top")
+    names = [("Random resized crop", "70–100% of the area,<br>ratio 3:4 to 4:3, 224 × 224"), ("Random flips", "horizontal and vertical,<br>each with p = 0.5"),
+             ("Random rotation", "up to ±20°,<br>corners filled white"), ("Colour jitter", "brightness ±20%, contrast<br>±20%, saturation ±10%")]
+    for k, (a, (t, s)) in enumerate(zip(augment_steps(img, AUG_SEED), names)):
+        q = d.image(164 + k * 180, 50, 130, 130, a, p)
+        d.text(142 + k * 180, 184, 174, 54, two(t, s), p, align="center", valign="top")
+        d.edge(prev, q, parent=p); prev = q
+    n = node(d, 876, 82, 148, 66, two("Normalise", "mean and SD of each<br>pretrained model"), g, p)
+    d.edge(prev, n, parent=p)
+    d.text(14, 246, 1000, 20, "<b>Eight random versions of the same photo</b> (real output of the training code)", p)
+    for j, a in enumerate(augment(img, 8, seed=3)):
+        d.image(14 + j * 127, 270, 119, 119, a, p)
+    g = STAGE["data"]
+    p = d.panel(4, y + 452, 640, 172, "Validation and test images: no augmentation", g)
+    a0 = d.image(14, 46, 92, 115, img, p)
+    a1 = d.image(154, 46, 115, 115, eval_view(img), p)
+    t = d.text(284, 60, 158, 86, two("Resize and centre crop", "to 224 × 224 px, always<br>the same for a photo"), p)
+    n = node(d, 480, 70, 146, 66, two("Normalise", "mean and SD of each<br>pretrained model"), g, p)
+    d.edge(a0, a1, parent=p); d.edge(t, n, parent=p)
+    q = d.panel(664, y + 452, 376, 172, "Not used", "#8A95A1")
+    d.text(14, 44, 350, 120, bullets(["no offline copies: no augmented image is saved, so none can reach validation or test",
+                                      "no oversampling or synthetic images: unequal class sizes are handled by class weights in the training loss",
+                                      "no denoising or sharpening"], 5), q)
+
+    # ---- c: metadata clue before / after
+    y = 818
+    d.label("c", "File clues before and after standardisation", y)
+    c0 = conf[conf.name.str.startswith("metadata")].set_index(["images", "target"]).balanced_accuracy * 100
+    x0, W, yb = 78, 330, y + 54
+    for i, (c, t) in enumerate((("#B4BCC5", "original files"), (T, "standardised"))):
+        d.box(x0 + i * 118, y + 32, 13, 13, "", fill=c, stroke="none", arc=2); d.text(x0 + 18 + i * 118, y + 29, 98, 19, t, size=12)
+    d.cell(x0 + 236, y + 31, 2, 15, "", base="line;direction=north;", strokeColor=INK, strokeWidth=1.5, dashed=1)
+    d.text(x0 + 245, y + 29, 60, 19, "chance", size=12)
+    for v in (0, 50, 100):
+        d.cell(x0 + W * v / 100 - 1, yb, 2, 106, "", base="line;direction=north;", strokeColor="#AEB6BF" if v == 0 else "#E1E5E9", strokeWidth=1)
+        d.text(x0 + W * v / 100 - 25, yb + 107, 50, 16, f"{v}%", align="center", size=12, color=MUTED)
+    for i, (t, tgt, ch) in enumerate((("Source", "source_guess", 50), ("Class", "label", 10))):
+        yy = yb + 5 + i * 52
+        d.text(4, yy, 68, 44, t, align="right")
+        for j, (im, c) in enumerate((("original", "#B4BCC5"), ("standardized", T))):
+            v = c0[(im, tgt)]
+            d.box(x0, yy + j * 22, W * v / 100, 20, "", fill=c, stroke="none", rounded=0)
+            d.text(x0 + W * v / 100 + 6, yy + j * 22, 44, 20, f"{v:.0f}%", size=12.5, bold=True)
+        d.cell(x0 + W * ch / 100 - 1, yy - 3, 2, 48, "", base="line;direction=north;", strokeColor=INK, strokeWidth=1.5, dashed=1)
+    d.text(4, yb + 126, 460, 18, "Balanced accuracy of a classifier that sees only size, format and EXIF", size=12, color=MUTED)
+
+    # ---- d: plant masks
+    x = 486
+    d.label("d", "Plant masks for the shortcut tests", y, x=x)
+    im, m = mask_of("Gourd_Blossom_Rot")
+    views = [(np.asarray(im), "Photo"), (np.where(m[..., None], 40, 235).astype(np.uint8).repeat(3, 2), "IS-Net mask"),
+             (np.asarray(_apply(im, m.astype(float), "fg_white", 0)), "Plant on white"), (np.asarray(_apply(im, m, "bg_only", 0)), "Background only")]
+    ids = []
+    for j, (v, t) in enumerate(views):
+        xx = (490, 640, 790, 928)[j]
+        ids.append(d.image(xx, y + 34, 112, 140, fit(Image.fromarray(v), 112 / 140)))
+        d.text(xx - 8, y + 177, 128, 18, t, align="center")
+    d.edge(ids[0], ids[1]); d.edge(ids[1], ids[2])
+    write(d, OUT / "Fig3.drawio")
+
+
+# ============================================================================== Fig 14 web app (planned)
+def fig_webapp():
+    """Placeholder: the screens are empty frames, because nothing of the app is measured or built yet."""
+    d = Diagram("Fig14_webapp", 1044, 392)
+    C = STAGE["app"]
+    screens = [("a", "Upload screen", "Camera or<br>gallery photo"), ("b", "Result screen", "Three most likely<br>classes with<br>confidence, crop<br>and plant part"),
+               ("c", "Explanation screen", "LayerCAM map<br>over the photo")]
+    prev = None
+    for k, (l, t, s) in enumerate(screens):
+        x = 4 + k * 206
+        d.label(l, t, 2, x=x)
+        ph = d.box(x + 10, 36, 160, 318, "", fill="#2B2F36", stroke="#2B2F36", arc=16, container=1, collapsible=0)
+        d.box(10, 24, 140, 268, f'<font color="#A33A2C"><b>screenshot of<br>the finished app</b></font><br><br>{s}', fill="#FFFFFF", stroke="none", parent=ph, arc=6)
+        d.box(60, 10, 40, 5, "", fill="#5B6673", stroke="none", parent=ph, arc=2)
+        if prev:
+            d.edge(prev, ph)
+        prev = ph
+    x = 640
+    d.label("d", "How the app works", 2, x=x)
+    f = lambda y, t, xx=x + 4, w=190, h=44, **k: node(d, xx, y, w, h, t, C, **k)  # noqa: E731
+    a = f(36, "<b>Photo</b> from the phone browser")
+    b = f(104, two("Preprocessing", "resize and centre crop, 224 px"))
+    c = f(172, two("MobileNetV3-L", "ONNX model, softmax output"), f=0.25)
+    q = d.cell(x + 14, 240, 170, 92, "Highest confidence<br>too low?", base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0", strokeColor=C, strokeWidth=1.5)
+    d.edge(a, b); d.edge(b, c); d.edge(c, q)
+    no = node(d, x + 256, 214, 144, 62, two("Result", "class, confidence<br>and LayerCAM map"), STAGE["eval"], f=0.18)
+    yes = node(d, x + 256, 296, 144, 62, two("Warning", "photo may be outside<br>the ten classes"), "#C0392B", f=0.12)
+    d.edge(q, yes, "yes", out=(1, 0.5), into=(0, 0.5), pos=0.45); d.edge(q, no, "no", out=(1, 0.5), into=(0, 0.5), pos=0.45)
+    d.text(4, 364, 1036, 24, "Planned design. The frames will be replaced by real screenshots when the web app is built.", color="#A33A2C", size=13, align="center", fontStyle=2)
+    write(d, OUT / "Fig14.drawio")
+
+
+# ============================================================================== Fig S27 models and training
+def schedule_plot() -> bytes:
+    """Learning-rate schedule (the code's cosine_with_warmup, per stage) and stopping epochs from the committed histories."""
+    fig = plt.figure(figsize=(1036 / 6 / 25.4, 40 / 25.4))
+    axc = fig.add_axes([0.065, 0.21, 0.42, 0.69]); MM.clean(axc, "y")
 
     def sched(ep, warm=1, steps=20):
         t = np.arange(ep * steps); tot, wu = ep * steps, warm * steps
         f = np.where(t < wu, (t + 1) / wu, 0.5 * (1 + np.cos(np.pi * np.minimum(1, (t - wu) / max(1, tot - wu)))))
         return t / steps, f
-    t1, f1 = sched(5); t2, f2 = sched(30)
-    axc.axvspan(0, 5, color="#eeeeee", lw=0)
-    axc.plot(t1, f1, color=STAGE["models"], lw=1.2, label="head")
-    axc.plot(5 + t2, 1e3 * 3e-4 * f2, color=STAGE["models"], lw=1.2)
-    axc.plot(5 + t2, 1e3 * 3e-5 * f2, color=STAGE["ext"], lw=1.2, label="backbone (frozen in stage 1)")
-    axc.set_ylim(0, 1.25); axc.set_xlim(0, 35)
+    e1, e2 = TR["stage1_epochs"], TR["stage2_epochs"]
+    t1, f1 = sched(e1); t2, f2 = sched(e2)
+    axc.axvspan(0, e1, color="#eeeeee", lw=0)
+    axc.plot(t1, 1e3 * TR["stage1_lr"] * f1, color=STAGE["models"], lw=1.4, label="head")
+    for lr, ls in zip(stage2_lr(), ("-", "--")):
+        axc.plot(e1 + t2, 1e4 * lr * f2, color=STAGE["models"], lw=1.4, ls=ls)
+        axc.plot(e1 + t2, 1e3 * lr * f2, color=STAGE["ext"], lw=1.4, ls=ls, label="backbone" if ls == "-" else None)
+    axc.plot([], [], color=MUTED, lw=1.4, ls="--", label="Swin-T")
+    axc.set_ylim(0, 1.5); axc.set_yticks([0, 0.25, 0.5, 0.75, 1]); axc.set_xlim(0, e1 + e2)
     axc.set_xlabel("epoch"); axc.set_ylabel(r"learning rate ($\times 10^{-3}$)")
-    axc.text(2.5, 1.22, "stage 1\nhead only", ha="center", va="top", fontsize=5.2, color=MUTED)
-    axc.text(20, 1.22, "stage 2: all layers, early stop after\n7 epochs without val macro-F1 gain", ha="center", va="top",
-             fontsize=5.2, color=MUTED)
-    axc.text(34.5, 0.62, "1 warm-up epoch + cosine per stage. DINOv2: stage 1 only\n(≤ 30 epochs). Custom CNN: 1e-3, ≤ 60 epochs",
-             ha="right", fontsize=4.8, color=MUTED)
-    axc.legend(frameon=False, fontsize=5.4, loc="center right", bbox_to_anchor=(1, 0.38))
-    # stopping epochs from the committed histories
-    axs = fig.add_axes([0.72, 0.08, 0.27, 0.33]); MM.clean(axs, "x")
+    axc.text(e1 / 2, 1.48, "stage 1", ha="center", va="top", fontsize=6.2, color=MUTED)
+    axc.text(e1 + e2 / 2, 1.48, f"stage 2 (stops after {TR['patience']} epochs without gain)", ha="center", va="top", fontsize=6.2, color=MUTED)
+    axc.legend(frameon=False, fontsize=6.5, loc="upper right", bbox_to_anchor=(1, 0.93), ncol=3, columnspacing=1.5)
+    axs = fig.add_axes([0.655, 0.21, 0.335, 0.69]); MM.clean(axs, "x")
     y = np.arange(len(ORDER))[::-1]
     for yi, m in zip(y, ORDER):
         for k, sd in enumerate(MM.SEEDS):
             h = pd.read_csv(MM.M / m / sd / "history.csv")
             last = h[h.stage != "stage1"] if (h.stage != "stage1").any() else h  # DINOv2: linear probe only
             best = last.loc[last.val_macro_f1.idxmax(), "epoch"]
-            axs.scatter(last.epoch.max(), yi + (k - 1) * 0.2, s=9, marker="|", color=MUTED, lw=1)
-            axs.scatter(best, yi + (k - 1) * 0.2, s=8, color=MM.MCOL[m], lw=0, zorder=3)
-    MM.model_ticks(axs, y)
+            axs.scatter(last.epoch.max(), yi + (k - 1) * 0.22, s=12, marker="|", color=MUTED, lw=1)
+            axs.scatter(best, yi + (k - 1) * 0.22, s=9, color=MM.MCOL[m], lw=0, zorder=3)
+    MM.model_ticks(axs, y); axs.set_xlim(0, 62)
     axs.set_xlabel("epoch of the last stage")
-    axs.set_title("dot = best val macro-F1 (kept), bar = last epoch", fontsize=5.2, loc="left", pad=3)
-    S.save(fig, MM.ROOT / "figures" / "figS_models"); plt.close(fig)
+    axs.set_title("dot: best validation macro-F1 (kept); bar: last epoch", fontsize=6.2, loc="left", pad=3)
+    buf = io.BytesIO()
+    with plt.rc_context({"svg.fonttype": "path", "savefig.bbox": None}):
+        fig.savefig(buf, format="svg")
+    plt.close(fig)
+    return buf.getvalue()
 
+
+def figS_models():
+    comp = pd.read_csv(R / "table_compute.csv").set_index("model")
+    d = Diagram("FigS27_models", 1044, 836)
+    B, H = STAGE["models"], STAGE["ext"]
+    d.label("a", f"Custom CNN: trained from scratch, {comp.loc['custom_cnn', 'params_M']:.2f} M parameters", 2)
+    prev = node(d, 4, 92, 84, 84, two("Input", "224 × 224<br>× 3"), "#7C8A99")
+    x, side = 112, 224
+    for k, c in enumerate((32, 64, 128, 256)):
+        side //= 2
+        w, h, dep = 126 + 6 * k, 170 - 26 * k, 14 + 5 * k   # smaller maps, more channels
+        q = d.cell(x, 134 - h / 2, w, h, two(f"Block {k + 1}", f"{c} filters<br>{side} × {side} × {c}"), base="shape=cube;", size=dep, whiteSpace="wrap", darkOpacity=0.06,
+                   darkOpacity2=0.12, fillColor=tint(B, 0.14 + 0.08 * k), strokeColor=B, strokeWidth=1.5, spacing=2, spacingLeft=dep, spacingTop=dep)
+        d.edge(prev, q, straight=True, out=None if k == 0 else (1, 0.5), into=(0, 0.5)); prev = q; x += w + 22
+    for w, t, c in ((84, "Global<br>average<br>pooling", "#7C8A99"), (76, "Dropout<br>0.3", "#7C8A99"), (88, two("Linear", "256 → 10<br>classes"), H)):
+        q = node(d, x, 92, w, 84, t, c, f=0.18); d.edge(prev, q, straight=True, out=(1, 0.5), into=(0, 0.5)); prev = q; x += w + 22
+    d.text(4, 226, 1036, 20, "Each block: 3 × 3 convolution, batch normalisation, ReLU and 2 × 2 max-pooling, which halves the image size.", color=MUTED)
+
+    y = 262
+    d.label("b", "Pretrained models: own backbone, one shared head", y)
+    names = [NAME[m] for m in ORDER if m not in ("dinov2_small", "custom_cnn")]
+    p = node(d, 4, y + 34, 500, 78, two("Backbone with ImageNet-1k weights", ", ".join(names)) + "<br><b>or DINOv2 ViT-S/14</b> "
+             f'<font style="font-size:12px" color="{MUTED}">(LVD-142M weights, always frozen)</font>', B, f=0.14)
+    x, prev = 542, p
+    for w, t, c in ((130, "Global average<br>pooling", "#7C8A99"), (110, "Dropout 0.3", "#7C8A99"), (182, two("New linear layer", "features → 10 classes"), H)):
+        q = node(d, x, y + 34, w, 78, t, c, f=0.18); d.edge(prev, q); prev = q; x += w + 38
+
+    y = 392
+    d.label("c", "How each model is trained", y)
+    lr_cnn, lr_swin = stage2_lr()
+    rows = [("Seven CNNs and Swin-T", [("Stage 1: head only", f"{TR['stage1_epochs']} epochs, lr 1e-3, backbone frozen"),
+                                                 ("Stage 2: all layers", f"≤ {TR['stage2_epochs']} epochs, patience {TR['patience']}, lr {sci(lr_cnn)} (Swin-T {sci(lr_swin)}), head 10 × higher")]),
+            ("DINOv2 ViT-S/14", [("Linear probe: head only", f"≤ {TR['probe_epochs']} epochs, patience {TR['patience']}, lr 1e-3")]),
+            ("Custom CNN", [("From scratch: all layers", f"≤ {TR['scratch_epochs']} epochs, patience {TR['scratch_patience']}, lr 1e-3")])]
+    for r, (t, st) in enumerate(rows):
+        prev = d.text(4, y + 32 + r * 44, 190, 36, t, bold=True)
+        for k, (a, b) in enumerate(st):
+            w = (326, 474)[k] if len(st) == 2 else 822
+            q = node(d, 218 + k * 348, y + 32 + r * 44, w, 36, f'<b>{a}</b>&nbsp; <font style="font-size:12px" color="{MUTED}">{b}</font>', B, f=0.12 + 0.1 * k)
+            d.edge(prev, q); prev = q
+    y = 566
+    d.label("d", "Learning-rate schedule and the epoch where each run stopped (three seeds)", y)
+    d.svg(4, y + 28, 1036, 240, schedule_plot())
+    write(d, SUPP_OUT / "figS_models.drawio")
+
+
+FIGS = {"workflow": fig_overview, "data": fig_data, "prep": fig_prep, "webapp": fig_webapp, "models": figS_models}
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["overview", "data"]
-    if "overview" in which:
-        fig_overview(); print("ok Fig1")
-    if "data" in which:
-        fig_data(); print("ok Fig2")
-    if "models" in which or not sys.argv[1:]:
-        figS_models(); print("ok figS_models")
+    for k in sys.argv[1:] or FIGS:
+        FIGS[k]()
