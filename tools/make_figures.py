@@ -148,8 +148,8 @@ def fig_leak():
     ax.set_xlim(3.5, 12.8)
     ax.set_ylim(0, 100)
     ax.set_xlabel("Invariant hash distance (bits)")
-    ax.set_ylabel("Test images with a copy\nin train/val (%)")
-    panel(ax, "b", "Copies across the split (direct pairs)")
+    ax.set_ylabel("Test images with a repeat\nin train/val (%)")
+    panel(ax, "b", "Repeats across the split (direct pairs)")
 
     ax = axes[2]
     order2 = [c for c in CLASSES if c in cl.index]

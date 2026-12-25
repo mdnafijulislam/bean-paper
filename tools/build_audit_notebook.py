@@ -10,7 +10,7 @@ Runs on Kaggle (CPU is enough, **Internet on**). Input: the dataset added as a K
 
 What it does, in order:
 1. Scan every file: integrity, size, format, EXIF, MD5, perceptual hashes.
-2. Exact and near duplicates, **rotated/flipped/rescaled copies** (offline augmentation in a source dataset), burst shots → **groups** that never cross train/val/test.
+2. Exact and near duplicates, **repeat photos of the same leaf or pod in other positions** (rotated, flipped or rescaled), burst shots → **groups** that never cross train/val/test.
 3. **Confound test**: can the class be guessed from file metadata or background alone?
 4. **Standardize** every image (same format, size, aspect, JPEG quality, no EXIF) and repeat the confound test.
 5. Grouped stratified **70/15/15 split** → `split_manifest.csv` (frozen; every training run reads it).

@@ -2,7 +2,7 @@
  {
   "id": "T1",
   "title": "Dataset: classes, plant part, source and grouped split",
-  "note": "4,154 files; 32 exact duplicates removed. Copy groups use the 4-bit rotation/flip-invariant hash (a lower bound on distinct objects).",
+  "note": "4,154 files; 32 exact duplicates removed. Same-object groups use the 4-bit rotation/flip-invariant hash (a lower bound on distinct objects; look-alike pods can be joined).",
   "file": "T1.csv"
  },
  {
@@ -31,8 +31,8 @@
  },
  {
   "id": "T6",
-  "title": "Accuracy on test subsets without copies in train/val (%, mean of 3 seeds)",
-  "note": "Leak-free = test images whose copy group has no train/val member. DINOv2-strict also drops images whose nearest training image is as similar as known copies.",
+  "title": "Accuracy on test subsets without a photo of the same object in train/val (%, mean of 3 seeds)",
+  "note": "Leak-free = test images whose same-object group has no train/val member. DINOv2-strict also drops images whose nearest training image is as similar as known repeat photos.",
   "file": "T6.csv"
  },
  {
@@ -85,7 +85,7 @@
  },
  {
   "id": "TS1",
-  "title": "Copies across the split per class (4-bit invariant hash)",
+  "title": "Repeat photos across the split per class (4-bit invariant hash)",
   "note": "",
   "file": "TS1.csv"
  },

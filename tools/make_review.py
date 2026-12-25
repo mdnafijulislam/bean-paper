@@ -20,7 +20,7 @@ T = F / "tables"
 MAIN = [
     ("1", "fig_workflow", "Study workflow: data, audit, training, stress and explanation, out-of-dataset evaluation.", "all", False),
     ("2", "fig_dataset", "Dataset. a, example photos per class (draft thumbnails; final photos from notebook 13). b, images per class by source. c, grouped 70/15/15 split.", "01", True),
-    ("3", "fig_copies_leakage", "Rotated/flipped copies in the source data and how many test images have a copy in train/val; accuracy on the leak-free subsets.", "01, 12", False),
+    ("3", "fig_copies_leakage", "Repeat photos of the same object in the source data and how many test images have a repeat in train/val; accuracy on the leak-free subsets.", "01, 12", False),
     ("4", "fig_results", "Main results: test accuracy with 95% CI on full, leak-free and DINOv2-strict test; 5-fold CV; CPU latency and size.", "02, 08", False),
     ("5", "fig_confusion_perclass", "a, confusion matrix of ConvNeXt-T (3 seeds pooled). b, per-class F1 of all models.", "02", True),
     ("6", "fig_shortcut", "Shortcut check: accuracy from background only / border only, per class.", "05", False),
@@ -37,8 +37,8 @@ SUPP = [
     ("S2", "figS_audit_phash", "Near-duplicate audit: pHash distance of candidate pairs.", "01", True),
     ("S3", "figS_audit_colour", "Near-duplicate audit: colour distance.", "01", True),
     ("S4", "figS_audit_size", "Image size/format by source.", "01", True),
-    ("S5", "figS_group_sheets", "Copy groups per class.", "01", True),
-    ("S6", "figS_invariant_pairs", "Closest copy pairs found by the invariant hash.", "01", True),
+    ("S5", "figS_group_sheets", "Same-object groups per class (photos of one leaf or pod; smooth pods can be over-merged).", "01", True),
+    ("S6", "figS_invariant_pairs", "Closest same-object pairs found by the invariant hash.", "01", True),
     ("S7", "figS_nearest", "DINOv2 nearest training image for leak-free test images.", "01", True),
     ("S8", "figS_leakfree_class", "Per-class accuracy on full, leak-free and strict subsets.", "01, 02", True),
     ("S9", "figS_training_curves", "Training/validation accuracy curves, all models and seeds.", "02", True),
@@ -65,7 +65,7 @@ SUPP = [
 ]
 PLACEHOLDER = [
     ("2a", "Final class photos (6 per class, 900 px)", "13"),
-    ("3", "Copy examples at full resolution", "13"),
+    ("3", "Same-object examples at full resolution", "13"),
     ("1", "Illustrated workflow with real photos", "13"),
     ("10", "Example photos of the four external sets", "13"),
     ("13", "Web app screenshots and flow", "web app"),

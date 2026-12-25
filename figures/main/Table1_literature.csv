@@ -1,0 +1,20 @@
+Study,Crop and plant part,Data,Model,Reported result,Split,Test on other group's data,Checked from
+Seethapathy et al. 2025,"Hyacinth bean, leaf (yellow mosaic vs healthy)",own,"EfficientNet, MobileNetV3",100% (validation),within one dataset,no,abstract
+Alahi et al. 2025,"Bean, leaf (healthy vs diseased); species not named, hyacinth bean by our identification","Mojumdar et al. V1, leaf subset, 2,364 (overlaps our data)","VGG16, VGG19","99.37% (VGG16, test)","random 80/20, no validation set",no,full text
+BeanXNet 2026,"Hyacinth bean, leaf",Sirajganj 2025 (public),BeanXNet,97.77%,within one dataset,no,abstract
+Elfatimi et al. 2022,"Common bean, leaf","iBean (public, 1,296)","MobileNet, MobileNetV2",not in abstract,iBean split,no,abstract
+Girmaw and Muluneh 2024,"Common bean, leaf","own, 1,766","12-layer CNN vs AlexNet, GoogLeNet, VGG16",96%,random 70/15/15,no,full text
+Katumba et al. 2024,"Common bean, leaf","own, 15,335 + 2,800 unknown",BeanWatchNet + OOD threshold,90% on unseen field images,held-out field images,partly (same project),abstract
+Gomez et al. 2024,"Common bean, leaf and pod",own field images,"YOLOv7, YOLOv8, YOLO-NAS","97.9% mAP (leaf), > 95% (pod)",70/20/10,no,full text
+Karthik et al. 2025,"Common bean, leaf",iBean (public),PVT + GCADSN,97.66%,iBean split,no,abstract
+Wang et al. 2025,Kidney bean,"own, 340 (1,020 after augmentation)",EfficientNet-B7 features + SGB,96.26%,80/20 after augmentation,no,full text
+Anirudh et al. 2026,"Common bean, leaf",Augmented iBean (public),"CNN, ResNet18, ViT",99.0%,80/20 of augmented set,no,full text
+Hasan et al. 2026,"Rice, wheat, bean, leaf",local public,MobileNetV2,97.87%,random,no,abstract
+Rahaman et al. 2026,5 crops incl. bean,"21,163, field + public, merged",custom MobileNetV3-L,99.37%,random 80/10/10,no,full text
+Rhee and Akinyemi 2026,"Common bean, leaf",iBean (public),several CNNs and ViTs,91.7–99.2%,official iBean split,no,full text (Table 8)
+Rony et al. 2021,"Bottle gourd, leaf",own field images,BottleNet18,93.99%,random,no,abstract
+Preotee et al. 2024,"Bottle and bitter gourd + 4 crops, leaf",Hasan 2024 (public),VGG19 + XAI,98.90% (all crops),within one dataset,no,abstract
+Nuhash et al. 2025,"Bottle gourd, leaf and fruit","own, 2,772 (7,000 after augmentation)","10 CNN/ViT + stacking, 4 CAM methods",99.52%,70/15/15 after augmentation,no,full text
+Khan et al. 2025,"Bottle and bitter gourd + 4 crops, leaf",Hasan 2024 (public),soft-voting ensemble,97%,within one dataset,no,abstract
+Shivaraj et al. 2026,"Bottle and bitter gourd, leaf (downy mildew)",Hasan 2024 (public),"VGG19, DenseNet201, MobileNetV2",100% (42.6% with noise and lighting changes),70/15/15 within one dataset,no,full text
+This study,Hyacinth bean leaf and pod; bottle gourd leaf and fruit,"own + Mojumdar et al., 4,122","10 models (CNN, ViT, DINOv2, custom CNN), 3 seeds",99.38–100.00% (leak-free: 99.47–100.00%),grouped split + same-object audit,"yes, 4 public sets",–
