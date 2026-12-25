@@ -81,8 +81,8 @@ def t_hyper():
         rows.append({"Model": NAME[m], "timm weights": c.get("timm_name", "from scratch"), "Mode": c["mode"],
                      "Input": c["img_size"], "Batch": c["batch_size"],
                      "Stage 1 (frozen) epochs / lr": f"{c['stage1_epochs']} / {c['stage1_lr']}" if c["mode"] == "finetune" else "–",
-                     "Stage 2 epochs / lr backbone / head": f"{c['stage2_epochs']} / {c['lr_backbone']} / {c['lr_head']}" if c["mode"] == "finetune"
-                     else (f"{c['probe_epochs']} / – / {c['probe_lr']} (linear probe)" if c["mode"] == "probe" else f"{c['scratch_epochs']} / {c['scratch_lr']}"),
+                     "Stage 2 epochs / lr backbone / head": f"{c['stage2_epochs']} / {c['lr_backbone']:g} / {c['lr_head']:g}" if c["mode"] == "finetune"
+                     else (f"{c['probe_epochs']} / – / {c['probe_lr']} (linear probe)" if c["mode"] == "linear_probe" else f"{c['scratch_epochs']} / {c['scratch_lr']}"),
                      "Patience": c["scratch_patience"] if c["mode"] == "scratch" else c["patience"],
                      "Weight decay": c["weight_decay"], "Label smoothing": c["label_smoothing"], "Dropout": c["drop_rate"]})
     put("T3", "Training settings (identical for seeds 42, 123, 2025)", pd.DataFrame(rows),
@@ -234,7 +234,7 @@ def t_supp():
     put("TS13", "Paired difference in macro-F1, best model vs others (bootstrap 95% CI)", pd.read_csv(R / "paired_diff_ci_macro_f1.csv"))
     if (OUT / "mcnemar_all_pairs.csv").exists():
         put("TS14", "McNemar tests, all 45 model pairs (majority vote of seeds, Holm)", pd.read_csv(OUT / "mcnemar_all_pairs.csv"))
-    put("TS15", "Gain from fine-tuning (validation macro-F1)", pd.read_csv(R / "table_before_after_finetune.csv"))
+    put("TS15", "Gain from fine-tuning (test macro-F1 of the stage-1 and stage-2 checkpoints)", pd.read_csv(R / "table_before_after_finetune.csv"))
     put("TS16", "Phone-photo capture dates per class", pd.read_csv(A / "phone_dates_per_class.csv"))
     put("TS17", "Leak-free accuracy per class (%)", pd.read_csv(R / "leakfree" / "test_accuracy_by_class.csv"))
 

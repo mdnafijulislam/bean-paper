@@ -23,7 +23,7 @@ LIT = [
     ("Alahi et al. 2025", "Bean, leaf (healthy vs diseased); species not named, hyacinth bean by our identification",
      "Mojumdar et al. V1, leaf subset, 2,364 (overlaps our data)", "VGG16, VGG19", "99.37% (VGG16, test)",
      "random 80/20, no validation set", "no", "full text"),
-    ("BeanXNet 2026", "Hyacinth bean, leaf", "Sirajganj 2025 (public)", "BeanXNet", "97.77%", "within one dataset", "no",
+    ("Kumar et al. 2026", "Hyacinth bean, leaf", "Sirajganj 2025 (public)", "BeanXNet", "97.77%", "within one dataset", "no",
      "abstract"),
     # common and kidney bean
     ("Elfatimi et al. 2022", "Common bean, leaf", "iBean (public, 1,296)", "MobileNet, MobileNetV2", "not in abstract",
@@ -122,7 +122,7 @@ def gap_table() -> pd.DataFrame:
          "and EfficientNetV2-B0"),
         ("G8 Plant parts", "Almost no study covers leaves with pods and fruits", "Pods: Gomez et al. 2024 (one "
          "disease); fruit: Nuhash et al. 2025 (bottle gourd)", "leaf, pod and fruit classes in one model",
-         "per-class F1 for every part (Fig. 3d)"),
+         "per-class F1 for every part (Fig. 4d)"),
     ]
     return pd.DataFrame(rows, columns=["Gap", "Missing in published work", "Why it matters", "What this study does",
                                        "Result here"])

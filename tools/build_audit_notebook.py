@@ -102,7 +102,7 @@ display(IPImage(str(OUT / "invariant_pairs.png")))
 OLD = Path("bean-paper/data/audit/split_manifest.csv")
 if OLD.exists():
     old = pd.read_csv(OLD)[["image_id", "split"]]
-    ih_old = ih.drop(columns="split").merge(old, on="image_id", how="inner")
+    ih_old = ih.drop(columns="split").drop_duplicates("image_id").merge(old, on="image_id", how="inner")  # byte-identical files share an id
     p_old = ipairs.drop(columns=["split_a", "split_b"]).merge(old.rename(columns={"image_id": "a", "split": "split_a"}), on="a") \
                   .merge(old.rename(columns={"image_id": "b", "split": "split_b"}), on="b")
     leak_old = rotdup.leak_table(ih_old, p_old)
