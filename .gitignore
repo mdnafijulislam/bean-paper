@@ -20,9 +20,11 @@ figures/figS_layercam_nobg.*
 figures/figS_external_bean_groups.*
 figures/draft_review.pdf
 figures/main/Fig1.*
-figures/main/Fig11.*
+figures/main/Fig12.*
 figures/figS_layercam_all.*
 figures/supplement.pdf
 figures/figS_external_examples.*
 figures/figS_copy_examples.*
 figures/main/Fig2.*
+figures/main/Fig3.*
+!figures/main/Fig*.drawio
