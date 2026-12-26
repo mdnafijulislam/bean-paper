@@ -28,9 +28,9 @@ def _hist(m, s):
 
 
 def _title(ax, m):
-    ax.set_title(NAME[m].replace(" ViT-S/14", ""), fontsize=6.4, color=TCOL[m], pad=3, fontweight="bold")
+    ax.set_title(NAME[m].replace(" ViT-S/14", ""), fontsize=6.4, color=TCOL[m], pad=9 if m in MODE else 3, fontweight="bold")
     if m in MODE:
-        ax.text(0.5, 1.0, MODE[m], transform=ax.transAxes, ha="center", va="bottom", fontsize=4.8, color=MUTED)
+        ax.text(0.5, 1.015, MODE[m], transform=ax.transAxes, ha="center", va="bottom", fontsize=4.8, color=MUTED)
 
 
 def curves(col, out):
@@ -74,7 +74,7 @@ def finetune(out):
         ax.annotate("", xy=(a1, yi), xytext=(a0, yi), arrowprops=dict(arrowstyle="-|>", color=MCOL[m], lw=1.2, mutation_scale=7))
         ax.plot(a0, yi, "o", ms=4, mfc="white", mec=MCOL[m], mew=1.0)
         ax.text(a0 - 0.5, yi, f"+{a1 - a0:.1f}", ha="right", va="center", fontsize=5.4, color=MUTED)
-    model_ticks(ax, y, ms); ax.set_xlabel("Validation macro-F1 (%), mean of 3 seeds"); ax.set_xlim(78, 101)
+    model_ticks(ax, y, ms); ax.set_xlabel("Test macro-F1 (%), mean of 3 seeds"); ax.set_xlim(78, 101)
     ax.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec="#555", ms=4, label="stage 1: backbone frozen"),
                        Line2D([], [], marker=">", ls="", color="#555", ms=4, label="stage 2: all layers fine-tuned")],
               frameon=False, fontsize=5.6, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, borderaxespad=0.2)

@@ -23,7 +23,7 @@ LIT = [
     ("Alahi et al. 2025", "Bean, leaf (healthy vs diseased); species not named, hyacinth bean by our identification",
      "Mojumdar et al. V1, leaf subset, 2,364 (overlaps our data)", "VGG16, VGG19", "99.37% (VGG16, test)",
      "random 80/20, no validation set", "no", "full text"),
-    ("BeanXNet 2026", "Hyacinth bean, leaf", "Sirajganj 2025 (public)", "BeanXNet", "97.77%", "within one dataset", "no",
+    ("Kumar et al. 2026", "Hyacinth bean, leaf", "Sirajganj 2025 (public)", "BeanXNet", "97.77%", "within one dataset", "no",
      "abstract"),
     # common and kidney bean
     ("Elfatimi et al. 2022", "Common bean, leaf", "iBean (public, 1,296)", "MobileNet, MobileNetV2", "not in abstract",
