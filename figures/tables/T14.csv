@@ -4,9 +4,9 @@ First download (MB),"all files of the app, compressed",file,14.2
 "Model start, first visit (s)","after the download, median of 5 visits",test computer,0.40
 "App ready, later visit (s)","page opened from the browser cache, median of 5 visits",test computer,0.75
 Whole check of one photo (ms),"100 runs on one 3000 × 4000 JPEG photo, median (95th percentile)",test computer,471 (680)
-   opening the photo (ms),"JPEG decoding, same runs",test computer,127 (142)
-   preprocessing (ms),"resize, crop and scaling, same runs",test computer,298 (479)
-   model and map (ms),"MobileNetV3-L with LayerCAM, same runs",test computer,38 (64)
+Opening the photo (ms),part of the whole check: JPEG decoding,test computer,127 (142)
+Preprocessing (ms),part of the whole check: resize and centre crop,test computer,298 (479)
+Model and map (ms),part of the whole check: MobileNetV3-L with LayerCAM,test computer,38 (64)
 Extra time for the map (ms),"model with and without LayerCAM, 100 runs each, difference of medians",test computer,2.4
 Peak memory (MB),"browser process that shows the app, after one photo",test computer,553
 Correct class,original photo files sent through the app,590 test photos,588/590 (99.7%)
