@@ -240,22 +240,32 @@ def t_supp():
 
 
 def t_webapp():
+    """Values come from the result files of the app repository (webapp_tools/results), copied to data/results/webapp."""
+    acc, sc, sp, off = (json.loads((R / "webapp" / f"{k}.json").read_text()) for k in ("accuracy", "scope", "speed", "offline"))
+    ms = lambda k: f"{sp[k]['median']:.0f} ({sp[k]['p95']:.0f})"  # noqa: E731
+    share = lambda k, n: f"{k}/{n} ({100 * k / n:.1f}%)"  # noqa: E731
+    pc, test = "test computer", "590 test photos"
+    runs = f"{sp['runs']} runs on one {sp['photo'].replace('x', '×')} photo, median (95th percentile)"
     rows = [
-        ["Model file size (MB)", "ONNX / quantised file on disk", "server"],
-        ["Cold-start time (s)", "first request after the app starts", "server"],
-        ["Server inference time (ms/image)", "median and 95th percentile over 100 test photos", "server CPU"],
-        ["End-to-end response time (s)", "upload to result shown, median over 100 photos", "phone on 4G and on Wi-Fi"],
-        ["Upload size (MB)", "photo size after in-browser resize", "phone"],
-        ["Peak memory (MB)", "server process during inference", "server"],
-        ["Explanation (LayerCAM) time (ms)", "extra time when the map is requested", "server CPU"],
-        ["App accuracy vs notebook", "same 590 test photos sent through the app; agreement with notebook predictions (%)", "server"],
-        ["Out-of-scope warning rate (%)", "non-plant / other-crop photos flagged as low confidence", "server"],
-        ["Field photos (optional)", "new phone photos with known label, accuracy (%)", "phone"],
+        ["Model file (MB)", "ONNX file with the LayerCAM step", "file", f"{sp['model_file_MB']:.1f}"],
+        ["First download (MB)", "all files of the app, compressed", "file", f"{sp['all_files_gzip_MB']:.1f}"],
+        ["Model start, first visit (s)", "after the download, median of 5 visits", pc, f"{sp['model_start_ms_first_visit'] / 1000:.2f}"],
+        ["App ready, later visit (s)", "page opened from the browser cache, median of 5 visits", pc, f"{sp['ready_ms_later_visit'] / 1000:.2f}"],
+        ["Whole check of one photo (ms)", runs, pc, ms("total")],
+        ["   opening the photo (ms)", "JPEG decoding, same runs", pc, ms("decode")],
+        ["   preprocessing (ms)", "resize, crop and scaling, same runs", pc, ms("prepare")],
+        ["   model and map (ms)", "MobileNetV3-L with LayerCAM, same runs", pc, ms("model")],
+        ["Extra time for the map (ms)", f"model with and without LayerCAM, {sp['runs']} runs each, difference of medians", pc,
+         f"{sp['model_ms_with_map'] - sp['model_ms_without_map']:.1f}"],
+        ["Peak memory (MB)", "browser process that shows the app, after one photo", pc, f"{sp['renderer_peak_memory_MB']:.0f}"],
+        ["Correct class", "original photo files sent through the app", test, share(acc["app_correct"], acc["photos"])],
+        ["Same class as in the notebook", "app compared with the saved test predictions", test, share(acc["same_class_as_notebook"], acc["photos"])],
+        ["Warning on test photos", f"highest probability below {acc['threshold']:.2f}", test, share(acc["warned"], acc["photos"])],
+        ["Warning on other photos", f"highest probability below {sc['threshold']:.2f}", "200 COCO val2017 photos", share(sc["warned"], sc["photos"])],
+        ["Works without internet", "second visit with the server switched off", pc, "yes" if off["works_without_network"] else "no"],
     ]
-    df = pd.DataFrame(rows, columns=["Measurement", "How it is measured", "Where"])
-    df["Value"] = "to be measured"
-    put("T14", "Web app measurements (PLACEHOLDER: proposed list, values measured on the finished app)", df,
-        "Separate from Table 5, which is the model cost in the notebook. Hardware and network will be stated with the numbers.")
+    put("T14", "Web app measurements", pd.DataFrame(rows, columns=["Measurement", "How it was measured", "Where", "Value"]),
+        f"Test computer: {sp['cores']} cores, {sp['cpu'].replace('(R)', '')}, {sp['browser']}, one thread, no GPU.")
 
 
 def main():

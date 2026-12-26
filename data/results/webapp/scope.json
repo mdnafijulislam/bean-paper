@@ -1,0 +1,9 @@
+{
+ "threshold": 0.68,
+ "photos": 200,
+ "warned": 193,
+ "everyday photo (COCO val2017)": {
+  "photos": 200,
+  "warned": 193
+ }
+}

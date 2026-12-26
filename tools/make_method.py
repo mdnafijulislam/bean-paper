@@ -1,5 +1,5 @@
 """Method figures as draw.io diagrams: workflow (Fig. 1), dataset and split (Fig. 2), preprocessing and augmentation
-(Fig. 3), web app (Fig. 14, planned) and model schematic (Supplementary Fig. S27).
+(Fig. 3), web app (Fig. 14) and model schematic (Supplementary Fig. S27).
 
     python tools/make_method.py [workflow data prep webapp models]     # .drawio, .pdf and .png; needs DRAWIO_WEBAPP (drawio.py)
 
@@ -240,7 +240,7 @@ def fig_overview():
     y, w, h = 600, 196, 268
     X = [4 + k * 210 for k in range(5)]
     heads = [("Accuracy, statistics", "eval"), ("Shortcuts, robustness", "shortcut"), ("Explanations", "xai"),
-             ("Other datasets", "ext"), ("Web app (planned)", "app")]
+             ("Other datasets", "ext"), ("Web app", "app")]
     P = [d.panel(x, y, w, h, t, STAGE[k], n, size=14) for x, (t, k), n in zip(X, heads, range(5, 10))]
     for k, (n, t) in enumerate(((te, "test"), (lf, "leak-free"), (strict, "strict"))):
         node(d, 10 + k * 60, 44, 56, 44, two(str(n), t), STAGE["eval"], P[0], f=0.18, spacing=0)
@@ -264,13 +264,13 @@ def fig_overview():
     d.image(6, 10, 60, 72, fit(sample("Bean_Halo_Blight"), 60 / 72), phone, frame="none")
     d.box(6, 87, 60, 20, "class + map", fill=STAGE["app"], stroke="none", parent=phone, arc=4, fontColor="#FFFFFF", fontSize=10.5, spacing=0)
     mm = comp.loc["mobilenetv3_large"]
-    txt(P[4], 164, [f"MobileNetV3-L: {mm.params_M:.1f} M parameters, {mm.cpu_ms_mean:.0f} ms per photo on CPU", "photo in, class and map out"])
+    txt(P[4], 164, [f"MobileNetV3-L: {mm.params_M:.1f} M parameters, {mm.cpu_ms_mean:.0f} ms per photo on CPU", "runs in the phone browser, also without internet"])
 
     # ---- links between the panels
     d.edge(p1, p2, out=(1, 0.5), into=(0, 0.5), lw=3); d.edge(p2, p3, out=(1, 0.5), into=(0, 0.5), lw=3)
     d.edge(p3, p4, out=(0.5, 1), into=((860 - 4) / 1036, 0), lw=3)
     for k, p in enumerate(P):
-        d.edge(p4, p, out=((X[k] + w / 2 - 4) / 1036, 1), into=(0.5, 0), lw=3, dashed=k == 4)
+        d.edge(p4, p, out=((X[k] + w / 2 - 4) / 1036, 1), into=(0.5, 0), lw=3)
     write(d, OUT / "Fig1.drawio")
 
 
@@ -438,35 +438,36 @@ def fig_prep():
     write(d, OUT / "Fig3.drawio")
 
 
-# ============================================================================== Fig 14 web app (planned)
+# ============================================================================== Fig 14 web app
 def fig_webapp():
-    """Placeholder: the screens are empty frames, because nothing of the app is measured or built yet."""
-    d = Diagram("Fig14_webapp", 1044, 392)
+    """Screens of the finished app, saved in FIG_PHOTOS/webapp by "webapp_tools/check_app.py screens" of the app repository."""
+    d = Diagram("Fig14_webapp", 1044, 622)
     C = STAGE["app"]
-    screens = [("a", "Upload screen", "Camera or<br>gallery photo"), ("b", "Result screen", "Three most likely<br>classes with<br>confidence, crop<br>and plant part"),
-               ("c", "Explanation screen", "LayerCAM map<br>over the photo")]
-    prev = None
-    for k, (l, t, s) in enumerate(screens):
-        x = 4 + k * 206
+    app = json.loads((R / "webapp" / "accuracy.json").read_text())
+    screens = [("a", "Take or choose a photo", "upload"), ("b", "Result", "result"), ("c", "Explanation", "map"), ("d", "Warning", "warning")]
+    pw, sw, sh = 214, 194, 373                                   # phone; screen in the ratio 390:750 of the screenshots
+    for k, (l, t, f) in enumerate(screens):
+        x = 4 + k * 274
         d.label(l, t, 2, x=x)
-        ph = d.box(x + 10, 36, 160, 318, "", fill="#2B2F36", stroke="#2B2F36", arc=16, container=1, collapsible=0)
-        d.box(10, 24, 140, 268, f'<font color="#A33A2C"><b>screenshot of<br>the finished app</b></font><br><br>{s}', fill="#FFFFFF", stroke="none", parent=ph, arc=6)
-        d.box(60, 10, 40, 5, "", fill="#5B6673", stroke="none", parent=ph, arc=2)
-        if prev:
-            d.edge(prev, ph)
-        prev = ph
-    x = 640
-    d.label("d", "How the app works", 2, x=x)
-    f = lambda y, t, xx=x + 4, w=190, h=44, **k: node(d, xx, y, w, h, t, C, **k)  # noqa: E731
-    a = f(36, "<b>Photo</b> from the phone browser")
-    b = f(104, two("Preprocessing", "resize and centre crop, 224 px"))
-    c = f(172, two("MobileNetV3-L", "ONNX model, softmax output"), f=0.25)
-    q = d.cell(x + 14, 240, 170, 92, "Highest confidence<br>too low?", base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0", strokeColor=C, strokeWidth=1.5)
-    d.edge(a, b); d.edge(b, c); d.edge(c, q)
-    no = node(d, x + 256, 214, 144, 62, two("Result", "class, confidence<br>and LayerCAM map"), STAGE["eval"], f=0.18)
-    yes = node(d, x + 256, 296, 144, 62, two("Warning", "photo may be outside<br>the ten classes"), "#C0392B", f=0.12)
-    d.edge(q, yes, "yes", out=(1, 0.5), into=(0, 0.5), pos=0.45); d.edge(q, no, "no", out=(1, 0.5), into=(0, 0.5), pos=0.45)
-    d.text(4, 364, 1036, 24, "Planned design. The frames will be replaced by real screenshots when the web app is built.", color="#A33A2C", size=13, align="center", fontStyle=2)
+        ph = d.box(x, 34, pw, sh + 42, "", fill="#2B2F36", stroke="#2B2F36", arc=16, container=1, collapsible=0)
+        d.image(10, 24, sw, sh, Image.open(PHOTOS / "webapp" / f"{f}.png"), ph, frame="none", px=4, quality=93)
+        d.box(pw / 2 - 20, 10, 40, 5, "", fill="#5B6673", stroke="none", parent=ph, arc=2)
+
+    # ---- e: flow
+    d.label("e", "How the app works", 462)
+    g = d.box(4, 492, 1036, 126, "", fill="#FBF8F2", stroke=C, dashed=1, container=1, collapsible=0)
+    d.text(10, 4, 1016, 20, "Every step runs on the phone, in the web browser. The photo is never uploaded.", g, color=MUTED, size=12.5, align="center")
+    y, h = 46, 56
+    a = node(d, 10, y, 116, h, two("Photo", "camera or gallery"), C, g)
+    b = node(d, 152, y, 176, h, two("Preprocessing", "upright, resize,<br>centre crop to 224 px"), C, g)
+    c = node(d, 354, y, 176, h, two("MobileNetV3-L", "10 class probabilities<br>and LayerCAM map"), C, g, f=0.25)
+    q = d.cell(556, y - 14, 180, h + 28, f"Highest probability<br>below {app['threshold']:.2f}?", g, base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0",
+               strokeColor=C, strokeWidth=1.5, fontSize=12.5)
+    no = node(d, 806, 28, 220, 42, two("Result", "three classes and map"), STAGE["eval"], g, f=0.18)
+    yes = node(d, 806, 78, 220, 42, two("Warning", "\u201cNot sure\u201d and what to do"), "#C0392B", g, f=0.12)
+    d.edge(a, b, parent=g); d.edge(b, c, parent=g); d.edge(c, q, parent=g)
+    for n, t in ((no, "no"), (yes, "yes")):
+        d.edge(q, n, t, parent=g, out=(1, 0.5), into=(0, 0.5), pos=0.35, labelBackgroundColor="#FBF8F2")
     write(d, OUT / "Fig14.drawio")
 
 

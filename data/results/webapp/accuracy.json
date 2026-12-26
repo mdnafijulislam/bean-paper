@@ -1,0 +1,11 @@
+{
+ "photos": 590,
+ "app_correct": 588,
+ "notebook_correct": 588,
+ "same_class_as_notebook": 590,
+ "confidence_difference_median": 0.0022958018118434675,
+ "confidence_difference_max": 0.047249292740637605,
+ "threshold": 0.68,
+ "warned": 25,
+ "correct_without_warning": 564
+}
