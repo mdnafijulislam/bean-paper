@@ -247,7 +247,7 @@ def t_webapp():
     every = lambda name, how, v: [name, how, v, v, v, v]  # noqa: E731
     comp = lambda name, how, v: [name, how, "–", "–", "–", v]  # noqa: E731
     ms = lambda name, how, k: [name, how, *(f"{d[k]['median']:.0f} ({d[k]['p95']:.0f})" for d in (dev["android"], dev["iphone"], dev["pc"], sp))]  # noqa: E731
-    th = f"highest probability below {acc['threshold']:.2f}"
+    th = "highest probability below the limit of the class"
     rows = [
         every("Model file (MB)", "ONNX file with the LayerCAM step", f"{sp['model_file_MB']:.1f}"),
         every("First download (MB)", "all files of the app, compressed", f"{sp['all_files_gzip_MB']:.1f}"),

@@ -5,7 +5,18 @@
  "same_class_as_notebook": 590,
  "confidence_difference_median": 0.0022958018118434675,
  "confidence_difference_max": 0.047249292740637605,
- "threshold": 0.68,
- "warned": 25,
- "correct_without_warning": 564
+ "limits": {
+  "Bacterial_Pathogen": 0.818,
+  "Bean_Halo_Blight": 0.887,
+  "Bean_Healthy": 0.611,
+  "Bean_No_Disease": 0.783,
+  "Bean_Yellow_Mosaic": 0.761,
+  "Gourd_Blossom_Rot": 0.86,
+  "Gourd_Downy_Mildew": 0.783,
+  "Gourd_Gray_Mold": 0.882,
+  "Gourd_Healthy": 0.615,
+  "Gourd_Healthy_Leaf": 0.836
+ },
+ "warned": 38,
+ "correct_without_warning": 552
 }

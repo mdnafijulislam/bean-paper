@@ -11,6 +11,6 @@ Extra time for the map (ms),"model with and without LayerCAM, difference of medi
 Peak memory (MB),"browser process that shows the app, after one photo",–,–,–,553
 Correct class,590 test photos sent through the app,–,–,–,588/590 (99.7%)
 Same class as in the notebook,"590 test photos, saved test predictions",–,–,–,590/590 (100.0%)
-Warning on test photos,"590 test photos, highest probability below 0.68",–,–,–,25/590 (4.2%)
-Warning on other photos,"200 COCO val2017 photos, highest probability below 0.68",–,–,–,193/200 (96.5%)
+Warning on test photos,"590 test photos, highest probability below the limit of the class",–,–,–,38/590 (6.4%)
+Warning on other photos,"200 COCO val2017 photos, highest probability below the limit of the class",–,–,–,197/200 (98.5%)
 Works without internet,second visit with the server switched off,–,–,–,yes
