@@ -236,7 +236,7 @@ def t_supp():
         put("TS14", "McNemar tests, all 45 model pairs (majority vote of seeds, Holm)", pd.read_csv(OUT / "mcnemar_all_pairs.csv"))
     put("TS15", "Gain from fine-tuning (test macro-F1 of the stage-1 and stage-2 checkpoints)", pd.read_csv(R / "table_before_after_finetune.csv"))
     put("TS16", "Phone and capture date of the own photos per class (camera tags of the original files)",
-        pd.read_csv(A / "phone_camera_per_class.csv"), "Not recorded: files re-saved without camera tags.")
+        pd.read_csv(A / "phone_camera_per_class.csv"), "No camera tag: re-saved files; the phone was stated by the authors, the date is not known.")
     put("TS17", "Leak-free accuracy per class (%)", pd.read_csv(R / "leakfree" / "test_accuracy_by_class.csv"))
 
 

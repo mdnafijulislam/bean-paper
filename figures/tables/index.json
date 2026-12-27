@@ -176,7 +176,7 @@
  {
   "id": "TS16",
   "title": "Phone and capture date of the own photos per class (camera tags of the original files)",
-  "note": "Not recorded: files re-saved without camera tags.",
+  "note": "No camera tag: re-saved files; the phone was stated by the authors, the date is not known.",
   "file": "TS16.csv"
  },
  {
