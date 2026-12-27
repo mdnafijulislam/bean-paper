@@ -240,32 +240,34 @@ def t_supp():
 
 
 def t_webapp():
-    """Values come from the result files of the app repository (webapp_tools/results), copied to data/results/webapp."""
-    acc, sc, sp, off = (json.loads((R / "webapp" / f"{k}.json").read_text()) for k in ("accuracy", "scope", "speed", "offline"))
-    ms = lambda k: f"{sp[k]['median']:.0f} ({sp[k]['p95']:.0f})"  # noqa: E731
+    """Values come from the result files of the app repository (webapp_tools/results), copied to data/results/webapp, and from
+    the app's own speed test on an author's phone and PC (speed_devices.json)."""
+    acc, sc, sp, off, dev = (json.loads((R / "webapp" / f"{k}.json").read_text()) for k in ("accuracy", "scope", "speed", "offline", "speed_devices"))
     share = lambda k, n: f"{k}/{n} ({100 * k / n:.1f}%)"  # noqa: E731
-    pc, test = "test computer", "590 test photos"
-    runs = f"{sp['runs']} runs on one {sp['photo'].replace('x', '×')} photo, median (95th percentile)"
+    every = lambda name, how, v: [name, how, v, v, v]  # noqa: E731
+    comp = lambda name, how, v: [name, how, "–", "–", v]  # noqa: E731
+    ms = lambda name, how, k: [name, how, *(f"{d[k]['median']:.0f} ({d[k]['p95']:.0f})" for d in (dev["phone"], dev["pc"], sp))]  # noqa: E731
+    th = f"highest probability below {acc['threshold']:.2f}"
     rows = [
-        ["Model file (MB)", "ONNX file with the LayerCAM step", "file", f"{sp['model_file_MB']:.1f}"],
-        ["First download (MB)", "all files of the app, compressed", "file", f"{sp['all_files_gzip_MB']:.1f}"],
-        ["Model start, first visit (s)", "after the download, median of 5 visits", pc, f"{sp['model_start_ms_first_visit'] / 1000:.2f}"],
-        ["App ready, later visit (s)", "page opened from the browser cache, median of 5 visits", pc, f"{sp['ready_ms_later_visit'] / 1000:.2f}"],
-        ["Whole check of one photo (ms)", runs, pc, ms("total")],
-        ["Opening the photo (ms)", "part of the whole check: JPEG decoding", pc, ms("decode")],
-        ["Preprocessing (ms)", "part of the whole check: resize and centre crop", pc, ms("prepare")],
-        ["Model and map (ms)", "part of the whole check: MobileNetV3-L with LayerCAM", pc, ms("model")],
-        ["Extra time for the map (ms)", f"model with and without LayerCAM, {sp['runs']} runs each, difference of medians", pc,
-         f"{sp['model_ms_with_map'] - sp['model_ms_without_map']:.1f}"],
-        ["Peak memory (MB)", "browser process that shows the app, after one photo", pc, f"{sp['renderer_peak_memory_MB']:.0f}"],
-        ["Correct class", "original photo files sent through the app", test, share(acc["app_correct"], acc["photos"])],
-        ["Same class as in the notebook", "app compared with the saved test predictions", test, share(acc["same_class_as_notebook"], acc["photos"])],
-        ["Warning on test photos", f"highest probability below {acc['threshold']:.2f}", test, share(acc["warned"], acc["photos"])],
-        ["Warning on other photos", f"highest probability below {sc['threshold']:.2f}", "200 COCO val2017 photos", share(sc["warned"], sc["photos"])],
-        ["Works without internet", "second visit with the server switched off", pc, "yes" if off["works_without_network"] else "no"],
+        every("Model file (MB)", "ONNX file with the LayerCAM step", f"{sp['model_file_MB']:.1f}"),
+        every("First download (MB)", "all files of the app, compressed", f"{sp['all_files_gzip_MB']:.1f}"),
+        ["Model start (s)", "after the download", *(f"{t / 1000:.1f}" for t in (dev["phone"]["startMs"], dev["pc"]["startMs"], sp["model_start_ms_first_visit"]))],
+        ms("Whole check of one photo (ms)", f"repeated runs on one {sp['photo'].replace('x', '×')} photo", "total"),
+        ms("Opening the photo (ms)", "part of the whole check: JPEG decoding", "decode"),
+        ms("Preprocessing (ms)", "part of the whole check: resize and centre crop", "prepare"),
+        ms("Model and map (ms)", "part of the whole check: MobileNetV3-L with LayerCAM", "model"),
+        comp("Extra time for the map (ms)", "model with and without LayerCAM, difference of medians", f"{sp['model_ms_with_map'] - sp['model_ms_without_map']:.1f}"),
+        comp("App ready, later visit (s)", "page opened from the browser cache", f"{sp['ready_ms_later_visit'] / 1000:.2f}"),
+        comp("Peak memory (MB)", "browser process that shows the app, after one photo", f"{sp['renderer_peak_memory_MB']:.0f}"),
+        comp("Correct class", "590 test photos sent through the app", share(acc["app_correct"], acc["photos"])),
+        comp("Same class as in the notebook", "590 test photos, saved test predictions", share(acc["same_class_as_notebook"], acc["photos"])),
+        comp("Warning on test photos", f"590 test photos, {th}", share(acc["warned"], acc["photos"])),
+        comp("Warning on other photos", f"200 COCO val2017 photos, {th}", share(sc["warned"], sc["photos"])),
+        comp("Works without internet", "second visit with the server switched off", "yes" if off["works_without_network"] else "no"),
     ]
-    put("T14", "Web app measurements", pd.DataFrame(rows, columns=["Measurement", "How it was measured", "Where", "Value"]),
-        f"Test computer: {sp['cores']} cores, {sp['cpu'].replace('(R)', '')}, {sp['browser']}, one thread, no GPU.")
+    put("T14", "Web app measurements", pd.DataFrame(rows, columns=["Measurement", "How it was measured", "Android phone", "Windows PC", "Test computer"]),
+        f"Test computer: {sp['cores']} cores, {sp['cpu'].replace('(R)', '')}, {sp['browser']}, {sp['runs']} runs. Phone (8 cores, 4 GB) and PC "
+        f"(4 cores, 8 GB): Chrome 159, {dev['phone']['runs']} runs each. One thread, no GPU. Times per photo: median (95th percentile).")
 
 
 def main():
