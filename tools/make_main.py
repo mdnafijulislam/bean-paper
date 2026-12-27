@@ -552,7 +552,7 @@ TLEG = {
        "each). All values in %.",
     7: "<b>Table 7. Public benchmark: iBean (common bean), the same ten models and training recipe.</b> Official split as "
        "published, and a grouped split after removing near-duplicates; mean ± SD of three seeds.",
-    8: "<b>Table 8. Measurements of the web app.</b> Phone: 8 cores, 4 GB memory; PC: 4 cores, 8 GB (as "
+    8: "<b>Table 8. Measurements of the web app.</b> Phone: Xiaomi Redmi Note 11, Android 13, 8 cores, 4 GB memory; PC: 4 cores, 8 GB (as "
        "reported by the browser), Chrome 159, 50 runs each with the speed test of the app. Test computer: Intel Xeon 2.10 GHz, "
        "4 cores, Chromium 159, 100 runs. One thread, no GPU. Times per photo are median (95th percentile). –: measured on the test "
        "computer only. Model cost in the notebook is in Supplementary Table S21.",

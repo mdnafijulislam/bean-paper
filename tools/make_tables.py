@@ -266,7 +266,7 @@ def t_webapp():
         comp("Works without internet", "second visit with the server switched off", "yes" if off["works_without_network"] else "no"),
     ]
     put("T14", "Web app measurements", pd.DataFrame(rows, columns=["Measurement", "How it was measured", "Android phone", "Windows PC", "Test computer"]),
-        f"Test computer: {sp['cores']} cores, {sp['cpu'].replace('(R)', '')}, {sp['browser']}, {sp['runs']} runs. Phone (8 cores, 4 GB) and PC "
+        f"Test computer: {sp['cores']} cores, {sp['cpu'].replace('(R)', '')}, {sp['browser']}, {sp['runs']} runs. {dev['phone']['device']} (8 cores, 4 GB) and PC "
         f"(4 cores, 8 GB): Chrome 159, {dev['phone']['runs']} runs each. One thread, no GPU. Times per photo: median (95th percentile).")
 
 
