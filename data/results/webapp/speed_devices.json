@@ -1,0 +1,75 @@
+{
+ "note": "Text shown by the app's own speed test (About page), run by an author on 27 December 2026; browser-reported core count and memory",
+ "android": {
+  "device": "Xiaomi Redmi Note 11, Android 13",
+  "browser": "Chrome 159",
+  "cores": 8,
+  "memoryGB": 4,
+  "runs": 50,
+  "startMs": 2585,
+  "total": {
+   "median": 1283,
+   "p95": 1373
+  },
+  "decode": {
+   "median": 276,
+   "p95": 310
+  },
+  "prepare": {
+   "median": 791,
+   "p95": 808
+  },
+  "model": {
+   "median": 200,
+   "p95": 237
+  }
+ },
+ "iphone": {
+  "device": "iPhone 14 Plus, iOS 26.5.2",
+  "browser": "Chrome 159 (WebKit engine)",
+  "cores_reported": 4,
+  "memoryGB": null,
+  "runs": 50,
+  "startMs": 362,
+  "total": {
+   "median": 206,
+   "p95": 237
+  },
+  "decode": {
+   "median": 85,
+   "p95": 110
+  },
+  "prepare": {
+   "median": 96,
+   "p95": 105
+  },
+  "model": {
+   "median": 24,
+   "p95": 27
+  }
+ },
+ "pc": {
+  "device": "Windows PC",
+  "browser": "Chrome 159",
+  "cores": 4,
+  "memoryGB": 8,
+  "runs": 50,
+  "startMs": 863,
+  "total": {
+   "median": 773,
+   "p95": 841
+  },
+  "decode": {
+   "median": 216,
+   "p95": 259
+  },
+  "prepare": {
+   "median": 479,
+   "p95": 550
+  },
+  "model": {
+   "median": 67,
+   "p95": 87
+  }
+ }
+}

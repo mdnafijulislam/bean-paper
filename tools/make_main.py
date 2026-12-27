@@ -504,7 +504,7 @@ LEG = {
     'Fig11': '<b>Figure 11. Background shortcuts and robustness.</b> (<b>a</b>) Test accuracy when only the plant is kept (on white or grey), or only the image border or background is kept; chance is 10%. The bottom three rows are models retrained on plant-on-white images. (<b>b</b>) Accuracy from background only, per class, for the original models (filled) and the background-free models (open). (<b>c</b>) Effect of background-free retraining on original photos, plant-on-white photos and background-only images. (<b>d</b>) Test accuracy under increasing noise, blur, JPEG compression, brightness and contrast change (mean of three seeds); all 25 levels are in Supplementary Table S3.',
     'Fig12': "<b>Figure 12. What the models look at.</b> (<b>a</b>) LayerCAM maps of all ten models on one test photo of six classes; the other classes and Grad-CAM and Score-CAM maps are in Supplementary Figs. S23–S25. (<b>b</b>) Share of map energy on the plant divided by the plant's share of the image (median over test images); values above 1 mean the map concentrates on the plant. (<b>c</b>) Deletion AUC when pixels are removed in the order of the map, compared with a random map; lower is more faithful.",
     'Fig13': '<b>Figure 13. Out-of-dataset test and few-shot adaptation.</b> (<b>a</b>) Accuracy on four public datasets from other groups without retraining, weighted by capture group (mean and range of three seeds). Bottle gourd: Hasan 2024 and BG-8 (downy mildew and healthy leaf); hyacinth bean: EWU 2024 and Sirajganj 2025 (healthy and yellow mosaic), raw and with the plant placed on white. Vertical marks give gourd accuracy when the crop is known. (<b>b</b>) Classes predicted for the external gourd photos (all models and seeds). (<b>c,d</b>) Accuracy after fine-tuning on k labelled BG-8 photos per class, on unseen BG-8 groups and on the Hasan set; crosses are the control that repeats the same steps on our data only. Error bars: SD over three draws.',
-    'Fig14': '<b>Figure 14. Web app.</b> Screenshots of the finished app (English version; Bangla is the default). (<b>a</b>) The user takes or chooses a photo and may name the crop. (<b>b</b>) Result for one of our test photos: the class, plant part and the three most likely classes. (<b>c</b>) The same result with the slider moved to show the LayerCAM map; as in Fig. 12, the maps of MobileNetV3-L are diffuse and also light up background, so the app presents them as a hint. (<b>d</b>) Warning for a photo of another group (Hasan 2024, labelled downy mildew): the closest class is wrong, but its probability is below 0.68. (<b>e</b>) Processing steps. Measurements are in Table 8.',
+    'Fig14': '<b>Figure 14. Web app.</b> Screenshots of the finished app (English version; Bangla is the default). (<b>a</b>) The user takes or chooses a photo and may name the crop. (<b>b</b>) Result for one of our test photos: one class with its crop and plant part. The slider uncovers the LayerCAM map, here over the left half; as in Fig. 12, the maps of MobileNetV3-L are diffuse and also light up background, so the app presents them as a hint. (<b>c</b>) Symptoms, remedy and prevention for the class, with their sources. (<b>d</b>) Warning for a photo of another group (Hasan 2024, labelled downy mildew): the closest class is wrong, but its probability is below the limit of that class. (<b>e</b>) Processing steps. Measurements are in Table 8.',
 }
 
 
@@ -552,9 +552,11 @@ TLEG = {
        "each). All values in %.",
     7: "<b>Table 7. Public benchmark: iBean (common bean), the same ten models and training recipe.</b> Official split as "
        "published, and a grouped split after removing near-duplicates; mean ± SD of three seeds.",
-    8: "<b>Table 8. Measurements of the web app.</b> Test computer: Intel Xeon 2.10 GHz, 4 cores, Chromium 159, one thread, no GPU; "
-       "times on phones were not measured. Times per photo are median (95th percentile). Model cost in the notebook is in "
-       "Supplementary Table S21.",
+    8: "<b>Table 8. Measurements of the web app.</b> Xiaomi Redmi Note 11: Android 13; iPhone 14 Plus: iOS 26.5.2; "
+       "Windows PC: 4 cores, 8 GB memory. These three ran the speed test of the app in Chrome 159, 50 runs each (on the iPhone, Chrome "
+       "uses the WebKit engine of Safari). Test computer: Intel Xeon 2.10 GHz, "
+       "4 cores, Chromium 159, 100 runs. One thread, no GPU. Times per photo are median (95th percentile). –: measured on the test "
+       "computer only. Model cost in the notebook is in Supplementary Table S21.",
 }
 
 

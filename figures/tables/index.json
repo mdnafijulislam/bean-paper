@@ -80,7 +80,7 @@
  {
   "id": "T14",
   "title": "Web app measurements",
-  "note": "Test computer: 4 cores, Intel Xeon Processor @ 2.10GHz, Chromium 159.0.8154.112, one thread, no GPU.",
+  "note": "Test computer: 4 cores, Intel Xeon Processor @ 2.10GHz, Chromium 159.0.8154.112, 100 runs. Xiaomi Redmi Note 11, Android 13 (8 cores, 4 GB), iPhone 14 Plus, iOS 26.5.2 and PC (4 cores, 8 GB): Chrome 159, 50 runs each. One thread, no GPU. Times per photo: median (95th percentile).",
   "file": "T14.csv"
  },
  {

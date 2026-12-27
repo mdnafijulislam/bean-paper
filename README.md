@@ -15,6 +15,7 @@ Dataset: Mendeley Data, doi:10.17632/w63d7xnrj5.1 (10 class folders, 4,155 image
 | `src/beanpaper/plot_style.py` | One figure style for the paper (Springer widths, Okabe-Ito colours, PDF + 600 dpi PNG) |
 | `notebooks/01_data_audit.ipynb` | Kaggle notebook that runs the audit (built by `tools/build_audit_notebook.py`) |
 | `notebooks/03_image_quality.ipynb` | Kaggle notebook (CPU, ~10 min): noise, blur and exposure of every image, per class and source (built by `tools/build_quality_notebook.py`; code in `src/beanpaper/quality.py`) |
+| `notebooks/14_app_model.ipynb` | Kaggle notebook (GPU T4 x2): a separate model for the web app, trained on our photos plus three outside sets; the fourth outside set stays locked for the final score (built by `tools/build_appmodel_notebook.py`; code in `src/beanpaper/appmodel.py`). The ten models of the paper do not change |
 | `tools/` | Notebook builders |
 
 ## Step 1: data audit on Kaggle

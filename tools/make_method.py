@@ -443,8 +443,7 @@ def fig_webapp():
     """Screens of the finished app, saved in FIG_PHOTOS/webapp by "webapp_tools/check_app.py screens" of the app repository."""
     d = Diagram("Fig14_webapp", 1044, 622)
     C = STAGE["app"]
-    app = json.loads((R / "webapp" / "accuracy.json").read_text())
-    screens = [("a", "Take or choose a photo", "upload"), ("b", "Result", "result"), ("c", "Explanation", "map"), ("d", "Warning", "warning")]
+    screens = [("a", "Take or choose a photo", "upload"), ("b", "Result and map", "result"), ("c", "Advice", "advice"), ("d", "Warning", "warning")]
     pw, sw, sh = 214, 194, 373                                   # phone; screen in the ratio 390:750 of the screenshots
     for k, (l, t, f) in enumerate(screens):
         x = 4 + k * 274
@@ -461,9 +460,9 @@ def fig_webapp():
     a = node(d, 10, y, 116, h, two("Photo", "camera or gallery"), C, g)
     b = node(d, 152, y, 176, h, two("Preprocessing", "upright, resize,<br>centre crop to 224 px"), C, g)
     c = node(d, 354, y, 176, h, two("MobileNetV3-L", "10 class probabilities<br>and LayerCAM map"), C, g, f=0.25)
-    q = d.cell(556, y - 14, 180, h + 28, f"Highest probability<br>below {app['threshold']:.2f}?", g, base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0",
+    q = d.cell(556, y - 14, 180, h + 28, "Top probability<br>below the limit<br>of the class?", g, base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0",
                strokeColor=C, strokeWidth=1.5, fontSize=12.5)
-    no = node(d, 806, 28, 220, 42, two("Result", "three classes and map"), STAGE["eval"], g, f=0.18)
+    no = node(d, 806, 28, 220, 42, two("Result", "class, map and advice"), STAGE["eval"], g, f=0.18)
     yes = node(d, 806, 78, 220, 42, two("Warning", "\u201cNot sure\u201d and what to do"), "#C0392B", g, f=0.12)
     d.edge(a, b, parent=g); d.edge(b, c, parent=g); d.edge(c, q, parent=g)
     for n, t in ((no, "no"), (yes, "yes")):
