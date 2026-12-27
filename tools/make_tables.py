@@ -241,17 +241,17 @@ def t_supp():
 
 def t_webapp():
     """Values come from the result files of the app repository (webapp_tools/results), copied to data/results/webapp, and from
-    the app's own speed test on an author's phone and PC (speed_devices.json)."""
+    the app's own speed test on two phones and an author's PC (speed_devices.json)."""
     acc, sc, sp, off, dev = (json.loads((R / "webapp" / f"{k}.json").read_text()) for k in ("accuracy", "scope", "speed", "offline", "speed_devices"))
     share = lambda k, n: f"{k}/{n} ({100 * k / n:.1f}%)"  # noqa: E731
-    every = lambda name, how, v: [name, how, v, v, v]  # noqa: E731
-    comp = lambda name, how, v: [name, how, "–", "–", v]  # noqa: E731
-    ms = lambda name, how, k: [name, how, *(f"{d[k]['median']:.0f} ({d[k]['p95']:.0f})" for d in (dev["phone"], dev["pc"], sp))]  # noqa: E731
+    every = lambda name, how, v: [name, how, v, v, v, v]  # noqa: E731
+    comp = lambda name, how, v: [name, how, "–", "–", "–", v]  # noqa: E731
+    ms = lambda name, how, k: [name, how, *(f"{d[k]['median']:.0f} ({d[k]['p95']:.0f})" for d in (dev["android"], dev["iphone"], dev["pc"], sp))]  # noqa: E731
     th = f"highest probability below {acc['threshold']:.2f}"
     rows = [
         every("Model file (MB)", "ONNX file with the LayerCAM step", f"{sp['model_file_MB']:.1f}"),
         every("First download (MB)", "all files of the app, compressed", f"{sp['all_files_gzip_MB']:.1f}"),
-        ["Model start (s)", "after the download", *(f"{t / 1000:.1f}" for t in (dev["phone"]["startMs"], dev["pc"]["startMs"], sp["model_start_ms_first_visit"]))],
+        ["Model start (s)", "after the download", *(f"{t / 1000:.1f}" for t in (dev["android"]["startMs"], dev["iphone"]["startMs"], dev["pc"]["startMs"], sp["model_start_ms_first_visit"]))],
         ms("Whole check of one photo (ms)", f"repeated runs on one {sp['photo'].replace('x', '×')} photo", "total"),
         ms("Opening the photo (ms)", "part of the whole check: JPEG decoding", "decode"),
         ms("Preprocessing (ms)", "part of the whole check: resize and centre crop", "prepare"),
@@ -265,9 +265,9 @@ def t_webapp():
         comp("Warning on other photos", f"200 COCO val2017 photos, {th}", share(sc["warned"], sc["photos"])),
         comp("Works without internet", "second visit with the server switched off", "yes" if off["works_without_network"] else "no"),
     ]
-    put("T14", "Web app measurements", pd.DataFrame(rows, columns=["Measurement", "How it was measured", "Android phone", "Windows PC", "Test computer"]),
-        f"Test computer: {sp['cores']} cores, {sp['cpu'].replace('(R)', '')}, {sp['browser']}, {sp['runs']} runs. {dev['phone']['device']} (8 cores, 4 GB) and PC "
-        f"(4 cores, 8 GB): Chrome 159, {dev['phone']['runs']} runs each. One thread, no GPU. Times per photo: median (95th percentile).")
+    put("T14", "Web app measurements", pd.DataFrame(rows, columns=["Measurement", "How it was measured", "Redmi Note 11", "iPhone 14 Plus", "Windows PC", "Test computer"]),
+        f"Test computer: {sp['cores']} cores, {sp['cpu'].replace('(R)', '')}, {sp['browser']}, {sp['runs']} runs. {dev['android']['device']} (8 cores, 4 GB), {dev['iphone']['device']} and PC "
+        f"(4 cores, 8 GB): Chrome 159, {dev['android']['runs']} runs each. One thread, no GPU. Times per photo: median (95th percentile).")
 
 
 def main():

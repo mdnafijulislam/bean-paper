@@ -1,6 +1,6 @@
 {
  "note": "Text shown by the app's own speed test (About page), run by an author on 27 December 2026; browser-reported core count and memory",
- "phone": {
+ "android": {
   "device": "Xiaomi Redmi Note 11, Android 13",
   "browser": "Chrome 159",
   "cores": 8,
@@ -22,6 +22,30 @@
   "model": {
    "median": 200,
    "p95": 237
+  }
+ },
+ "iphone": {
+  "device": "iPhone 14 Plus, iOS 26.5.2",
+  "browser": "Chrome 159 (WebKit engine)",
+  "cores_reported": 4,
+  "memoryGB": null,
+  "runs": 50,
+  "startMs": 362,
+  "total": {
+   "median": 206,
+   "p95": 237
+  },
+  "decode": {
+   "median": 85,
+   "p95": 110
+  },
+  "prepare": {
+   "median": 96,
+   "p95": 105
+  },
+  "model": {
+   "median": 24,
+   "p95": 27
   }
  },
  "pc": {

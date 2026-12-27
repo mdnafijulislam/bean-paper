@@ -1,16 +1,16 @@
-Measurement,How it was measured,Android phone,Windows PC,Test computer
-Model file (MB),ONNX file with the LayerCAM step,9.6,9.6,9.6
-First download (MB),"all files of the app, compressed",14.2,14.2,14.2
-Model start (s),after the download,2.6,0.9,0.4
-Whole check of one photo (ms),repeated runs on one 3000 × 4000 JPEG photo,1283 (1373),773 (841),471 (680)
-Opening the photo (ms),part of the whole check: JPEG decoding,276 (310),216 (259),127 (142)
-Preprocessing (ms),part of the whole check: resize and centre crop,791 (808),479 (550),298 (479)
-Model and map (ms),part of the whole check: MobileNetV3-L with LayerCAM,200 (237),67 (87),38 (64)
-Extra time for the map (ms),"model with and without LayerCAM, difference of medians",–,–,2.4
-"App ready, later visit (s)",page opened from the browser cache,–,–,0.75
-Peak memory (MB),"browser process that shows the app, after one photo",–,–,553
-Correct class,590 test photos sent through the app,–,–,588/590 (99.7%)
-Same class as in the notebook,"590 test photos, saved test predictions",–,–,590/590 (100.0%)
-Warning on test photos,"590 test photos, highest probability below 0.68",–,–,25/590 (4.2%)
-Warning on other photos,"200 COCO val2017 photos, highest probability below 0.68",–,–,193/200 (96.5%)
-Works without internet,second visit with the server switched off,–,–,yes
+Measurement,How it was measured,Redmi Note 11,iPhone 14 Plus,Windows PC,Test computer
+Model file (MB),ONNX file with the LayerCAM step,9.6,9.6,9.6,9.6
+First download (MB),"all files of the app, compressed",14.2,14.2,14.2,14.2
+Model start (s),after the download,2.6,0.4,0.9,0.4
+Whole check of one photo (ms),repeated runs on one 3000 × 4000 JPEG photo,1283 (1373),206 (237),773 (841),471 (680)
+Opening the photo (ms),part of the whole check: JPEG decoding,276 (310),85 (110),216 (259),127 (142)
+Preprocessing (ms),part of the whole check: resize and centre crop,791 (808),96 (105),479 (550),298 (479)
+Model and map (ms),part of the whole check: MobileNetV3-L with LayerCAM,200 (237),24 (27),67 (87),38 (64)
+Extra time for the map (ms),"model with and without LayerCAM, difference of medians",–,–,–,2.4
+"App ready, later visit (s)",page opened from the browser cache,–,–,–,0.75
+Peak memory (MB),"browser process that shows the app, after one photo",–,–,–,553
+Correct class,590 test photos sent through the app,–,–,–,588/590 (99.7%)
+Same class as in the notebook,"590 test photos, saved test predictions",–,–,–,590/590 (100.0%)
+Warning on test photos,"590 test photos, highest probability below 0.68",–,–,–,25/590 (4.2%)
+Warning on other photos,"200 COCO val2017 photos, highest probability below 0.68",–,–,–,193/200 (96.5%)
+Works without internet,second visit with the server switched off,–,–,–,yes
