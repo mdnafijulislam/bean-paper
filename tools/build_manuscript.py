@@ -48,15 +48,20 @@ TEXT_W, MAX_H = 17.0, 20.5
 RED = RGBColor(0xB0, 0x2A, 0x1E)
 
 CITE = {"Seethapathy et al. 2025": "seethapathy2025", "Alahi et al. 2025": "alahi2025", "Kumar et al. 2026": "kumar2026",
-        "Elfatimi et al. 2022": "elfatimi2022", "Girmaw and Muluneh 2024": "girmaw2024", "Katumba et al. 2024": "katumba2024",
-        "Gomez et al. 2024": "gomez2024", "Karthik et al. 2025": "karthik2025", "Wang et al. 2025": "wang2025",
-        "Anirudh et al. 2026": "anirudh2026", "Hasan et al. 2026": "hasan2026", "Rahaman et al. 2026": "rahaman2026",
-        "Rhee and Akinyemi 2026": "rhee2026", "Rony et al. 2021": "rony2021", "Preotee et al. 2024": "preotee2024",
-        "Nuhash et al. 2025": "nuhash2025", "Khan et al. 2025": "khan2025", "Shivaraj et al. 2026": "shivaraj2026",
-        "Noyan 2022": "noyan2022", "Geirhos et al. 2020": "geirhos2020", "Gerz et al. 2026": "gerz2026",
-        "Kapoor and Narayanan 2023": "kapoor2023", "Mohanty et al. 2016": "mohanty2016", "Nguyen et al. 2026": "nguyen2026",
-        "Dietterich 1998": "dietterich1998", "Xiang et al. 2026": "xiang2026", "Guo et al. 2017": "guo2017",
-        "Adebayo et al. 2018": "adebayo2018"}
+        "Abed et al. 2021": "abed2021", "Elfatimi et al. 2022": "elfatimi2022", "Girmaw and Muluneh 2024": "girmaw2024",
+        "Katumba et al. 2024": "katumba2024", "Gomez et al. 2024": "gomez2024", "Karthik et al. 2025": "karthik2025",
+        "Ince et al. 2025": "ince2025", "Tamim et al. 2025": "tamim2025", "Wang et al. 2025": "wang2025",
+        "Anirudh et al. 2026": "anirudh2026", "Hasan et al. 2026": "hasan2026", "Hsieh and Shieh 2026": "hsieh2026",
+        "Liu et al. 2026": "zdam2026", "Potharaju et al. 2026": "potharaju2026", "Rahaman et al. 2026": "rahaman2026",
+        "Rhee and Akinyemi 2026": "rhee2026", "Satape et al. 2026": "satape2026", "Nuhash et al. 2025": "nuhash2025",
+        "Kumar K. and Balaji 2026": "agroxai2026", "Shivaraj et al. 2026": "shivaraj2026", "Artika and Al Maki 2025": "artika2025",
+        "Joshi et al. 2025": "joshi2025", "Raufer et al. 2025": "raufer2025", "Bhuria et al. 2026": "bhuria2026",
+        "Fenu and Malloci 2022": "fenu2022", "Ahmad et al. 2023": "ahmad2023", "Salman et al. 2025": "salman2025",
+        "Mahapatra et al. 2026": "mahapatra2026", "Shrivastava et al. 2026": "shrivastava2026", "Ergün et al. 2026": "ergun2026",
+        "Mohanty S. S. et al. 2026": "soymohanty2026", "Noyan 2022": "noyan2022", "Geirhos et al. 2020": "geirhos2020",
+        "Gerz et al. 2026": "gerz2026", "Kapoor and Narayanan 2023": "kapoor2023", "Mohanty et al. 2016": "mohanty2016",
+        "Nguyen et al. 2026": "nguyen2026", "Dietterich 1998": "dietterich1998", "Xiang et al. 2026": "xiang2026",
+        "Guo et al. 2017": "guo2017", "Adebayo et al. 2018": "adebayo2018"}
 
 
 def cite(text: str) -> str:
@@ -78,7 +83,7 @@ def pipe(df: pd.DataFrame, widths: list[int], align: str) -> str:
 def tables() -> dict[int, str]:
     t3, t2 = model_tables()
     lit = lit_tables.lit_table().map(cite)
-    gap = lit_tables.gap_table().map(cite)
+    gap, transfer = lit_tables.gap_table().map(cite), lit_tables.transfer_table().map(cite)
     t3 = t3.fillna("").rename(columns={t3.columns[-1]: "Objects"})
     t3["Class"] = t3["Class"].str.replace("_", " ").str.replace("Bean Bacterial", "Bean bacterial")
     t3["Source"] = t3["Source"].str.replace("Mojumdar et al. (PNG)", "public").str.replace("Authors (phone JPG)", "own")
@@ -98,10 +103,11 @@ def tables() -> dict[int, str]:
                        "Grouped split, accuracy": w[("Accuracy (%)", "grouped")].values,
                        "Grouped split, macro-F1": w[("Macro-F1 (%)", "grouped")].map("{:.2f}".format).values})
     t8 = pd.read_csv(FT / "T14.csv")
-    return {1: pipe(lit, [15, 17, 17, 16, 14, 14, 10, 9], "l" * 8), 2: pipe(gap, [12, 23, 24, 23, 26], "l" * 5),
-            3: pipe(t3, [22, 13, 9, 20, 7, 7, 6, 6, 9], "llll" + "c" * 5), 4: pipe(t4, [18, 14, 10, 8, 7, 10, 9, 14], "l" + "c" * 7),
-            5: pipe(t5, [22, 22, 10, 10, 10, 12], "ll" + "c" * 4), 6: pipe(t6, [18, 10, 12, 10, 10, 10, 10, 12], "l" + "c" * 7),
-            7: pipe(t7, [20, 20, 20, 20, 20], "l" + "c" * 4), 8: pipe(t8, [24, 32, 13, 12, 12, 17], "ll" + "c" * 4)}
+    return {1: pipe(lit, [15, 17, 17, 16, 14, 14, 10, 9], "l" * 8), 2: pipe(transfer, [15, 12, 20, 12, 18, 21, 10], "l" * 7),
+            3: pipe(gap, [12, 23, 24, 23, 26], "l" * 5), 4: pipe(t3, [22, 13, 9, 20, 7, 7, 6, 6, 9], "llll" + "c" * 5),
+            5: pipe(t4, [18, 14, 10, 8, 7, 10, 9, 14], "l" + "c" * 7), 6: pipe(t5, [22, 22, 10, 10, 10, 12], "ll" + "c" * 4),
+            7: pipe(t6, [18, 10, 12, 10, 10, 10, 10, 12], "l" + "c" * 7), 8: pipe(t7, [20, 20, 20, 20, 20], "l" + "c" * 4),
+            9: pipe(t8, [24, 32, 13, 12, 12, 17], "ll" + "c" * 4)}
 
 
 def fig_file(k: int) -> Path:
@@ -194,7 +200,7 @@ def _border(cell, **edges):
 def _page_number(section):
     p = section.footer.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for typ, txt in (("begin", None), (None, "PAGE"), ("end", None)):
-        r = p.add_run(); r.font.size = Pt(9)
+        r = p.add_run(); r.font.size = Pt(10)
         if typ:
             e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), typ)
         else:
@@ -213,17 +219,17 @@ def layout(path: Path):
         sh.width, sh.height = int(sh.width * k), int(sh.height * k)
     st = {x.name: x for x in d.styles}                               # pandoc's 'Heading 1' is not found by python-docx's alias
     for n in ("Normal", "Body Text", "First Paragraph", "Compact"):
-        _font(st[n], 11); _para(st[n], after=6, line=1.4)
+        _font(st[n], 12); _para(st[n], after=6, line=1.2)
     _font(st["Heading 1"], 17, bold=True); _para(st["Heading 1"], after=8, line=1.05)
     _font(st["Heading 2"], 14, bold=True); _para(st["Heading 2"], before=12, after=4, keep=True)
-    _font(st["Heading 3"], 11.5, bold=True); _para(st["Heading 3"], before=8, after=3, keep=True)
-    _font(st["Figure"], 10); _para(st["Figure"], before=6, after=3, line=1.0, keep=True, align=WD_ALIGN_PARAGRAPH.CENTER)
-    _font(st["Legend"], 9); _para(st["Legend"], after=12, line=1.05)
-    _font(st["TableTitle"], 9); _para(st["TableTitle"], before=8, after=3, line=1.05, keep=True)
-    _font(st["Bibliography"], 9.5); _para(st["Bibliography"], after=2, line=1.05)
+    _font(st["Heading 3"], 12, bold=True); _para(st["Heading 3"], before=8, after=3, keep=True)
+    _font(st["Figure"], 12); _para(st["Figure"], before=6, after=3, line=1.0, keep=True, align=WD_ALIGN_PARAGRAPH.CENTER)
+    _font(st["Legend"], 10); _para(st["Legend"], after=12, line=1.05)
+    _font(st["TableTitle"], 10); _para(st["TableTitle"], before=8, after=3, line=1.05, keep=True)
+    _font(st["Bibliography"], 10); _para(st["Bibliography"], after=2, line=1.05)
     st["Placeholder"].font.color.rgb = RED
     st["Hyperlink"].font.color.rgb = RGBColor(0, 0, 0)
-    small = {1: 6.8, 2: 7.2, 5: 7.5}
+    small = {1: 8, 2: 8, 3: 8, 4: 8.5, 6: 8.5}                    # wide tables; the others use 9 pt
     for k, t in enumerate(d.tables, start=1):
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         pr = t._tbl.tblPr
@@ -244,11 +250,11 @@ def layout(path: Path):
                     _border(c, bottom=10)
                 for p in c.paragraphs:
                     f = p.paragraph_format
-                    f.space_before, f.space_after = Pt(1), Pt(1 if k != 5 else 0.4)
+                    f.space_before, f.space_after = Pt(1), Pt(1 if k != 6 else 0.4)
                     f.line_spacing_rule = WD_LINE_SPACING.SINGLE
-                    f.keep_with_next = i < n - 1 and k not in (1, 2)
+                    f.keep_with_next = i < n - 1 and k not in (1, 2, 3)
                     for r in p.runs:
-                        r.font.size = Pt(small.get(k, 8))
+                        r.font.size = Pt(small.get(k, 9))
                         if i == 0:
                             r.font.bold = True
         nxt = t._tbl.getnext()
@@ -296,20 +302,20 @@ def supplement(out: Path):
     leg = dict(line.split(": ", 1) for line in (P / "supplement_legends.md").read_text().splitlines() if line.strip())
     title = (P / "manuscript.md").read_text().splitlines()[0].lstrip("# ")
     esc = lambda s: re.sub(r"\(([a-f])\)", r"(<b>\1</b>)", s.replace("&", "&amp;").replace("<", "&lt;"))  # noqa: E731
-    css = """@page{size:A4;margin:16mm 16mm 18mm}body{font-family:'Times New Roman','Liberation Serif',serif;font-size:10pt;color:#000}
+    css = """@page{size:A4;margin:16mm 16mm 18mm}body{font-family:'Times New Roman','Liberation Serif',serif;font-size:11pt;color:#000}
 h1{font-size:16pt;margin:0 0 8pt}h2{font-size:13pt;margin:0 0 8pt}.pb{page-break-before:always}
-.fig{page-break-inside:avoid;margin:0 0 18pt}.fig img{max-width:176mm;max-height:215mm;display:block;margin:auto}
-.leg{font-size:9pt;line-height:1.3;margin:4pt 0;page-break-after:avoid}.keep{page-break-inside:avoid}.tab{margin:0 0 18pt}thead{display:table-header-group}tr{page-break-inside:avoid}
-table{border-collapse:collapse;font-size:7.4pt;width:100%;margin-bottom:4pt}
+.fig{display:inline-block;width:100%;page-break-inside:avoid;break-inside:avoid;margin:0 0 18pt}.fig img{max-width:176mm;max-height:215mm;display:block;margin:auto}
+.leg{font-size:10pt;line-height:1.3;margin:4pt 0;page-break-after:avoid}.keep{page-break-inside:avoid}.tab{margin:0 0 18pt}thead{display:table-header-group}tr{page-break-inside:avoid}
+table{border-collapse:collapse;font-size:8pt;width:100%;margin-bottom:4pt}
 th{border-top:1.1pt solid #000;border-bottom:0.6pt solid #000;padding:2pt 3pt;text-align:left}td{padding:1.4pt 3pt}
-tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:8pt}.blk{font-size:8pt;margin:4pt 0 1pt}.ph{color:#b02a1e}"""
+tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:9pt}.blk{font-size:9pt;margin:4pt 0 1pt}.ph{color:#b02a1e}"""
     parts = [f"<h1>Supplementary Information</h1><p><b>{title}</b></p>"
              "<p class=ph>[TO CONFIRM: author list, affiliations and corresponding author, as in the main text]</p>"
-             "<p>This file contains Supplementary Figures S1–S27 and Supplementary Tables S1–S26. "
+             f"<p>This file contains Supplementary Figures S1–S{len(S.FIGS)} and Supplementary Tables S1–S{len(S.TABLES)}. "
              "Class abbreviations: " + ", ".join(f"{S.ABBR[c]}, {S.CLS[c][0].lower() + S.CLS[c][1:]}" for c in S.CLASSES) + ".</p>"]
     tmp = out / "_si"; tmp.mkdir(exist_ok=True)
     for i, stem, *_ in S.FIGS:
-        f = S.F / f"{stem}.png"
+        f = PHOTO / "FigS27_models.png" if stem == "figS_models" else S.F / f"{stem}.png"
         f = f if f.exists() else SI_IMG / f"Fig{i}.jpg"
         im = Image.open(f).convert("RGB"); im.thumbnail((2200, 2600)); g = tmp / f"{i}.jpg"; im.save(g, quality=90)
         head, _, rest = esc(leg[i]).partition(". ")

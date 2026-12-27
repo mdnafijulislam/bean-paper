@@ -43,7 +43,7 @@ def disp(c: str) -> str:
 
 
 def panel(ax, letter, title=""):
-    ax.set_title(f"$\\bf{{{letter}}}$   {title}", loc="left", fontsize=7)
+    ax.set_title(f"$\\bf{{{letter}}}$   {title}", loc="left", fontsize=plt.rcParams["axes.titlesize"])
 
 
 # --------------------------------------------------------------------------- data
@@ -375,18 +375,18 @@ def fig_xai():
 # --------------------------------------------------------------------------- Supplement: iBean
 def fig_ibean():
     r = pd.read_csv(R / "benchmark" / "benchmark_runs.csv")
-    fig, ax = plt.subplots(figsize=(S.SINGLE_COL, 2.6))
+    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 3.4))
     y = np.arange(len(ORDER))[::-1]
     for sch, col, dy in [("official", BLUE, 0.12), ("grouped", ORANGE, -0.12)]:
         q = r[r.scheme == sch]
         for yi, m in zip(y, ORDER):
             v = q[q.model == m].test_accuracy * (100 if q.test_accuracy.max() <= 1 else 1)
-            ax.plot(v, [yi + dy] * len(v), "o", color=col, ms=2.5, alpha=0.7, mec="none")
-            ax.plot(v.mean(), yi + dy, "|", color=col, ms=6, mew=1.3)
+            ax.plot(v, [yi + dy] * len(v), "o", color=col, ms=4, alpha=0.7, mec="none")
+            ax.plot(v.mean(), yi + dy, "|", color=col, ms=9, mew=1.6)
         ax.plot([], [], "o", color=col, ms=3, label=f"{sch.capitalize()} split")
     ax.set_yticks(y, LABELS)
     ax.set_xlabel("iBean test accuracy (%)")
-    ax.legend(frameon=False, fontsize=6, loc="lower left")
+    ax.legend(frameon=False, fontsize=9, loc="lower left")
     fig.tight_layout()
     S.save(fig, OUT / "figS_ibean")
     plt.close(fig)
