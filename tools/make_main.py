@@ -170,7 +170,7 @@ def fig_compare():
 
     fig = plt.figure(figsize=(S.DOUBLE_COL, 5.0))
     gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.08], width_ratios=[1, 1.15], hspace=0.62, wspace=0.42,
-                          left=0.12, right=0.97, top=0.91, bottom=0.08)
+                          left=0.12, right=0.97, top=0.91, bottom=0.125)
     y = np.arange(len(ORDER))[::-1]
     # a: test accuracy
     ax = fig.add_subplot(gs[0, 0]); clean(ax)
@@ -191,14 +191,14 @@ def fig_compare():
     for m in ORDER:
         ax.scatter(comp.loc[m, "cpu_ms_mean"], ci.loc[m, "point"] * 100, s=12 + comp.loc[m, "params_M"] * 1.6,
                    color=MCOL[m], alpha=0.8, edgecolor="white", lw=1.0, zorder=3)
-    off = {"vgg16": (4, 3), "resnet50v2": (5, -7), "efficientnet_b0": (-28, -9), "efficientnetv2_b0": (4, 4),
-           "mobilenetv2": (-30, 2), "mobilenetv3_large": (3, -10), "convnext_tiny": (5, -4), "swin_tiny": (5, 2),
+    off = {"vgg16": (-32, 5), "resnet50v2": (5, -7), "efficientnet_b0": (-28, -9), "efficientnetv2_b0": (4, 4),
+           "mobilenetv2": (4, -9), "mobilenetv3_large": (3, -10), "convnext_tiny": (5, -4), "swin_tiny": (5, 2),
            "dinov2_small": (5, -6), "custom_cnn": (-20, 6)}
     for m in ORDER:
         ax.annotate(NAME[m], (comp.loc[m, "cpu_ms_mean"], ci.loc[m, "point"] * 100), xytext=off[m],
                     textcoords="offset points", fontsize=5.5, color=TCOL[m])
     ax.set_xscale("log"); ax.set_xlabel("CPU latency (ms / image, log)"); ax.set_ylabel("Test accuracy (%)")
-    ax.set_ylim(99.45, 100.08)
+    ax.set_ylim(99.3, 100.1)
     ax.xaxis.set_major_locator(mpl.ticker.FixedLocator([30, 100, 300])); ax.xaxis.set_minor_locator(mpl.ticker.NullLocator())
     ax.xaxis.set_major_formatter(mpl.ticker.FixedFormatter(["30", "100", "300"]))
     ax.text(0.98, 0.04, "bubble area ~ parameters", transform=ax.transAxes, ha="right", fontsize=5, color=MUTED)
@@ -235,10 +235,10 @@ def fig_compare():
     cb.set_label("F1 (%)", fontsize=5.5)
     ax.text(2, 10.75, "hyacinth bean", ha="center", fontsize=5.8, color=CTXT["Bacterial_Pathogen"], style="italic")
     ax.text(7, 10.75, "bottle gourd", ha="center", fontsize=5.8, color=CTXT["Gourd_Blossom_Rot"], style="italic")
-    lab(ax, "d", "", x=-0.02, y=1.06)
-    ax.text(0.03, 1.06, "Per-class F1, every model (mean of 3 seeds)", transform=ax.transAxes, fontsize=6.8, va="bottom")
-    fig.text(0.5, 0.005, "   ".join(f"{ABBR[c]} {SHORT[c].lower()} ({PLANT_PART[c].lower()})" for c in CLASSES),
-             ha="center", fontsize=5, color=MUTED)
+    lab(ax, "d", "Per-class F1, every model (mean of 3 seeds)")
+    for k, (crop, cs) in enumerate([("Hyacinth bean", CLASSES[:5]), ("Bottle gourd", CLASSES[5:])]):
+        fig.text(0.5, 0.03 - 0.022 * k, crop + ":  " + "   ".join(f"{ABBR[c]} {SHORT[c].lower()} ({PLANT_PART[c].lower()})" for c in cs),
+                 ha="center", fontsize=5.6, color=CTXT[cs[0]])
     fam_legend(fig, 1.0)
     S.save(fig, OUT / "Fig4"); plt.close(fig)
 
@@ -282,7 +282,7 @@ def fig_shortcuts():
         ax.plot([f, o], [yi, yi], color="#cccccc", lw=1.4)
         ax.plot(o, yi, "o", ms=3.6, color=CLS_COL[c], mec="white", mew=0.4)
         ax.plot(f, yi, "o", ms=3.6, mfc="white", mec=CLS_COL[c], mew=0.9)
-    ax.axvline(10, color=MUTED, lw=1.0, ls=":"); ax.text(11, 4.75, "chance", fontsize=5, color=MUTED, va="center")
+    ax.axvline(10, color=MUTED, lw=1.0, ls=":"); ax.text(12, -0.32, "chance (10%)", fontsize=5, color=MUTED, va="center")
     ax.set_yticks(yy, [SHORT[c] for c in CLASSES], fontsize=5.5)
     for t, c in zip(ax.get_yticklabels(), CLASSES):
         t.set_color(CTXT[c])
@@ -304,14 +304,14 @@ def fig_shortcuts():
             r = g[g.training == tr].iloc[0]
             ax.plot(list(xs.values()), [val(r[k]) for k in xs], ls=ls, marker=mk, ms=2.8, lw=1.0, color=MCOL[m],
                     mfc=MCOL[m] if tr == "original" else "white")
-    ax.set_xticks(range(3), ["original", "plant on\nwhite", "background\nonly"], fontsize=5.3); ax.set_ylabel("Test accuracy (%)")
+    ax.set_xticks(range(3), ["original", "plant on\nwhite", "background\nonly"], fontsize=5.3); ax.set_xlim(-0.25, 2.3); ax.set_ylabel("Test accuracy (%)")
     ax.legend(handles=[Line2D([], [], color="#555", marker="o", ms=2.8, label="trained on original"),
                        Line2D([], [], color="#555", ls="--", marker="s", mfc="white", ms=2.8, label="trained background-free")],
-              frameon=False, fontsize=5.2, loc="upper center", bbox_to_anchor=(0.5, -0.3))
+              frameon=False, fontsize=5.2, loc="upper center", bbox_to_anchor=(0.4, -0.2))
     lab(ax, "c", "Background-free retraining")
     # d-i corruption curves
     bot = gs[1].subgridspec(1, 6, wspace=0.12)
-    fams = [("noise", [0, 5, 10, 20, 40], "Gaussian noise σ"), ("blur", [0, 1, 2, 4, 8], "Blur σ (px)"),
+    fams = [("noise", [0, 5, 10, 20, 40], "Gaussian noise σ"), ("blur", [0, 1, 2, 4, 8], "Blur radius (px)"),
             ("jpeg", [100, 50, 20, 10], "JPEG quality"), ("bright_down", [1, 0.8, 0.6, 0.4], "Darker ×"),
             ("bright_up", [1, 1.2, 1.4, 1.6], "Brighter ×"), ("contrast", [1, 0.8, 0.6, 0.4], "Contrast ×")]
     for k, (f, lv, xl) in enumerate(fams):
@@ -329,7 +329,10 @@ def fig_shortcuts():
         else:
             ax.set_ylabel("Test accuracy (%)")
         if k == 0:
-            lab(ax, "d", "Image corruptions (bold: Custom CNN, DINOv2, MobileNetV3-L)", x=0.0, y=1.05)
+            lab(ax, "d", "Image corruptions", x=0.0, y=1.05)
+    fig.legend(handles=[Line2D([], [], color=MCOL[m], marker="o", ms=2.2, lw=1.2, label=NAME[m]) for m in ("dinov2_small", "mobilenetv3_large", "custom_cnn")]
+               + [Line2D([], [], color="#999999", lw=0.7, label="other models (family colour)")],
+               ncol=4, frameon=False, fontsize=5.8, loc="lower right", bbox_to_anchor=(0.985, gs[1].get_position(fig).y1 - 0.004))
     S.save(fig, OUT / "Fig11"); plt.close(fig)
 
 
@@ -342,8 +345,8 @@ def fig_xai():
     src_models = ["custom_cnn", "mobilenetv2", "vgg16", "resnet50v2", "efficientnet_b0", "mobilenetv3_large",
                   "efficientnetv2_b0", "convnext_tiny", "swin_tiny", "dinov2_small"]
     pick = ["Bean_Halo_Blight", "Bean_Yellow_Mosaic", "Bacterial_Pathogen", "Gourd_Downy_Mildew", "Gourd_Gray_Mold", "Gourd_Blossom_Rot"]
-    fig = plt.figure(figsize=(S.DOUBLE_COL, 5.6))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.55, 1], hspace=0.28, left=0.1, right=0.98, top=0.92, bottom=0.08)
+    fig = plt.figure(figsize=(S.DOUBLE_COL, 5.75))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.95, 1], hspace=0.17, left=0.11, right=0.985, top=0.925, bottom=0.095)
     g = gs[0].subgridspec(len(pick), 11, wspace=0.03, hspace=0.05)
     for i, c in enumerate(pick):
         r0, r1 = rows[CLASSES.index(c)]
@@ -362,7 +365,7 @@ def fig_xai():
                 s.set_visible(False)
         if i == 0:
             fig.axes[-11].set_title("Photo", fontsize=5.4, pad=2)
-    fig.text(0.015, 0.975, "a", fontsize=8.5, fontweight="bold"); fig.text(0.035, 0.975, "LayerCAM maps of all 10 models (6 of 10 classes; all classes in the supplement)", fontsize=6.8)
+    fig.text(0.015, 0.965, "a", fontsize=9, fontweight="bold", color=INK); fig.text(0.035, 0.965, "LayerCAM maps of all 10 models (6 of 10 classes; all classes in the supplement)", fontsize=7.2, fontweight="semibold", color=INK)
     e = pd.read_csv(R / "gradcam" / "energy_ratio.csv"); f = pd.read_csv(R / "gradcam" / "faithfulness_deletion.csv")
     for d in (e, f):
         d["m"] = d.Model.map({v: k for k, v in NAME.items()})
@@ -377,7 +380,7 @@ def fig_xai():
         for (mt, ml, mk), dy, col in zip(meth, (0.22, 0, -0.22), ("#0072B2", "#009E73", "#8E44AD")):
             ax.scatter(d[fmt.format(mt)], y + dy, marker=mk, s=10, color=col, label=ml, lw=0, zorder=3)
         if letter == "b":
-            ax.axvline(1, color=MUTED, lw=1.0, ls=":"); ax.text(1.02, 9.6, "= plant area", fontsize=5, color=MUTED)
+            ax.axvline(1, color=MUTED, lw=1.0, ls=":"); ax.text(1.012, -0.55, "no preference\nfor the plant", fontsize=5, color=MUTED, va="bottom")
         else:
             ax.scatter(d["deletion_random"], y, marker="|", s=40, color=INK, lw=1, label="random map", zorder=3)
         model_ticks(ax, y) if k == 0 else ax.set_yticks(y, [])
@@ -391,8 +394,8 @@ def fig_external():
     g = pd.read_csv(R / "external" / "external_runs.csv"); g["condition"] = "raw"
     b = pd.read_csv(R / "external_bean" / "external_runs.csv")
     d = pd.concat([g, b], ignore_index=True); d = d[d.training == "original"]
-    fig = plt.figure(figsize=(S.DOUBLE_COL, 4.9))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.15, 1], hspace=0.6, left=0.1, right=0.98, top=0.92, bottom=0.09)
+    fig = plt.figure(figsize=(S.DOUBLE_COL, 4.5))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.1, 1], hspace=0.5, left=0.115, right=0.98, top=0.9, bottom=0.17)
     sets = [("hasan2024", "raw", "Hasan 2024", "gourd"), ("bg8", "raw", "BG-8", "gourd"),
             ("ewu2024", "raw", "EWU 2024", "bean"), ("ewu2024", "plant_on_white", "EWU, on white", "bean"),
             ("sirajganj2025", "raw", "Sirajganj 2025", "bean"), ("sirajganj2025", "plant_on_white", "Sirajganj, on white", "bean")]
@@ -413,11 +416,10 @@ def fig_external():
             model_ticks(ax, y)
         else:
             ax.set_yticks(y, [])
-        if k in (0, 2):
-            ax.set_xlabel("Accuracy (%)")
-    fig.text(0.19, 0.955, "bottle gourd, 2 classes scored", ha="center", fontsize=6, color=CTXT["Gourd_Blossom_Rot"], style="italic")
-    fig.text(0.68, 0.955, "hyacinth bean, 2 classes scored", ha="center", fontsize=6, color=CTXT["Bacterial_Pathogen"], style="italic")
-    fig.text(0.015, 0.955, "a", fontsize=8.5, fontweight="bold")
+        ax.set_xlabel("Accuracy (%)")
+    fig.text(0.255, 0.955, "bottle gourd, 2 classes scored", ha="center", fontsize=6, color=CTXT["Gourd_Blossom_Rot"], style="italic")
+    fig.text(0.695, 0.955, "hyacinth bean, 2 classes scored", ha="center", fontsize=6, color=CTXT["Bacterial_Pathogen"], style="italic")
+    fig.text(0.015, 0.955, "a", fontsize=9, fontweight="bold", color=INK)
     bot = gs[1].subgridspec(1, 3, width_ratios=[1.35, 1, 1], wspace=0.55)
     # b where predictions go (gourd)
     ax = fig.add_subplot(bot[0]); clean(ax, "x")
@@ -433,13 +435,13 @@ def fig_external():
         ax.text(101, yi, f"{r[r.label]:.0f}%", va="center", fontsize=5, color=INK)
     ax.set_yticks(yy, w.row); ax.set_xlim(0, 100); ax.set_xlabel("Share of predictions (%)")
     ax.legend(handles=[Patch(color=CLS_COL[c], label=ABBR[c]) for c in CLASSES], ncol=5, frameon=False, fontsize=4.8,
-              loc="upper center", bbox_to_anchor=(0.5, -0.32), handlelength=0.8, columnspacing=0.6)
-    lab(ax, "b", "Where external gourd photos go (right: % correct)")
+              loc="upper center", bbox_to_anchor=(0.45, -0.27), handlelength=0.8, columnspacing=0.6)
+    lab(ax, "b", "Predicted class (right: % correct)")
     # c,d few-shot
     r = pd.read_csv(R / "adapt" / "adapt_runs.csv")
     models = ["convnext_tiny", "swin_tiny", "mobilenetv3_large"]
-    for k, (srcset, col, title) in enumerate([("bg8", "query_accuracy_group_weighted", "Adapt on BG-8 → unseen BG-8"),
-                                              ("bg8", "other_source_accuracy_group_weighted", "Adapt on BG-8 → Hasan")]):
+    for k, (srcset, col, title) in enumerate([("bg8", "query_accuracy_group_weighted", "BG-8 → unseen BG-8"),
+                                              ("bg8", "other_source_accuracy_group_weighted", "BG-8 → Hasan 2024")]):
         ax = fig.add_subplot(bot[1 + k]); clean(ax, "y")
         for m in models:
             q = r[(r.model == m) & (r.scored_source == srcset)]

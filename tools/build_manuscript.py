@@ -1,6 +1,11 @@
 """Manuscript as Word and PDF: MANUSCRIPT_DIR (manuscript.md, legends.md, references.json, CSL) + figures + tables.
 
-    python tools/build_manuscript.py OUTDIR [--supplement]   # manuscript.docx, manuscript.pdf, supplementary_information.pdf
+    python tools/build_manuscript.py OUTDIR [--supplement] [--methods-last]
+    # manuscript.docx, manuscript.pdf, supplementary_information.pdf
+
+Section order: Introduction, Methods, Results, Discussion; --methods-last gives the order that Scientific Reports
+recommends (Methods after the Discussion). ``{{FIG2|methods-first}}`` places a figure or table only in that order, so
+numbers follow the first citation in both; references are numbered by pandoc.
 
 Text, legends and references are edited in MANUSCRIPT_DIR and stay out of this public repository until the paper is
 published; every table is read from the committed result files. Figures come
@@ -38,7 +43,7 @@ PHOTO = Path(os.environ.get("FIG_PHOTO_DIR", "/mnt/project-files/figures/drawio"
 PHOTO_FIGS = {1: "Fig1_workflow.png", 2: "Fig2_dataset_split.png", 3: "Fig3_preprocessing_augmentation.png",
               14: "Fig14_webapp.png"}
 SI_IMG = Path(os.environ.get("SI_IMAGE_DIR", "/mnt/project-files/figures/supplement_images"))   # photo panels, not versioned
-FIG_WIDTH_CM = {8: 11.0}
+FIG_WIDTH_CM = {8: 16.0}
 TEXT_W, MAX_H = 17.0, 20.5
 RED = RGBColor(0xB0, 0x2A, 0x1E)
 
@@ -106,9 +111,34 @@ def fig_file(k: int) -> Path:
     return f
 
 
-def markdown(tmp: Path) -> str:
+def section_order(text: str, methods_last: bool) -> str:
+    """Put the Methods section after the Introduction or after the Discussion and keep the matching figure markers."""
+    parts = re.split(r"(?m)^(?=## )", text)
+    name = lambda p: re.match(r"## ([\w ]+?)(?: \{|\n)", p).group(1)  # noqa: E731
+    head, secs = parts[0], {name(p): p for p in parts[1:]}
+    methods = secs.pop("Methods")
+    after = "Discussion" if methods_last else "Introduction"
+    text = head + "".join(p + (methods if k == after else "") for k, p in secs.items())
+    keep, drop = ("last", "first") if methods_last else ("first", "last")
+    return re.sub(r"\{\{\w+\|methods-" + drop + r"\}\}\n*", "", text).replace(f"|methods-{keep}}}}}", "}}")
+
+
+def check_order(text: str):
+    """Figures and tables must be numbered in the order in which the text cites them first, and be placed in that order."""
+    for kind, word in (("FIG", "Figs?"), ("TAB", "Tables?")):
+        placed = [int(n) for n in re.findall(r"\{\{" + kind + r"(\d+)\}\}", text)]
+        body = re.sub(r"\{\{\w+\}\}", "", text)
+        cited = [int(n) for m in re.finditer(rf"(?<!Supplementary ){word}\.? (\d+)[a-f,]*(?: and (\d+))?", body)
+                 for n in m.groups() if n]
+        first = list(dict.fromkeys(cited))
+        if placed != sorted(placed) or first != sorted(first) or set(placed) != set(first):
+            raise ValueError(f"{word}: placed {placed}, first cited {first}")
+
+
+def markdown(tmp: Path, methods_last: bool = False) -> str:
     leg = dict(line.split(": ", 1) for line in (P / "legends.md").read_text().splitlines() if line.strip())
-    text = (P / "manuscript.md").read_text()
+    text = section_order((P / "manuscript.md").read_text(), methods_last)
+    check_order(text)
     tabs = tables()
     for k in range(1, 15):
         im = Image.open(fig_file(k)); im = im.convert("RGB")
@@ -178,12 +208,15 @@ def layout(path: Path):
     s.page_width, s.page_height = Cm(21), Cm(29.7)
     s.left_margin = s.right_margin = Cm(2); s.top_margin = s.bottom_margin = Cm(2)
     _page_number(s)
+    for sh in d.inline_shapes:                                       # pandoc limits images to the text width of its own template
+        k = min(Cm(TEXT_W) / sh.width, Cm(MAX_H) / sh.height) if sh.width > Cm(14) else 1
+        sh.width, sh.height = int(sh.width * k), int(sh.height * k)
     st = {x.name: x for x in d.styles}                               # pandoc's 'Heading 1' is not found by python-docx's alias
     for n in ("Normal", "Body Text", "First Paragraph", "Compact"):
-        _font(st[n], 12); _para(st[n], after=6, line=1.5)
+        _font(st[n], 11); _para(st[n], after=6, line=1.4)
     _font(st["Heading 1"], 17, bold=True); _para(st["Heading 1"], after=8, line=1.05)
     _font(st["Heading 2"], 14, bold=True); _para(st["Heading 2"], before=12, after=4, keep=True)
-    _font(st["Heading 3"], 12, bold=True); _para(st["Heading 3"], before=8, after=3, keep=True)
+    _font(st["Heading 3"], 11.5, bold=True); _para(st["Heading 3"], before=8, after=3, keep=True)
     _font(st["Figure"], 10); _para(st["Figure"], before=6, after=3, line=1.0, keep=True, align=WD_ALIGN_PARAGRAPH.CENTER)
     _font(st["Legend"], 9); _para(st["Legend"], after=12, line=1.05)
     _font(st["TableTitle"], 9); _para(st["TableTitle"], before=8, after=3, line=1.05, keep=True)
@@ -298,11 +331,11 @@ tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:8pt}.blk{f
     print("wrote", pdf)
 
 
-def main(out: Path):
+def main(out: Path, methods_last: bool = False):
     out.mkdir(parents=True, exist_ok=True)
     docx = out / "manuscript.docx"
     with tempfile.TemporaryDirectory() as td:
-        src = Path(td) / "m.md"; src.write_text(markdown(Path(td)))
+        src = Path(td) / "m.md"; src.write_text(markdown(Path(td), methods_last))
         subprocess.run(["pandoc", str(src), "-f", "markdown+pipe_tables", "-t", "docx", "--citeproc", "--bibliography",
                         str(P / "references.json"), "--csl", str(P / "nature-brackets.csl"), "-o", str(docx)], check=True)
         layout(docx)
@@ -312,6 +345,6 @@ def main(out: Path):
 
 
 if __name__ == "__main__":
-    out = Path(sys.argv[1]); main(out)
+    out = Path(sys.argv[1]); main(out, "--methods-last" in sys.argv)
     if "--supplement" in sys.argv:
         supplement(out)

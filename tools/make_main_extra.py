@@ -35,8 +35,8 @@ def _title(ax, m):
 
 def curves(col, out):
     """col = 'acc' or 'loss': train and validation per epoch, all models, 3 seeds (seed 42 bold)."""
-    fig, axs = plt.subplots(2, 5, figsize=(S.DOUBLE_COL, 3.9), sharey=True,
-                            gridspec_kw={"hspace": 0.62, "wspace": 0.12, "left": 0.07, "right": 0.99, "top": 0.88, "bottom": 0.12})
+    fig, axs = plt.subplots(2, 5, figsize=(S.DOUBLE_COL, 3.5), sharey=True,
+                            gridspec_kw={"hspace": 0.5, "wspace": 0.12, "left": 0.07, "right": 0.99, "top": 0.87, "bottom": 0.12})
     mul = 100 if col == "acc" else 1
     for ax, m in zip(axs.flat, ORDER):
         clean(ax, "y")
@@ -66,14 +66,15 @@ def curves(col, out):
 def finetune(out):
     ft = pd.read_csv(R / "table_before_after_finetune.csv").set_index("model")
     ms = [m for m in ORDER if m in ft.index]
-    fig, ax = plt.subplots(figsize=(S.SINGLE_COL * 1.25, 2.6))
-    fig.subplots_adjust(left=0.3, right=0.97, top=0.86, bottom=0.18); clean(ax)
+    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 2.1))
+    fig.subplots_adjust(left=0.15, right=0.96, top=0.88, bottom=0.2); clean(ax)
     y = np.arange(len(ms))[::-1]
     for yi, m in zip(y, ms):
         a0, a1 = ft.loc[m, "stage1_macro_f1_mean"] * 100, ft.loc[m, "final_macro_f1_mean"] * 100
         ax.annotate("", xy=(a1, yi), xytext=(a0, yi), arrowprops=dict(arrowstyle="-|>", color=MCOL[m], lw=1.2, mutation_scale=7))
         ax.plot(a0, yi, "o", ms=4, mfc="white", mec=MCOL[m], mew=1.0)
-        ax.text(a0 - 0.5, yi, f"+{a1 - a0:.1f}", ha="right", va="center", fontsize=5.4, color=MUTED)
+        ax.text(a0 - 0.35, yi, f"+{a1 - a0:.1f} points", ha="right", va="center", fontsize=6, color=TCOL[m],
+                bbox=dict(fc="white", ec="none", pad=0.8), zorder=3)
     model_ticks(ax, y, ms); ax.set_xlabel("Test macro-F1 (%), mean of 3 seeds"); ax.set_xlim(78, 101)
     ax.legend(handles=[Line2D([], [], marker="o", ls="", mfc="white", mec="#555", ms=4, label="stage 1: backbone frozen"),
                        Line2D([], [], marker=">", ls="", color="#555", ms=4, label="stage 2: all layers fine-tuned")],
@@ -127,8 +128,8 @@ def _cm(ax, cm, fs=4.6, ticks=True):
 
 
 def confusions(out):
-    fig, axs = plt.subplots(3, 4, figsize=(S.DOUBLE_COL, 6.6),
-                            gridspec_kw={"hspace": 0.32, "wspace": 0.1, "left": 0.06, "right": 0.995, "top": 0.96, "bottom": 0.06})
+    fig, axs = plt.subplots(3, 4, figsize=(S.DOUBLE_COL, 5.95),
+                            gridspec_kw={"hspace": 0.2, "wspace": 0.08, "left": 0.05, "right": 0.995, "top": 0.965, "bottom": 0.055})
     for k, ax in enumerate(axs.flat):
         if k >= len(ORDER):
             ax.axis("off"); continue
