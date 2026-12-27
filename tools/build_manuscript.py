@@ -92,7 +92,7 @@ def tables() -> dict[int, str]:
                        "Official split, macro-F1": w[("Macro-F1 (%)", "official")].map("{:.2f}".format).values,
                        "Grouped split, accuracy": w[("Accuracy (%)", "grouped")].values,
                        "Grouped split, macro-F1": w[("Macro-F1 (%)", "grouped")].map("{:.2f}".format).values})
-    t8 = pd.read_csv(FT / "T14.csv"); t8["Value"] = "[[to be measured]]"
+    t8 = pd.read_csv(FT / "T14.csv")
     return {1: pipe(lit, [15, 17, 17, 16, 14, 14, 10, 9], "l" * 8), 2: pipe(gap, [12, 23, 24, 23, 26], "l" * 5),
             3: pipe(t3, [22, 13, 9, 20, 7, 7, 6, 6, 9], "llll" + "c" * 5), 4: pipe(t4, [18, 14, 10, 8, 7, 10, 9, 14], "l" + "c" * 7),
             5: pipe(t5, [22, 22, 10, 10, 10, 12], "ll" + "c" * 4), 6: pipe(t6, [18, 10, 12, 10, 10, 10, 10, 12], "l" + "c" * 7),

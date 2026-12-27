@@ -79,8 +79,8 @@
  },
  {
   "id": "T14",
-  "title": "Web app measurements (PLACEHOLDER: proposed list, values measured on the finished app)",
-  "note": "Separate from Table 5, which is the model cost in the notebook. Hardware and network will be stated with the numbers.",
+  "title": "Web app measurements",
+  "note": "Test computer: 4 cores, Intel Xeon Processor @ 2.10GHz, Chromium 159.0.8154.112, one thread, no GPU.",
   "file": "T14.csv"
  },
  {
