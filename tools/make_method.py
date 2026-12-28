@@ -161,7 +161,6 @@ def split_n(man):
 def fig_overview():
     man = pd.read_csv(A / "split_manifest.csv")
     rep = json.loads((A / "audit_report.json").read_text())
-    comp = pd.read_csv(R / "table_compute.csv").set_index("model")
     strict = len(json.loads((R / "leakfree" / "dino_strict_test_ids.json").read_text()))
     tr, va, te = split_n(man); lf = int(man.leak_free_test.sum())
     d = Diagram("Fig1_workflow", 1044, 1254)
@@ -259,8 +258,7 @@ def fig_overview():
     hp = hb - 48
     phone = d.box(10, 45, 60, hp, "", fill="#2B2F36", stroke="#2B2F36", parent=P[4], arc=8)
     d.image(4, 8, 52, hp - 22, fit(sample("Bean_Halo_Blight"), 52 / (hp - 22)), phone, frame="none")
-    mm = comp.loc["mobilenetv3_large"]
-    txt(P[4], 78, 43, 324, [f"MobileNetV3-L, {mm.params_M:.1f} M parameters, {mm.cpu_ms_mean:.0f} ms/photo on CPU, class + map", "runs in the phone browser, also<br>without internet"])
+    txt(P[4], 78, 43, 324, ["ConvNeXt-T, trained again<br>with photos of other groups", "runs in the phone browser, also<br>without internet"])
 
     # ---- links between the panels
     d.edge(p1, p2, out=(1, 0.5), into=(0, 0.5), lw=3)
@@ -465,7 +463,7 @@ def fig_webapp():
     y, h = 80, 108
     a = node(d, 10, y, 118, h, two("Photo", "camera<br>or gallery"), C, g)
     b = node(d, 156, y, 162, h, two("Preprocessing", "upright, resize,<br>centre crop<br>to 224 px"), C, g)
-    c = node(d, 346, y, 178, h, two("MobileNetV3-L", "10 class<br>probabilities and<br>LayerCAM map"), C, g, f=0.25)
+    c = node(d, 346, y, 178, h, two("ConvNeXt-T", "10 class<br>probabilities and<br>LayerCAM map"), C, g, f=0.25)
     q = d.cell(550, 44, 238, 180, "Top<br>probability<br>below the limit<br>of the class?", g, base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0",
                strokeColor=C, strokeWidth=1.5)
     no = node(d, 846, 46, 180, 82, two("Result", "class, map<br>and advice"), STAGE["eval"], g, f=0.18)
