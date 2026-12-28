@@ -42,7 +42,7 @@ import torch
 from PIL import Image, ImageFilter
 from torchvision.transforms import v2 as T
 
-from .config import CLASSES
+from .config import CLASSES, CROP
 from .data import INTERP, eval_ops
 from .metrics import summary as metric_summary
 from .models import ZOO, build_model, data_config, set_backbone_trainable
