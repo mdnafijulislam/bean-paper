@@ -290,7 +290,10 @@ def t_webapp():
     every = lambda name, how, v: [name, how, v, v, v, v]  # noqa: E731
     comp = lambda name, how, v: [name, how, "–", "–", "–", v]  # noqa: E731
     ms = lambda name, how, k: [name, how, *(f"{d[k]['median']:.0f} ({d[k]['p95']:.0f})" for d in (dev["android"], dev["iphone"], dev["pc"], sp))]  # noqa: E731
-    th = "highest probability below the limit of the class"
+    assert acc["shown"] == acc["shown_correct"]
+    kinds = {k.split()[0]: v for k, v in sc.items()}
+    own, leaf, rest = kinds["bean"], kinds["single"], [kinds[k] for k in ("cassava", "wild", "everyday")]
+    n, ok = lambda k: k["photos"], lambda k: k.get("ok", 0)  # noqa: E731
     rows = [
         every("Model file (MB)", "ONNX file with the LayerCAM step", f"{sp['model_file_MB']:.1f}"),
         every("First download (MB)", "all files of the app, compressed", f"{sp['all_files_gzip_MB']:.1f}"),
@@ -304,8 +307,10 @@ def t_webapp():
         comp("Peak memory (MB)", "browser process that shows the app, after one photo", f"{sp['renderer_peak_memory_MB']:.0f}"),
         comp("Correct class", "590 test photos sent through the app", share(acc["app_correct"], acc["photos"])),
         comp("Same class as in the notebook", "590 test photos, saved test predictions", share(acc["same_class_as_notebook"], acc["photos"])),
-        comp("Warning on test photos", f"590 test photos, {th}", share(acc["warned"], acc["photos"])),
-        comp("Warning on other photos", f"200 COCO val2017 photos, {th}", share(sc["warned"], sc["photos"])),
+        comp("Class shown", "590 test photos; every class shown is right", share(acc["shown"], acc["photos"])),
+        comp("Class shown, other groups", "48 photos of the four external sets (three used in training)", share(ok(own), n(own))),
+        comp("Class shown, leaves of other plants", "238 single leaves on white (Flavia)", share(ok(leaf), n(leaf))),
+        comp("Class shown, other photos", f"{sum(map(n, rest))} photos: cassava, wild plants, everyday scenes", share(sum(map(ok, rest)), sum(map(n, rest)))),
         comp("Works without internet", "second visit with the server switched off", "yes" if off["works_without_network"] else "no"),
     ]
     put("T14", "Web app measurements", pd.DataFrame(rows, columns=["Measurement", "How it was measured", "Redmi Note 11", "iPhone 14 Plus", "Windows PC", "Test computer"]),

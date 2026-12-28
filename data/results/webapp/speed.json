@@ -1,36 +1,36 @@
 {
  "runs": 100,
  "photo": "3000 x 4000 JPEG",
- "startMs": 1012.5999999999767,
- "downloadOrCacheMs": 70.30000000004657,
+ "startMs": 753.5,
+ "downloadOrCacheMs": 61.60000000009313,
  "total": {
-  "median": 1150.75,
-  "p95": 1191.054999999999
+  "median": 821.8499999998603,
+  "p95": 1134.6800000001908
  },
  "decode": {
-  "median": 177.7499999999418,
-  "p95": 185.80499999995226
+  "median": 148.25,
+  "p95": 177.9099999998929
  },
  "prepare": {
-  "median": 308.1500000000233,
-  "p95": 320.4200000000419
+  "median": 223.49999999976717,
+  "p95": 368.5749999999999
  },
  "model": {
-  "median": 657.0500000000466,
-  "p95": 677.304999999929
+  "median": 441.70000000018626,
+  "p95": 704.2300000000046
  },
  "cores": 4,
  "memoryGB": 16,
  "browser": "Chromium 159.0.8154.112",
  "date": "2026-12-28",
- "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
- "model_ms_without_map": 680.1000000000931,
- "model_ms_with_map": 678.5499999999884,
- "model_start_ms_first_visit": 948.7999999999302,
- "ready_ms_later_visit": 1220.2000000000698,
- "renderer_peak_memory_MB": 740.49609375,
- "model_file_MB": 29.61796,
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "model_ms_without_map": 438.35000000009313,
+ "model_ms_with_map": 438.35000000009313,
+ "model_start_ms_first_visit": 674.2000000001863,
+ "ready_ms_later_visit": 956.1999999997206,
+ "renderer_peak_memory_MB": 726.265625,
+ "model_file_MB": 29.626468,
  "runtime_file_MB": 14.848852,
- "all_files_MB": 45.361492,
- "all_files_gzip_MB": 34.217539
+ "all_files_MB": 45.381872,
+ "all_files_gzip_MB": 34.230521
 }
