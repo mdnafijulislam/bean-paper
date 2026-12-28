@@ -2,7 +2,8 @@
 
 The method figures (Figs. 1-3, 14 and Fig. S27) are draw.io diagrams: ``Diagram`` writes an ordinary ``.drawio`` file in
 which every box, arrow, label and photo is a normal draw.io object, so the file can be opened and changed in draw.io.
-1 mm of the printed figure is 6 px, so a figure of 174 mm (Springer double column) is 1044 px wide and 13 px text is 6.1 pt.
+1 mm of the printed figure is 6 px, so a figure of 174 mm (Springer double column) is 1044 px wide. No text may be smaller than
+MIN_FONT (20 px, about 9 pt in print); ``save`` stops with an error if a label is.
 
 ``export`` draws the file with draw.io's viewer in headless Chromium and writes a vector PDF and a 600 dpi PNG. It needs the
 draw.io web app (folder with ``js/viewer-static.min.js``) in DRAWIO_WEBAPP. After a change by hand in draw.io, run
@@ -16,6 +17,7 @@ from __future__ import annotations
 import base64
 import io
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -25,6 +27,7 @@ import numpy as np
 from PIL import Image
 
 PX_PER_MM = 6
+MIN_FONT = 20
 FONT, INK, MUTED, LINE = "Arial", "#1F2933", "#5B6673", "#6B7785"
 
 
@@ -42,7 +45,7 @@ class Diagram:
 
     def cell(self, x, y, w, h, value="", parent=None, base="", **kw):
         i = self._id()
-        st = self._style({"html": 1, "fontFamily": FONT, "fontSize": 13, "fontColor": INK, **kw}, base)
+        st = self._style({"html": 1, "fontFamily": FONT, "fontSize": MIN_FONT, "fontColor": INK, **kw}, base)
         self.cells.append(f'<mxCell id="{i}" value={quoteattr(value)} style={quoteattr(st)} vertex="1" parent="{parent or 1}">'
                           f'<mxGeometry x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" as="geometry"/></mxCell>')
         return i
@@ -52,19 +55,19 @@ class Diagram:
                                                        "fillColor": fill, "strokeColor": stroke, "strokeWidth": 1.5,
                                                        "spacing": 2, **kw})
 
-    def text(self, x, y, w, h, value, parent=None, align="left", valign="middle", size=13, color=INK, bold=False, **kw):
+    def text(self, x, y, w, h, value, parent=None, align="left", valign="middle", size=MIN_FONT, color=INK, bold=False, **kw):
         return self.cell(x, y, w, h, value, parent, "text;", **{"whiteSpace": "wrap", "align": align, "verticalAlign": valign,
                                                                 "fontSize": size, "fontColor": color, "fontStyle": 1 if bold else None,
                                                                 "spacing": 0, "strokeColor": "none", "fillColor": "none", **kw})
 
-    def panel(self, x, y, w, h, title, color, num=None, size=15, head=34):
+    def panel(self, x, y, w, h, title, color, num=None, size=22, head=38):
         """Titled container; children take coordinates relative to it."""
         i = self.cell(x, y, w, h, title, None, "swimlane;", startSize=head, rounded=1, arcSize=10, absoluteArcSize=1,
                       fillColor=color, strokeColor=color, strokeWidth=2, swimlaneFillColor="#FFFFFF", swimlaneLine=0,
-                      fontColor="#FFFFFF", fontSize=size, fontStyle=1, collapsible=0, container=1, spacingLeft=24 if num else 0)
+                      fontColor="#FFFFFF", fontSize=size, fontStyle=1, collapsible=0, container=1, spacingLeft=30 if num else 0)
         if num:
-            self.cell(8, 6, 22, 22, str(num), i, "ellipse;", fillColor="#FFFFFF", strokeColor="none", fontColor=color,
-                      fontStyle=1, fontSize=14, spacing=0)
+            self.cell(8, 6, 26, 26, str(num), i, "ellipse;", fillColor="#FFFFFF", strokeColor="none", fontColor=color,
+                      fontStyle=1, spacing=0)
         return i
 
     def image(self, x, y, w, h, im, parent=None, frame="#C5CCD3", lw=1, px=3.0, quality=90, png=False):
@@ -88,7 +91,7 @@ class Diagram:
     def edge(self, a, b, value="", parent=None, color=LINE, lw=2, out=None, into=None, dashed=False, straight=False, pos=None, **kw):
         """Arrow between two cells; ``out`` / ``into`` are (x, y) connection points from 0 to 1, ``pos`` puts the label along the line (-1 to 1)."""
         st = {"html": 1, "rounded": 1, "endArrow": "block", "endFill": 1, "endSize": 5, "strokeColor": color, "strokeWidth": lw,
-              "fontFamily": FONT, "fontSize": 12, "fontColor": MUTED, "labelBackgroundColor": "#FFFFFF",
+              "fontFamily": FONT, "fontSize": MIN_FONT, "fontColor": MUTED, "labelBackgroundColor": "#FFFFFF",
               "edgeStyle": None if straight else "orthogonalEdgeStyle", "dashed": 1 if dashed else None}
         if out:
             st.update(exitX=out[0], exitY=out[1], exitDx=0, exitDy=0)
@@ -100,12 +103,15 @@ class Diagram:
 
     def label(self, letter, title, y, x=4):
         """Panel letter and title of a multi-part figure."""
-        self.text(x, y, 22, 24, letter, size=19, bold=True)
-        self.text(x + 24, y, self.w - x - 30, 24, title, size=16, bold=True)
+        self.text(x, y, 24, 30, letter, size=28, bold=True)
+        self.text(x + 28, y, self.w - x - 32, 30, title, size=23, bold=True)
 
     # ---- file
     def save(self, path) -> Path:
         path = Path(path)
+        small = [c for c in self.cells if any(float(v) < MIN_FONT for v in re.findall(r"font-?[sS]ize[=:](\d+(?:\.\d+)?)", c))]
+        if small:
+            raise ValueError(f"{path.name}: text below {MIN_FONT} px: {small[0][:200]}")
         path.write_text(f'<mxfile host="app.diagrams.net"><diagram id="{self.name}" name="{self.name}"><mxGraphModel dx="1200" dy="800" '
                         f'grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" '
                         f'pageWidth="{self.w}" pageHeight="{self.h}" background="#FFFFFF" math="0" shadow="0"><root><mxCell id="0"/>'
@@ -113,13 +119,13 @@ class Diagram:
         return path
 
 
-def two(head, sub, size=12, color=MUTED):
+def two(head, sub, size=MIN_FONT, color=MUTED):
     """Label with a bold first line and a smaller second line."""
     return f'<b>{head}</b><br><font style="font-size:{size}px" color="{color}">{sub}</font>'
 
 
-def bullets(lines, gap=3):
-    return "".join(f'<div style="padding-left:10px;text-indent:-10px;margin-bottom:{gap}px">•&nbsp;{t}</div>' for t in lines)
+def bullets(lines, gap=0):
+    return "".join(f'<div style="padding-left:12px;text-indent:-12px;margin-bottom:{gap}px">•&nbsp;{t}</div>' for t in lines)
 
 
 def export(*files, dpi=600):

@@ -121,13 +121,13 @@
  },
  {
   "id": "TS7",
-  "title": "Where external bottle-gourd predictions go (% of images, mean over models)",
+  "title": "Classes predicted for the external photographs (% of images, mean over the ten original models)",
   "note": "",
   "file": "TS7.csv"
  },
  {
   "id": "TS8",
-  "title": "External hyacinth bean: burst-gap sensitivity (mean over models)",
+  "title": "External hyacinth bean: burst-gap sensitivity (mean over the ten original models)",
   "note": "",
   "file": "TS8.csv"
  },
@@ -175,8 +175,8 @@
  },
  {
   "id": "TS16",
-  "title": "Phone-photo capture dates per class",
-  "note": "",
+  "title": "Phone and capture date of the own photos per class (camera tags of the original files)",
+  "note": "No camera tag: re-saved files; the phone was stated by the authors, the date is not known.",
   "file": "TS16.csv"
  },
  {
@@ -184,5 +184,29 @@
   "title": "Leak-free accuracy per class (%)",
   "note": "",
   "file": "TS17.csv"
+ },
+ {
+  "id": "TS18",
+  "title": "Calibration on the test set before and after temperature scaling",
+  "note": "",
+  "file": "TS18.csv"
+ },
+ {
+  "id": "TS19",
+  "title": "95% confidence intervals of test and external accuracy",
+  "note": "",
+  "file": "TS19.csv"
+ },
+ {
+  "id": "TS20",
+  "title": "Confidence on external photographs",
+  "note": "",
+  "file": "TS20.csv"
+ },
+ {
+  "id": "TS21",
+  "title": "Background and corruption tests on all, leak-free and strict test images",
+  "note": "",
+  "file": "TS21.csv"
  }
 ]

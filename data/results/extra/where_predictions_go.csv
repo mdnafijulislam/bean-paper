@@ -1,0 +1,13 @@
+set,condition,label,Bacterial_Pathogen,Bean_Halo_Blight,Bean_Healthy,Bean_No_Disease,Bean_Yellow_Mosaic,Gourd_Blossom_Rot,Gourd_Downy_Mildew,Gourd_Gray_Mold,Gourd_Healthy,Gourd_Healthy_Leaf
+bg8,raw,Gourd_Downy_Mildew,0.504,16.679,7.110,0.072,8.669,0.659,42.770,16.787,0.947,5.803
+bg8,raw,Gourd_Healthy_Leaf,0.000,6.027,36.980,0.041,0.299,0.122,0.027,2.925,0.245,53.333
+hasan2024,raw,Gourd_Downy_Mildew,0.034,40.478,1.667,0.005,13.158,5.980,5.429,32.310,0.302,0.638
+hasan2024,raw,Gourd_Healthy_Leaf,0.045,1.792,6.512,0.000,2.218,12.895,3.230,10.245,6.377,56.686
+ewu2024,plant_on_white,Bean_Healthy,0.024,4.335,82.320,7.241,0.641,0.873,0.037,0.049,2.778,1.703
+ewu2024,plant_on_white,Bean_Yellow_Mosaic,1.389,20.265,1.182,8.540,60.885,0.317,3.385,0.058,2.881,1.098
+ewu2024,raw,Bean_Healthy,0.006,1.348,72.902,0.194,0.747,15.282,0.328,1.554,6.648,0.990
+ewu2024,raw,Bean_Yellow_Mosaic,0.089,7.209,5.224,0.048,55.063,17.847,5.725,1.121,7.263,0.411
+sirajganj2025,plant_on_white,Bean_Healthy,0.000,10.400,88.278,0.122,0.100,0.211,0.078,0.211,0.389,0.211
+sirajganj2025,plant_on_white,Bean_Yellow_Mosaic,0.522,48.956,12.356,0.067,35.767,0.411,0.033,0.111,1.533,0.244
+sirajganj2025,raw,Bean_Healthy,0.000,6.111,93.678,0.000,0.022,0.000,0.000,0.089,0.100,0.000
+sirajganj2025,raw,Bean_Yellow_Mosaic,0.011,11.678,10.011,0.000,66.189,0.422,0.022,0.033,11.633,0.000

@@ -3,7 +3,7 @@
     python tools/make_main.py           # figures/main/Fig{1..14}.{pdf,png} and the table CSVs
     python tools/make_main.py --pdf OUT # also a review PDF with legends
 
-Figs. 1-3 and 14: make_method.py (draw.io files); Figs. 5-10: make_main_extra.py; Tables 1-2: lit_tables.py. Everything else is drawn here
+Figs. 1-3 and 14: make_method.py (draw.io files); Figs. 5-10: make_main_extra.py; Tables 1-3: lit_tables.py. Everything else is drawn here
 from committed results. Photo panels read the notebook 13 export (FIG_PHOTOS).
 """
 from __future__ import annotations
@@ -37,13 +37,15 @@ SEEDS = ["seed42", "seed123", "seed2025"]
 S.apply()
 mpl.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"],
                      "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.bf": "Liberation Sans:bold",
-                     "font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7, "xtick.labelsize": 6.5,
-                     "ytick.labelsize": 6.5, "legend.fontsize": 6.5, "axes.linewidth": 1.0, "xtick.major.width": 1.0,
+                     "font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9, "xtick.labelsize": 8.5,
+                     "ytick.labelsize": 8.5, "legend.fontsize": 8.5, "axes.linewidth": 1.0, "xtick.major.width": 1.0,
                      "ytick.major.width": 1.0, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
                      "axes.edgecolor": "#444444", "axes.labelcolor": "#222222", "xtick.color": "#444444",
                      "ytick.color": "#444444", "grid.color": "#ececec", "grid.linewidth": 1.0,
                      "lines.solid_capstyle": "round"})
-INK, MUTED, GRID = "#222222", "#777777", "#ececec"
+INK, MUTED, GRID = "#222222", "#666666", "#ececec"
+# Text sizes for a figure printed 17 cm wide: main labels about 9 pt, notes 8 pt, numbers inside dense cells 7-8 pt
+F_LAB, F_NOTE, F_CELL = 9, 8, 7.8
 
 # ---- palette ---------------------------------------------------------------------------------------------
 FAMILY = {"vgg16": "Classic CNN", "resnet50v2": "Classic CNN", "efficientnet_b0": "Efficient CNN",
@@ -80,9 +82,9 @@ PLACE = dict(fontsize=5.5, color="#B03A2E", style="italic")
 
 
 def lab(ax, letter, title="", x=-0.02, y=1.02):
-    ax.text(x, y, letter, transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom", ha="right", color=INK)
+    ax.text(x, y, letter, transform=ax.transAxes, fontsize=11, fontweight="bold", va="bottom", ha="right", color=INK)
     if title:
-        ax.text(x + 0.03, y, title, transform=ax.transAxes, fontsize=7.2, fontweight="semibold", va="bottom", ha="left", color=INK)
+        ax.text(x + 0.03, y, title, transform=ax.transAxes, fontsize=9.5, fontweight="semibold", va="bottom", ha="left", color=INK)
 
 
 def clean(ax, grid="x"):
@@ -102,7 +104,7 @@ def model_ticks(ax, y, ms=ORDER):
 def fam_legend(fig, y=1.0, x=0.5):
     h = [Patch(color=c, label=f) for f, c in FAM_COL.items()]
     fig.legend(handles=h, ncol=5, frameon=False, loc="upper center", bbox_to_anchor=(x, y), handlelength=1,
-               handleheight=0.8, columnspacing=1.2, fontsize=6)
+               handleheight=0.8, columnspacing=1.2, fontsize=F_LAB)
 
 
 def preds(m, s):
@@ -168,9 +170,9 @@ def fig_compare():
     lf = pd.read_csv(R / "leakfree" / "test_accuracy_by_model.csv").set_index("model")
     comp = pd.read_csv(R / "table_compute.csv").set_index("model")
 
-    fig = plt.figure(figsize=(S.DOUBLE_COL, 5.0))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.08], width_ratios=[1, 1.15], hspace=0.62, wspace=0.42,
-                          left=0.12, right=0.97, top=0.91, bottom=0.08)
+    fig = plt.figure(figsize=(S.DOUBLE_COL, 8.3))
+    gs = fig.add_gridspec(3, 2, height_ratios=[1.2, 0.95, 1.35], width_ratios=[1, 1], hspace=0.62, wspace=0.42,
+                          left=0.185, right=0.975, top=0.925, bottom=0.04)
     y = np.arange(len(ORDER))[::-1]
     # a: test accuracy
     ax = fig.add_subplot(gs[0, 0]); clean(ax)
@@ -184,24 +186,24 @@ def fig_compare():
     ax.legend(handles=[Line2D([], [], marker="o", color="#888", lw=2, alpha=0.6, ms=4, label="full test, 95% CI (n = 590)"),
                        Line2D([], [], marker="v", ls="", color=INK, ms=3, label="leak-free (n = 499)"),
                        Line2D([], [], marker="^", ls="", color=MUTED, ms=3, label="DINOv2-strict (n = 344)")],
-              frameon=False, loc="upper center", bbox_to_anchor=(0.4, -0.2), fontsize=5.4, ncol=2, columnspacing=0.8)
+              frameon=False, loc="upper center", bbox_to_anchor=(0.3, -0.19), fontsize=F_NOTE, ncol=1, labelspacing=0.25)
     lab(ax, "a", "Held-out test, 3 seeds")
     # c: accuracy vs latency
     ax = fig.add_subplot(gs[0, 1]); clean(ax, "both")
     for m in ORDER:
         ax.scatter(comp.loc[m, "cpu_ms_mean"], ci.loc[m, "point"] * 100, s=12 + comp.loc[m, "params_M"] * 1.6,
                    color=MCOL[m], alpha=0.8, edgecolor="white", lw=1.0, zorder=3)
-    off = {"vgg16": (4, 3), "resnet50v2": (5, -7), "efficientnet_b0": (-28, -9), "efficientnetv2_b0": (4, 4),
-           "mobilenetv2": (-30, 2), "mobilenetv3_large": (3, -10), "convnext_tiny": (5, -4), "swin_tiny": (5, 2),
-           "dinov2_small": (5, -6), "custom_cnn": (-20, 6)}
+    off = {"vgg16": (-38, -3), "resnet50v2": (6, -3), "efficientnet_b0": (6, -3), "efficientnetv2_b0": (-16, 9),
+           "mobilenetv2": (6, -4), "mobilenetv3_large": (-4, -14), "convnext_tiny": (8, -5), "swin_tiny": (8, 2),
+           "dinov2_small": (8, -8), "custom_cnn": (-18, 20)}
     for m in ORDER:
-        ax.annotate(NAME[m], (comp.loc[m, "cpu_ms_mean"], ci.loc[m, "point"] * 100), xytext=off[m],
-                    textcoords="offset points", fontsize=5.5, color=TCOL[m])
+        ax.annotate(NAME[m].replace(" ViT-S/14", ""), (comp.loc[m, "cpu_ms_mean"], ci.loc[m, "point"] * 100), xytext=off[m],
+                    textcoords="offset points", fontsize=F_NOTE, color=TCOL[m])
     ax.set_xscale("log"); ax.set_xlabel("CPU latency (ms / image, log)"); ax.set_ylabel("Test accuracy (%)")
-    ax.set_ylim(99.45, 100.08)
+    ax.set_ylim(99.25, 100.15); ax.set_xlim(18, 1100)
     ax.xaxis.set_major_locator(mpl.ticker.FixedLocator([30, 100, 300])); ax.xaxis.set_minor_locator(mpl.ticker.NullLocator())
     ax.xaxis.set_major_formatter(mpl.ticker.FixedFormatter(["30", "100", "300"]))
-    ax.text(0.98, 0.04, "bubble area ~ parameters", transform=ax.transAxes, ha="right", fontsize=5, color=MUTED)
+    ax.text(0.98, 0.04, "bubble area ~ parameters", transform=ax.transAxes, ha="right", fontsize=F_NOTE, color=MUTED)
     lab(ax, "b", "Accuracy vs cost")
     # e ROC (log FPR) all models
     ax = fig.add_subplot(gs[1, 0]); clean(ax, "both")
@@ -212,10 +214,10 @@ def fig_compare():
         ax.plot(np.maximum(f, 1e-5), tp, color=MCOL[m], lw=1.0, alpha=0.9)
     ax.set_xscale("log"); ax.set_xlim(1e-5, 1); ax.set_ylim(0.9, 1.003)
     ax.set_xlabel("False-positive rate (log)"); ax.set_ylabel("True-positive rate")
-    ax.text(0.6, 0.3, "micro-averaged, one-vs-rest\nall models: AUC ≥ 0.9999", transform=ax.transAxes, ha="center", fontsize=5.4, color=MUTED)
+    ax.text(0.97, 0.12, "micro-averaged, one-vs-rest\nall models: AUC ≥ 0.9999", transform=ax.transAxes, ha="right", fontsize=F_NOTE, color=MUTED)
     lab(ax, "c", "ROC, all 10 models")
     # f F1 heatmap
-    ax = fig.add_subplot(gs[1, 1])
+    ax = fig.add_subplot(gs[2, :])
     f1 = np.array([[np.mean([pd.read_csv(M / m / s / "per_class_test.csv").set_index("class").loc[c, "f1"] for s in SEEDS]) * 100
                     for c in CLASSES] for m in ORDER])
     cmap = LinearSegmentedColormap.from_list("f", ["#D55E00", "#F9C98B", "#ffffff", "#b9d9f2", "#0072B2"])
@@ -223,7 +225,7 @@ def fig_compare():
     for i in range(f1.shape[0]):
         for j in range(f1.shape[1]):
             v = f1[i, j]
-            ax.text(j, i, "100" if v > 99.995 else f"{v:.1f}", ha="center", va="center", fontsize=4.8,
+            ax.text(j, i, "100" if v > 99.995 else f"{v:.1f}", ha="center", va="center", fontsize=8.5,
                     color="white" if v > 99.6 else INK)
     ax.set_xticks(range(10), AB); ax.set_yticks(range(10), [NAME[m] for m in ORDER])
     for t, m in zip(ax.get_yticklabels(), ORDER):
@@ -231,14 +233,17 @@ def fig_compare():
     ax.axvline(4.5, color="white", lw=2); ax.tick_params(length=0); ax.grid(False)
     for s in ax.spines.values():
         s.set_visible(False)
-    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.01); cb.ax.tick_params(labelsize=5); cb.outline.set_visible(False)
-    cb.set_label("F1 (%)", fontsize=5.5)
-    ax.text(2, 10.75, "hyacinth bean", ha="center", fontsize=5.8, color=CTXT["Bacterial_Pathogen"], style="italic")
-    ax.text(7, 10.75, "bottle gourd", ha="center", fontsize=5.8, color=CTXT["Gourd_Blossom_Rot"], style="italic")
-    lab(ax, "d", "", x=-0.02, y=1.06)
-    ax.text(0.03, 1.06, "Per-class F1, every model (mean of 3 seeds)", transform=ax.transAxes, fontsize=6.8, va="bottom")
-    fig.text(0.5, 0.005, "   ".join(f"{ABBR[c]} {SHORT[c].lower()} ({PLANT_PART[c].lower()})" for c in CLASSES),
-             ha="center", fontsize=5, color=MUTED)
+    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.015); cb.ax.tick_params(labelsize=F_NOTE); cb.outline.set_visible(False)
+    cb.set_label("F1 (%)", fontsize=F_LAB)
+    ax.text(2, 11.0, "hyacinth bean", ha="center", fontsize=F_LAB, color=CTXT["Bacterial_Pathogen"], style="italic")
+    ax.text(7, 11.0, "bottle gourd", ha="center", fontsize=F_LAB, color=CTXT["Gourd_Blossom_Rot"], style="italic")
+    lab(ax, "d", "Per-class F1, every model (mean of 3 seeds)")
+    for k, (crop, cs) in enumerate([("Hyacinth bean", CLASSES[:5]), ("Bottle gourd", CLASSES[5:])]):
+        x0, y0 = 0.60, gs[1, 1].get_position(fig).y1 + 0.02 - 0.108 * k
+        fig.text(x0, y0, crop, va="top", fontsize=F_LAB, fontweight="semibold", color=CTXT[cs[0]])
+        fig.text(x0, y0 - 0.017, "\n".join(ABBR[c] for c in cs), va="top", fontsize=F_NOTE, linespacing=1.3, color=INK)
+        fig.text(x0 + 0.065, y0 - 0.017, "\n".join(f"{SHORT[c].lower()} ({PLANT_PART[c].lower()})" for c in cs), va="top",
+                 fontsize=F_NOTE, linespacing=1.3, color=INK)
     fam_legend(fig, 1.0)
     S.save(fig, OUT / "Fig4"); plt.close(fig)
 
@@ -248,9 +253,10 @@ def fig_shortcuts():
     st = pd.read_csv(R / "stress" / "stress_summary.csv"); nb = pd.read_csv(R / "nobg" / "stress_summary.csv")
     bpc = pd.read_csv(R / "stress" / "stress_background_per_class.csv")
     nbpc = pd.read_csv(R / "nobg" / "nobg_background_per_class.csv")
-    fig = plt.figure(figsize=(S.DOUBLE_COL, 4.7))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.35, 1], hspace=0.62, left=0.13, right=0.98, top=0.94, bottom=0.09)
-    top = gs[0].subgridspec(1, 3, width_ratios=[1.05, 1.0, 0.85], wspace=1.0)
+    fig = plt.figure(figsize=(S.DOUBLE_COL, 7.6))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.05, 1], hspace=0.56, left=0.245, right=0.975, top=0.955, bottom=0.115)
+    top = gs[0].subgridspec(1, 2, width_ratios=[1.12, 1.0], wspace=0.68)
+    low = gs[1].subgridspec(1, 2, width_ratios=[0.72, 1.9], wspace=0.3)
     # a heatmap
     ax = fig.add_subplot(top[0])
     var = ["original", "fg_white", "fg_grey", "border_only", "bg_only"]
@@ -263,9 +269,9 @@ def fig_shortcuts():
     ax.imshow(a, cmap=BLUES, vmin=0, vmax=100, aspect="auto")
     for i in range(a.shape[0]):
         for j in range(a.shape[1]):
-            ax.text(j, i, f"{a[i, j]:.0f}", ha="center", va="center", fontsize=5, color="white" if a[i, j] > 60 else INK)
-    ax.set_xticks(range(5), ["original", "plant on white", "plant on grey", "border only", "background only"], fontsize=5.3, rotation=35, ha="right")
-    ax.set_yticks(range(len(yl)), yl, fontsize=5.5)
+            ax.text(j, i, f"{a[i, j]:.0f}", ha="center", va="center", fontsize=8.5, color="white" if a[i, j] > 60 else INK)
+    ax.set_xticks(range(5), ["original", "plant on white", "plant on grey", "border only", "background only"], fontsize=8.5, rotation=35, ha="right", rotation_mode="anchor")
+    ax.set_yticks(range(len(yl)), yl)
     for t, c in zip(ax.get_yticklabels(), cols):
         t.set_color(c)
     ax.axhline(9.5, color="white", lw=2.5); ax.tick_params(length=0); ax.grid(False)
@@ -282,19 +288,19 @@ def fig_shortcuts():
         ax.plot([f, o], [yi, yi], color="#cccccc", lw=1.4)
         ax.plot(o, yi, "o", ms=3.6, color=CLS_COL[c], mec="white", mew=0.4)
         ax.plot(f, yi, "o", ms=3.6, mfc="white", mec=CLS_COL[c], mew=0.9)
-    ax.axvline(10, color=MUTED, lw=1.0, ls=":"); ax.text(11, 4.75, "chance", fontsize=5, color=MUTED, va="center")
-    ax.set_yticks(yy, [SHORT[c] for c in CLASSES], fontsize=5.5)
+    ax.axvline(10, color=MUTED, lw=1.0, ls=":"); ax.text(13, 9.45, "chance (10%)", fontsize=F_NOTE, color=MUTED, va="center")
+    ax.set_yticks(yy, [SHORT[c] for c in CLASSES]); ax.set_ylim(-0.6, 9.8)
     for t, c in zip(ax.get_yticklabels(), CLASSES):
         t.set_color(CTXT[c])
-    ax.set_xlabel("Accuracy from background only (%)"); ax.set_xlim(-2, 102)
+    ax.set_xlabel("Accuracy, background only (%)"); ax.set_xlim(-2, 102)
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color="#555", ms=3.6, label="original models (mean of 10)"),
                        Line2D([], [], marker="o", ls="", mfc="white", mec="#555", ms=3.6, label="background-free (mean of 3)")],
-              frameon=False, loc="upper center", bbox_to_anchor=(0.4, -0.2), fontsize=5.2, ncol=1)
-    ax.axhline(4.5, color="#bbbbbb", lw=1.0); ax.text(101, 7, "bean", fontsize=5, color=MUTED, rotation=90, va="center")
-    ax.text(101, 2, "gourd", fontsize=5, color=MUTED, rotation=90, va="center")
-    lab(ax, "b", "Background-only accuracy per class")
+              frameon=False, loc="upper center", bbox_to_anchor=(0.35, -0.19), fontsize=F_NOTE, ncol=1, labelspacing=0.25)
+    ax.axhline(4.5, color="#bbbbbb", lw=1.0); ax.text(101, 7, "bean", fontsize=F_NOTE, color=MUTED, rotation=90, va="center")
+    ax.text(101, 2, "gourd", fontsize=F_NOTE, color=MUTED, rotation=90, va="center")
+    lab(ax, "b", "Background only, per class", x=-0.02, y=1.03)
     # c original vs bg-free on raw photos
-    ax = fig.add_subplot(top[2]); clean(ax, "y")
+    ax = fig.add_axes([0.085, 0.215, 0.235, gs[1].get_position(fig).y1 - 0.215]); clean(ax, "y")
     o = pd.read_csv(R / "nobg" / "original_vs_nobg.csv")
     val = lambda s: float(s.split(" ")[0])  # noqa: E731
     xs = {"original": 0, "fg_white": 1, "bg_only": 2}
@@ -304,14 +310,14 @@ def fig_shortcuts():
             r = g[g.training == tr].iloc[0]
             ax.plot(list(xs.values()), [val(r[k]) for k in xs], ls=ls, marker=mk, ms=2.8, lw=1.0, color=MCOL[m],
                     mfc=MCOL[m] if tr == "original" else "white")
-    ax.set_xticks(range(3), ["original", "plant on\nwhite", "background\nonly"], fontsize=5.3); ax.set_ylabel("Test accuracy (%)")
+    ax.set_xticks(range(3), ["original", "plant on\nwhite", "backgr.\nonly"], fontsize=8.5); ax.set_xlim(-0.25, 2.3); ax.set_ylabel("Test accuracy (%)")
     ax.legend(handles=[Line2D([], [], color="#555", marker="o", ms=2.8, label="trained on original"),
                        Line2D([], [], color="#555", ls="--", marker="s", mfc="white", ms=2.8, label="trained background-free")],
-              frameon=False, fontsize=5.2, loc="upper center", bbox_to_anchor=(0.5, -0.3))
-    lab(ax, "c", "Background-free retraining")
+              frameon=False, fontsize=F_NOTE, loc="upper center", bbox_to_anchor=(0.4, -0.2), labelspacing=0.25)
+    lab(ax, "c", "Retraining on plants only", x=-0.1)
     # d-i corruption curves
-    bot = gs[1].subgridspec(1, 6, wspace=0.12)
-    fams = [("noise", [0, 5, 10, 20, 40], "Gaussian noise σ"), ("blur", [0, 1, 2, 4, 8], "Blur σ (px)"),
+    bot = low[1].subgridspec(2, 3, wspace=0.12, hspace=0.62)
+    fams = [("noise", [0, 5, 10, 20, 40], "Gaussian noise σ"), ("blur", [0, 1, 2, 4, 8], "Blur radius (px)"),
             ("jpeg", [100, 50, 20, 10], "JPEG quality"), ("bright_down", [1, 0.8, 0.6, 0.4], "Darker ×"),
             ("bright_up", [1, 1.2, 1.4, 1.6], "Brighter ×"), ("contrast", [1, 0.8, 0.6, 0.4], "Contrast ×")]
     for k, (f, lv, xl) in enumerate(fams):
@@ -322,18 +328,26 @@ def fig_shortcuts():
             hl = m in ("custom_cnn", "dinov2_small", "mobilenetv3_large")
             ax.plot(range(len(lv)), ys, color=MCOL[m], lw=1.1 if hl else 0.6, alpha=1 if hl else 0.45,
                     marker="o" if hl else None, ms=1.8)
-        ax.set_xticks(range(len(lv)), [f"{v:g}" for v in lv], fontsize=5.3); ax.set_xlabel(xl, fontsize=5.8)
+        ax.set_xticks(range(len(lv)), [f"{v:g}" for v in lv], fontsize=8.5); ax.set_xlabel(xl, fontsize=F_LAB, labelpad=1)
         ax.set_ylim(20, 102)
-        if k:
+        if k % 3:
             ax.set_yticklabels([])
         else:
             ax.set_ylabel("Test accuracy (%)")
         if k == 0:
-            lab(ax, "d", "Image corruptions (bold: Custom CNN, DINOv2, MobileNetV3-L)", x=0.0, y=1.05)
+            lab(ax, "d", "Image corruptions", x=0.0, y=1.05)
+    fig.legend(handles=[Line2D([], [], color=MCOL[m], marker="o", ms=2.2, lw=1.2, label=NAME[m]) for m in ("dinov2_small", "mobilenetv3_large", "custom_cnn")]
+               + [Line2D([], [], color="#999999", lw=0.7, label="other seven models")],
+               ncol=2, frameon=False, fontsize=F_NOTE, loc="lower center", bbox_to_anchor=(0.71, 0.0), labelspacing=0.25)
     S.save(fig, OUT / "Fig11"); plt.close(fig)
 
 
 # ============================================================================ Fig 6 explanations
+TWO = {"vgg16": "VGG16", "resnet50v2": "ResNet\n50V2", "efficientnet_b0": "EffNet\nB0", "efficientnetv2_b0": "EffNet\nV2-B0",
+       "mobilenetv2": "MobileNet\nV2", "mobilenetv3_large": "MobileNet\nV3-L", "convnext_tiny": "ConvNeXt\nT", "swin_tiny": "Swin-T",
+       "dinov2_small": "DINOv2", "custom_cnn": "Custom\nCNN"}
+
+
 def fig_xai():
     src = np.asarray(Image.open(R / "gradcam" / "fig_layercam_all_models.png").convert("RGB"))
     rows = [(191, 471), (494, 774), (797, 1077), (1100, 1380), (1403, 1683), (1706, 1986), (2009, 2289), (2312, 2592),
@@ -342,8 +356,8 @@ def fig_xai():
     src_models = ["custom_cnn", "mobilenetv2", "vgg16", "resnet50v2", "efficientnet_b0", "mobilenetv3_large",
                   "efficientnetv2_b0", "convnext_tiny", "swin_tiny", "dinov2_small"]
     pick = ["Bean_Halo_Blight", "Bean_Yellow_Mosaic", "Bacterial_Pathogen", "Gourd_Downy_Mildew", "Gourd_Gray_Mold", "Gourd_Blossom_Rot"]
-    fig = plt.figure(figsize=(S.DOUBLE_COL, 5.6))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.55, 1], hspace=0.28, left=0.1, right=0.98, top=0.92, bottom=0.08)
+    fig = plt.figure(figsize=(S.DOUBLE_COL, 7.5))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.62, 1], hspace=0.2, left=0.105, right=0.99, top=0.92, bottom=0.105)
     g = gs[0].subgridspec(len(pick), 11, wspace=0.03, hspace=0.05)
     for i, c in enumerate(pick):
         r0, r1 = rows[CLASSES.index(c)]
@@ -351,37 +365,39 @@ def fig_xai():
             ax = fig.add_subplot(g[i, j]); ax.set_xticks([]); ax.set_yticks([])
             if j == 0:
                 ax.imshow(src[r0:r1, cols[0][0]:cols[0][1]])
-                ax.set_ylabel(SHORT[c] + f"\n({PLANT_PART[c].lower()})", rotation=0, ha="right", va="center", fontsize=5.6,
+                ax.set_ylabel(SHORT[c].replace(" ", "\n") + f"\n({PLANT_PART[c].lower()})", rotation=0, ha="right", va="center", fontsize=8.5,
                               color=CTXT[c])
             else:
                 m = ORDER[j - 1]; k = src_models.index(m)
                 ax.imshow(src[r0:r1, cols[k + 1][0]:cols[k + 1][1]])
                 if i == 0:
-                    ax.set_title(NAME[m].replace("EfficientNet", "EffNet").replace(" ViT-S/14", ""), fontsize=5.6, color=TCOL[m], pad=2)
+                    ax.set_title(TWO[m], fontsize=7.8, color=TCOL[m], pad=3, linespacing=1.0)
             for s in ax.spines.values():
                 s.set_visible(False)
         if i == 0:
-            fig.axes[-11].set_title("Photo", fontsize=5.4, pad=2)
-    fig.text(0.015, 0.975, "a", fontsize=8.5, fontweight="bold"); fig.text(0.035, 0.975, "LayerCAM maps of all 10 models (6 of 10 classes; all classes in the supplement)", fontsize=6.8)
+            fig.axes[-11].set_title("Photo", fontsize=8.5, pad=3)
+    fig.text(0.015, 0.975, "a", fontsize=11, fontweight="bold", color=INK); fig.text(0.04, 0.975, "LayerCAM maps of all 10 models (6 of 10 classes; all in the supplement)", fontsize=9.5, fontweight="semibold", color=INK)
     e = pd.read_csv(R / "gradcam" / "energy_ratio.csv"); f = pd.read_csv(R / "gradcam" / "faithfulness_deletion.csv")
     for d in (e, f):
         d["m"] = d.Model.map({v: k for k, v in NAME.items()})
-    bot = gs[1].subgridspec(1, 2, wspace=0.35)
+    bot = gs[1].subgridspec(1, 3, width_ratios=[0.16, 1, 1], wspace=0.1)
     meth = [("gradcam", "Grad-CAM", "o"), ("layercam", "LayerCAM", "D"), ("scorecam", "Score-CAM", "s")]
     for k, (d, fmt, xl, letter, title) in enumerate([
             (e, "{}_ratio_median", "Energy on plant ÷ plant area (median)", "b", "Do maps fall on the plant?"),
             (f, "deletion_{}", "Deletion AUC (lower = more faithful)", "c", "Are maps faithful? (vs random)")]):
-        ax = fig.add_subplot(bot[k]); clean(ax, "x")
+        ax = fig.add_subplot(bot[k + 1]); clean(ax, "x")
         d = d[d.training == "original"].set_index("m").loc[ORDER]
         y = np.arange(len(ORDER))[::-1]
         for (mt, ml, mk), dy, col in zip(meth, (0.22, 0, -0.22), ("#0072B2", "#009E73", "#8E44AD")):
-            ax.scatter(d[fmt.format(mt)], y + dy, marker=mk, s=10, color=col, label=ml, lw=0, zorder=3)
+            ax.scatter(d[fmt.format(mt)], y + dy, marker=mk, s=16, color=col, label=ml, lw=0, zorder=3)
         if letter == "b":
-            ax.axvline(1, color=MUTED, lw=1.0, ls=":"); ax.text(1.02, 9.6, "= plant area", fontsize=5, color=MUTED)
+            ax.axvline(1, color=MUTED, lw=1.0, ls=":"); ax.text(1.012, -0.55, "no preference", fontsize=F_NOTE, color=MUTED, va="center")
         else:
             ax.scatter(d["deletion_random"], y, marker="|", s=40, color=INK, lw=1, label="random map", zorder=3)
         model_ticks(ax, y) if k == 0 else ax.set_yticks(y, [])
-        ax.set_xlabel(xl); ax.legend(frameon=False, fontsize=5.8, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, columnspacing=0.8)
+        ax.set_xlabel(xl); ax.set_ylim(-0.9, 9.6)
+        if letter == "c":
+            fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=F_LAB, loc="lower center", bbox_to_anchor=(0.58, 0.0), ncol=4)
         lab(ax, letter, title)
     S.save(fig, OUT / "Fig12"); plt.close(fig)
 
@@ -391,11 +407,11 @@ def fig_external():
     g = pd.read_csv(R / "external" / "external_runs.csv"); g["condition"] = "raw"
     b = pd.read_csv(R / "external_bean" / "external_runs.csv")
     d = pd.concat([g, b], ignore_index=True); d = d[d.training == "original"]
-    fig = plt.figure(figsize=(S.DOUBLE_COL, 4.9))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.15, 1], hspace=0.6, left=0.1, right=0.98, top=0.92, bottom=0.09)
+    fig = plt.figure(figsize=(S.DOUBLE_COL, 7.9))
+    gs = fig.add_gridspec(3, 1, height_ratios=[1.3, 0.62, 1.05], hspace=0.5, left=0.185, right=0.98, top=0.91, bottom=0.065)
     sets = [("hasan2024", "raw", "Hasan 2024", "gourd"), ("bg8", "raw", "BG-8", "gourd"),
-            ("ewu2024", "raw", "EWU 2024", "bean"), ("ewu2024", "plant_on_white", "EWU, on white", "bean"),
-            ("sirajganj2025", "raw", "Sirajganj 2025", "bean"), ("sirajganj2025", "plant_on_white", "Sirajganj, on white", "bean")]
+            ("ewu2024", "raw", "EWU 2024", "bean"), ("ewu2024", "plant_on_white", "EWU,\non white", "bean"),
+            ("sirajganj2025", "raw", "Sirajganj\n2025", "bean"), ("sirajganj2025", "plant_on_white", "Sirajganj,\non white", "bean")]
     top = gs[0].subgridspec(1, 6, wspace=0.1)
     y = np.arange(len(ORDER))[::-1]
     for k, (s, cnd, title, crop) in enumerate(sets):
@@ -408,20 +424,19 @@ def fig_external():
             ax.plot(r.accuracy_group_weighted.mean() * 100, yi, "o", ms=3.4, color=MCOL[m], mec="white", mew=0.4, zorder=3)
             if crop == "gourd":
                 ax.plot(r.accuracy_same_crop.mean() * 100, yi, "|", ms=5, mew=1, color=INK, zorder=3)
-        ax.set_xlim(0, 100); ax.set_xticks([0, 50, 100], ["0", "50", "100" if k == 5 else ""]); ax.set_title(title, fontsize=6.2, color=INK)
+        ax.set_xlim(0, 100); ax.set_xticks([0, 50, 100], ["0", "50", "100" if k == 5 else ""]); ax.set_title(title, fontsize=F_LAB, color=INK)
         if k == 0:
             model_ticks(ax, y)
         else:
             ax.set_yticks(y, [])
-        if k in (0, 2):
-            ax.set_xlabel("Accuracy (%)")
-    fig.text(0.19, 0.955, "bottle gourd, 2 classes scored", ha="center", fontsize=6, color=CTXT["Gourd_Blossom_Rot"], style="italic")
-    fig.text(0.68, 0.955, "hyacinth bean, 2 classes scored", ha="center", fontsize=6, color=CTXT["Bacterial_Pathogen"], style="italic")
-    fig.text(0.015, 0.955, "a", fontsize=8.5, fontweight="bold")
-    bot = gs[1].subgridspec(1, 3, width_ratios=[1.35, 1, 1], wspace=0.55)
+        ax.set_xlabel("Accuracy (%)")
+    fig.text(0.31, 0.968, "bottle gourd, 2 classes scored", ha="center", fontsize=F_LAB, color=CTXT["Gourd_Blossom_Rot"], style="italic")
+    fig.text(0.715, 0.968, "hyacinth bean, 2 classes scored", ha="center", fontsize=F_LAB, color=CTXT["Bacterial_Pathogen"], style="italic")
+    fig.text(0.015, 0.968, "a", fontsize=11, fontweight="bold", color=INK)
+    bot = gs[2].subgridspec(1, 2, wspace=0.12)
     # b where predictions go (gourd)
-    ax = fig.add_subplot(bot[0]); clean(ax, "x")
-    w = pd.read_csv(R / "external" / "external_where_predictions_go.csv")
+    ax = fig.add_axes([0.255, gs[1].get_position(fig).y0, 0.42, gs[1].get_position(fig).height]); clean(ax, "x")
+    w = pd.read_csv(R / "extra" / "where_predictions_go.csv")
     w = w[w.set.isin(["hasan2024", "bg8"])]
     w["row"] = w.set.map({"hasan2024": "Hasan", "bg8": "BG-8"}) + ": " + w.label.map(SHORT).str.lower()
     yy = np.arange(len(w))[::-1]; left = np.zeros(len(w))
@@ -430,17 +445,17 @@ def fig_external():
         ax.barh(yy, v, left=left, color=CLS_COL[c], height=0.7, edgecolor="white", lw=0.4)
         left += v
     for yi, (_, r) in zip(yy, w.iterrows()):
-        ax.text(101, yi, f"{r[r.label]:.0f}%", va="center", fontsize=5, color=INK)
+        ax.text(101, yi, f"{r[r.label]:.0f}%", va="center", fontsize=8.5, color=INK)
     ax.set_yticks(yy, w.row); ax.set_xlim(0, 100); ax.set_xlabel("Share of predictions (%)")
-    ax.legend(handles=[Patch(color=CLS_COL[c], label=ABBR[c]) for c in CLASSES], ncol=5, frameon=False, fontsize=4.8,
-              loc="upper center", bbox_to_anchor=(0.5, -0.32), handlelength=0.8, columnspacing=0.6)
-    lab(ax, "b", "Where external gourd photos go (right: % correct)")
+    ax.legend(handles=[Patch(color=CLS_COL[c], label=ABBR[c]) for c in CLASSES], ncol=2, frameon=False, fontsize=8.5,
+              loc="center left", bbox_to_anchor=(1.12, 0.45), handlelength=0.9, columnspacing=1.0)
+    lab(ax, "b", "Predicted class (right: % correct)")
     # c,d few-shot
     r = pd.read_csv(R / "adapt" / "adapt_runs.csv")
     models = ["convnext_tiny", "swin_tiny", "mobilenetv3_large"]
-    for k, (srcset, col, title) in enumerate([("bg8", "query_accuracy_group_weighted", "Adapt on BG-8 → unseen BG-8"),
-                                              ("bg8", "other_source_accuracy_group_weighted", "Adapt on BG-8 → Hasan")]):
-        ax = fig.add_subplot(bot[1 + k]); clean(ax, "y")
+    for k, (srcset, col, title) in enumerate([("bg8", "query_accuracy_group_weighted", "BG-8 → unseen BG-8"),
+                                              ("bg8", "other_source_accuracy_group_weighted", "BG-8 → Hasan 2024")]):
+        ax = fig.add_subplot(bot[k]); clean(ax, "y")
         for m in models:
             q = r[(r.model == m) & (r.scored_source == srcset)]
             k0 = q[q.adapted_on == "none"][col].mean() * 100
@@ -451,10 +466,10 @@ def fig_external():
         ax.set_xticks(range(4), ["0", "5", "10", "20"]); ax.set_xlabel("Labelled photos per class (k)")
         ax.set_ylim(0, 102)
         if k == 0:
-            ax.set_ylabel("Accuracy (%)"); ax.legend(frameon=False, fontsize=5, loc="lower right")
+            ax.set_ylabel("Accuracy (%)"); ax.legend(frameon=False, fontsize=8.5, loc="lower right")
         else:
             ax.set_yticklabels([])
-            ax.text(0.1, 8, "× = control: same steps,\n    our data only", fontsize=5, color=MUTED)
+            ax.text(0.1, 8, "× = control: same steps,\n    our data only", fontsize=8.5, color=MUTED)
         lab(ax, "cd"[k], title)
     S.save(fig, OUT / "Fig13"); plt.close(fig)
 
@@ -462,7 +477,7 @@ def fig_external():
 # ============================================================================ Tables
 def tables():
     t1 = pd.read_csv(ROOT / "figures" / "tables" / "T1.csv")
-    t1.to_csv(OUT / "Table3_dataset.csv", index=False)
+    t1.to_csv(OUT / "Table4_dataset.csv", index=False)
     main = pd.read_csv(R / "table_test_seed_mean_sd.csv").set_index("model")
     comp = pd.read_csv(R / "table_compute.csv").set_index("model")
     lf = pd.read_csv(R / "leakfree" / "test_accuracy_by_model.csv").set_index("model")
@@ -486,16 +501,16 @@ def tables():
             "Hasan": f"{e.get('hasan2024', np.nan):.1f}", "BG-8": f"{e.get('bg8', np.nan):.1f}",
             "EWU": f"{b.get('ewu2024', np.nan):.1f}", "Sirajganj": f"{b.get('sirajganj2025', np.nan):.1f}",
             })
-    t2 = pd.DataFrame(rows); t2.to_csv(OUT / "Table4_6_models.csv", index=False)
+    t2 = pd.DataFrame(rows); t2.to_csv(OUT / "Table5_7_models.csv", index=False)
     return t1, t2
 
 
 LEG = {
-    'Fig1': "<b>Figure 1. Workflow of the study.</b> (<b>1</b>) Images come from two sources: the public dataset of Mojumdar et al. (three hyacinth bean classes and most of the healthy bean class) and the authors' own phone photos. (<b>2</b>) The audit removes exact duplicates and joins near-duplicates and phone bursts into groups, and the 70/15/15 split keeps each group in one part. A later same-object audit finds repeat photos of the same leaf or pod and gives the leak-free test subset (Fig. 2). (<b>3</b>) All images are standardised; random augmentation is used only for training (Fig. 3). (<b>4</b>) Ten architectures are trained with three seeds: seven CNNs and Swin-T are fine-tuned in two stages, DINOv2 is kept frozen with a trained linear head, and the Custom CNN is trained from scratch (Supplementary Fig. S34). (<b>5–8</b>) Every model is evaluated on the same held-out images and subsets, tested for shortcuts and corruptions, explained with three attribution methods, and tested on four datasets of other groups without retraining. (<b>9</b>) MobileNetV3-L runs in a web app on the phone (Fig. 14, Table 8).",
+    'Fig1': "<b>Figure 1. Workflow of the study.</b> (<b>1</b>) Images come from two sources: the public dataset of Mojumdar et al. (three hyacinth bean classes and most of the healthy bean class) and the authors' own phone photos. (<b>2</b>) The audit removes exact duplicates and joins near-duplicates and phone bursts into groups, and the 70/15/15 split keeps each group in one part. A later same-object audit finds repeat photos of the same leaf or pod and gives the leak-free test subset (Fig. 2). (<b>3</b>) All images are standardised; random augmentation is used only for training (Fig. 3). (<b>4</b>) Ten architectures are trained with three seeds: seven CNNs and Swin-T are fine-tuned in two stages, DINOv2 is kept frozen with a trained linear head, and the Custom CNN is trained from scratch (Supplementary Fig. S34). (<b>5–8</b>) Every model is evaluated on the same held-out images and subsets, tested for shortcuts and corruptions, explained with three attribution methods, and tested on four datasets of other groups without retraining. (<b>9</b>) MobileNetV3-L runs in a web app on the phone (Fig. 14, Table 9).",
     'Fig2': '<b>Figure 2. Dataset, audit and grouped split.</b> (<b>a</b>) One photo of each class with plant part, number of images, source, number of distinct objects and the split. (<b>b</b>) Audit and split: exact duplicates are removed, near-duplicates and phone bursts are joined into groups, and no group is in two splits. (<b>c</b>) Same-object audit, made after the split. Top: eight photos of one halo blight leaf in the source data, taken in slightly different positions; the frame shows the split of each photo. Bottom: test images with a photo of the same object in training or validation are left out of the leak-free subset; the DINOv2-strict subset is smaller still. pHash and dHash, perceptual and difference hash.',
     'Fig3': '<b>Figure 3. Preprocessing and augmentation.</b> (<b>a</b>) Standardisation gives every image the same orientation, size, shape and file format. (<b>b</b>) Training images pass four random steps in every epoch: the top row shows one photo after each step, the row below eight random versions of the same photo, all made with the training code. Validation and test images are only resized and cropped. (<b>c</b>) Balanced accuracy of a classifier that sees only file metadata, before and after standardisation (5-fold grouped cross-validation). (<b>d</b>) IS-Net plant mask, and the plant-on-white and background-only images used in the shortcut tests (Fig. 11).',
-    'Fig4': '<b>Figure 4. All ten models reach 99.4–100% on the held-out test set.</b> (<b>a</b>) Test accuracy with 95% bootstrap confidence interval (590 images, three seeds), and accuracy on the 499 leak-free and 344 DINOv2-strict images. (<b>b</b>) Accuracy against CPU latency per image; bubble area is proportional to the number of parameters. (<b>c</b>) Micro-averaged ROC curves of all models on a logarithmic false-positive axis. (<b>d</b>) F1 per class and model, mean of three seeds. Pairwise McNemar tests are in Table 5. Colours mark the model family; class abbreviations are given under the figure.',
-    'Fig5': '<b>Figure 5. Grouped five-fold cross-validation.</b> (<b>a</b>) Test accuracy of each fold for every model; folds are built from the same near-duplicate and burst groups as the main split, so no group is in two folds. Mean ± SD over folds is in Table 4. (<b>b</b>) Confusion matrix of the model with the lowest cross-validation accuracy (Custom CNN), five folds pooled; colour is the row percentage, numbers are images, off-diagonal counts in red.',
+    'Fig4': '<b>Figure 4. All ten models reach 99.4–100% on the held-out test set.</b> (<b>a</b>) Test accuracy with 95% bootstrap confidence interval (590 images, three seeds), and accuracy on the 499 leak-free and 344 DINOv2-strict images. (<b>b</b>) Accuracy against CPU latency per image; bubble area is proportional to the number of parameters. (<b>c</b>) Micro-averaged ROC curves of all models on a logarithmic false-positive axis. (<b>d</b>) F1 per class and model, mean of three seeds. Pairwise McNemar tests are in Table 6. Colours mark the model family; class abbreviations are given under the figure.',
+    'Fig5': '<b>Figure 5. Grouped five-fold cross-validation.</b> (<b>a</b>) Test accuracy of each fold for every model; folds are built from the same near-duplicate and burst groups as the main split, so no group is in two folds. Mean ± SD over folds is in Table 5. (<b>b</b>) Confusion matrix of the model with the lowest cross-validation accuracy (Custom CNN), five folds pooled; colour is the row percentage, numbers are images, off-diagonal counts in red.',
     'Fig6': '<b>Figure 6. Training and validation accuracy of all models.</b> Three seeds per model (seed 42 bold). The grey band is stage 1, in which the pretrained backbone is frozen and only the new head is trained; the dip at the start of stage 2 is the warm-up after the backbone is unfrozen. DINOv2 is trained as a linear probe only, and the Custom CNN from scratch in one stage of up to 60 epochs. Each run stops when validation macro-F1 has not improved for 7 epochs (12 for the Custom CNN).',
     'Fig7': '<b>Figure 7. Training and validation loss of all models.</b> Same runs and layout as Fig. 6. The training loss is class-weighted cross-entropy with label smoothing 0.1, so it stays above zero even when every image is classified correctly; the validation loss is plain cross-entropy. Validation loss follows training loss in every model, with no late rise.',
     'Fig8': '<b>Figure 8. Gain from fine-tuning.</b> Test macro-F1 after stage 1 (pretrained backbone frozen, open circle) and after stage 2 (all layers fine-tuned, arrow head), mean of three seeds, with the gain in percentage points. DINOv2 (linear probe) and the Custom CNN (from scratch) have no second stage. Per-seed values are in Supplementary Table S15.',
@@ -504,14 +519,14 @@ LEG = {
     'Fig11': '<b>Figure 11. Background shortcuts and robustness.</b> (<b>a</b>) Test accuracy when only the plant is kept (on white or grey), or only the image border or background is kept; chance is 10%. The bottom three rows are models retrained on plant-on-white images. (<b>b</b>) Accuracy from background only, per class, for the original models (filled) and the background-free models (open). (<b>c</b>) Effect of background-free retraining on original photos, plant-on-white photos and background-only images. (<b>d</b>) Test accuracy under increasing noise, blur, JPEG compression, brightness and contrast change (mean of three seeds); all 25 levels are in Supplementary Table S3.',
     'Fig12': "<b>Figure 12. What the models look at.</b> (<b>a</b>) LayerCAM maps of all ten models on one test photo of six classes; the other classes and Grad-CAM and Score-CAM maps are in Supplementary Figs. S23–S25. (<b>b</b>) Share of map energy on the plant divided by the plant's share of the image (median over test images); values above 1 mean the map concentrates on the plant. (<b>c</b>) Deletion AUC when pixels are removed in the order of the map, compared with a random map; lower is more faithful.",
     'Fig13': '<b>Figure 13. Out-of-dataset test and few-shot adaptation.</b> (<b>a</b>) Accuracy on four public datasets from other groups without retraining, weighted by capture group (mean and range of three seeds). Bottle gourd: Hasan 2024 and BG-8 (downy mildew and healthy leaf); hyacinth bean: EWU 2024 and Sirajganj 2025 (healthy and yellow mosaic), raw and with the plant placed on white. Vertical marks give gourd accuracy when the crop is known. (<b>b</b>) Classes predicted for the external gourd photos (all models and seeds). (<b>c,d</b>) Accuracy after fine-tuning on k labelled BG-8 photos per class, on unseen BG-8 groups and on the Hasan set; crosses are the control that repeats the same steps on our data only. Error bars: SD over three draws.',
-    'Fig14': '<b>Figure 14. Web app.</b> Screenshots of the finished app (English version; Bangla is the default). (<b>a</b>) The user takes or chooses a photo and may name the crop. (<b>b</b>) Result for one of our test photos: one class with its crop and plant part. The slider uncovers the LayerCAM map, here over the left half; as in Fig. 12, the maps of MobileNetV3-L are diffuse and also light up background, so the app presents them as a hint. (<b>c</b>) Symptoms, remedy and prevention for the class, with their sources. (<b>d</b>) Warning for a photo of another group (Hasan 2024, labelled downy mildew): the closest class is wrong, but its probability is below the limit of that class. (<b>e</b>) Processing steps. Measurements are in Table 8.',
+    'Fig14': '<b>Figure 14. Web app.</b> Screenshots of the finished app (English version; Bangla is the default). (<b>a</b>) The user takes or chooses a photo and may name the crop. (<b>b</b>) Result for one of our test photos: one class with its crop and plant part. The slider uncovers the LayerCAM map, here over the left half; as in Fig. 12, the maps of MobileNetV3-L are diffuse and also light up background, so the app presents them as a hint. (<b>c</b>) Symptoms, remedy and prevention for the class, with their sources. (<b>d</b>) Warning for a photo of another group (Hasan 2024, labelled downy mildew): the closest class is wrong, but its probability is below the limit of that class. (<b>e</b>) Processing steps. Measurements are in Table 9.',
 }
 
 
 
 
 def grouped(t2):
-    """Table 2 as two stacked blocks with the same model rows, so it fits a portrait page."""
+    """Table 3 as two stacked blocks with the same model rows, so it fits a portrait page."""
     blocks = [[("", ["Model"]), ("Held-out test (590 images)", ["Accuracy", "Macro-F1", "MCC", "ECE (%)"]),
                ("Leak-free subsets", ["Leak-free", "Strict"]), ("Grouped CV", ["5-fold CV"])],
               [("", ["Model"]), ("Stress tests", ["Plant on white", "Bg. only", "Noise σ40"]),
@@ -536,23 +551,23 @@ TLEG = {
     1: "<b>Table 1. Published image-based disease classifiers for bean and gourd.</b> Values as reported by each study; "
        "&ldquo;not in abstract&rdquo; means only the abstract could be read and it gives no figure. The last column says how each "
        "row was checked. Searched: Google Scholar, IEEE Xplore, Crossref, Consensus (Semantic Scholar, OpenAlex, PubMed) and "
-       "Mendeley Data, 17–22 December 2026; Scopus was not searched.",
-    2: "<b>Table 2. Research gaps and how this study addresses them.</b> Gaps G1–G7 hold for every study in Table 1, as far as each source "
-       "reports; G8 is a smaller gap in coverage. Results are from this study (ranges over the ten models).",
-    3: "<b>Table 3. Dataset.</b> Classes, plant part, source, grouped split and number of distinct objects (same-object groups; a "
+       "PubMed and Mendeley Data, 17–27 December 2026; Scopus was not searched.",
+    2: "<b>Table 3. Research gaps and how this study addresses them.</b> Statements refer to the studies in Table 1, as far as each source "
+       "reports. Results are from this study (ranges over the ten models).",
+    3: "<b>Table 4. Dataset.</b> Classes, plant part, source, grouped split and number of distinct objects (same-object groups; a "
        "lower bound, because look-alike pods can be joined).",
-    4: "<b>Table 4. All models on the held-out test, leak-free subsets and grouped cross-validation.</b> Held-out test: 590 "
+    4: "<b>Table 5. All models on the held-out test, leak-free subsets and grouped cross-validation.</b> Held-out test: 590 "
        "images, mean ± SD of three seeds; leak-free (499) and DINOv2-strict (344) subsets; grouped five-fold CV, mean ± SD over "
        "folds. All values in %, except MCC. Size and CPU latency: Fig. 4b and Supplementary Table S21.",
-    5: "<b>Table 5. Pairwise comparison of all 45 model pairs.</b> Exact McNemar test on the 590 test images, majority vote of the "
+    5: "<b>Table 6. Pairwise comparison of all 45 model pairs.</b> Exact McNemar test on the 590 test images, majority vote of the "
        "three seeds. &ldquo;A only&rdquo; and &ldquo;B only&rdquo; are the images that only one of the two models classifies "
        "correctly. p-values are Holm-adjusted over the 45 pairs.",
-    6: "<b>Table 6. All models under stress tests and on data of other groups.</b> Stress tests: plant on white, background "
+    6: "<b>Table 7. All models under stress tests and on data of other groups.</b> Stress tests: plant on white, background "
        "only, Gaussian noise σ = 40 (mean of three seeds). External sets: group-weighted accuracy without retraining (2 classes "
        "each). All values in %.",
-    7: "<b>Table 7. Public benchmark: iBean (common bean), the same ten models and training recipe.</b> Official split as "
+    7: "<b>Table 8. Public benchmark: iBean (common bean), the same ten models and training recipe.</b> Official split as "
        "published, and a grouped split after removing near-duplicates; mean ± SD of three seeds.",
-    8: "<b>Table 8. Measurements of the web app.</b> Xiaomi Redmi Note 11: Android 13; iPhone 14 Plus: iOS 26.5.2; "
+    8: "<b>Table 9. Measurements of the web app.</b> Xiaomi Redmi Note 11: Android 13; iPhone 14 Plus: iOS 26.5.2; "
        "Windows PC: 4 cores, 8 GB memory. These three ran the speed test of the app in Chrome 159, 50 runs each (on the iPhone, Chrome "
        "uses the WebKit engine of Safari). Test computer: Intel Xeon 2.10 GHz, "
        "4 cores, Chromium 159, 100 runs. One thread, no GPU. Times per photo are median (95th percentile). –: measured on the test "
@@ -565,12 +580,13 @@ def review(out):
     import make_supplement as SUPPL
     t3, t2 = tables()
     tlit, tgap = lit_tables.lit_table(), lit_tables.gap_table()
-    tlit.to_csv(OUT / "Table1_literature.csv", index=False); tgap.to_csv(OUT / "Table2_gaps.csv", index=False)
+    tlit.to_csv(OUT / "Table1_literature.csv", index=False); tgap.to_csv(OUT / "Table3_gaps.csv", index=False)
+    lit_tables.transfer_table().to_csv(OUT / "Table2_transfer.csv", index=False)
     mc = pd.read_csv(ROOT / "figures" / "tables" / "mcnemar_all_pairs.csv")
     t5 = pd.DataFrame({"Model A": mc.a.map(NAME), "Model B": mc.b.map(NAME), "A only": mc.a_only_correct,
                        "B only": mc.b_only_correct, "p": mc.p.map(lambda v: f"{v:.3f}"),
                        "p (Holm)": mc.p_holm.map(lambda v: f"{v:.2f}")})
-    t5.to_csv(OUT / "Table5_mcnemar.csv", index=False)
+    t5.to_csv(OUT / "Table6_mcnemar.csv", index=False)
     t7 = pd.read_csv(ROOT / "figures" / "tables" / "T13.csv"); t8 = pd.read_csv(ROOT / "figures" / "tables" / "T14.csv")
     css = """@page{size:A4;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#222}
 h1{font-size:14pt;margin:0 0 4pt}h2{font-size:11pt}.item{page-break-inside:avoid;page-break-after:always}

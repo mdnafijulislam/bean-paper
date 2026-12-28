@@ -1,0 +1,12 @@
+Study,Crop,Trained on → tested on,"Accuracy, own test","Accuracy, other images",Point relevant to this study,Read as
+Mohanty et al. 2016,14 crops,PlantVillage → two sets of web images,99.35%,31.40% and 31.69%,high laboratory accuracy did not transfer,full text
+Fenu and Malloci 2022,"2 species, 5 stresses",laboratory vs field images,92.67%,54.41% (worst case),features used were not always on the lesion,abstract
+Ahmad et al. 2023,Corn,"five public sets, crossed",–,81.60% (best),removing the background helped,abstract
+Salman et al. 2025,several,PlantVillage → PlantDoc,–,68%,a mixture of experts gained 20% over a plain ViT,abstract
+Mahapatra et al. 2026,Corn,PlantVillage → other sets; CD&S without background → other sets,–,47.16%; 82.93% (averages),"same network, very different accuracy by training set",full text
+Nguyen et al. 2026,several,PlantVillage → PlantDoc,> 99%,51.1% (frozen DINOv2); 23.4 points less (EfficientNet-B0),frozen foundation features transferred best; fine-tuning them hurt,abstract
+Xiang et al. 2026,several,PlantVillage → PlantDoc,67.7 points higher,32.1% (ResNet-50),mean confidence stayed at 79.8%,abstract
+Shrivastava et al. 2026,several,New Plant Diseases ↔ PlantDoc,97.8%; 93.6%,90.1%; 92.4%,"small loss, but calibration error rose from 0.032 to 0.067",full text
+Ergün et al. 2026,Grape,public vineyard set → own vineyard,99.6% (cross-validation),72.4% (73.8% with ensemble),calibration error 0.287 on the new images,full text
+Mohanty S. S. et al. 2026,Soybean,leaf photographs → drone images,87.08%,39.72%,96–97% after fine-tuning on drone images,full text
+This study,"Hyacinth bean, bottle gourd",own + public photographs → four sets of other groups,99.38–100%,gourd 17.7–57.3%; bean 0.0–90.6%,20 local photographs per class raised one gourd set to 93–96%,–
