@@ -1,0 +1,16 @@
+crop,set,photos,shown,shown_right
+nobody,hasan2024,1201,665,628
+nobody,bg8,523,256,215
+nobody,ewu2024,1108,623,558
+nobody,sirajganj2025,600,438,383
+nobody,all,3432,1982,1784
+right crop named,hasan2024,1201,1049,953
+right crop named,bg8,523,377,352
+right crop named,ewu2024,1108,836,819
+right crop named,sirajganj2025,600,518,462
+right crop named,all,3432,2780,2586
+wrong crop named,hasan2024,1201,118,0
+wrong crop named,bg8,523,177,0
+wrong crop named,ewu2024,1108,298,0
+wrong crop named,sirajganj2025,600,35,0
+wrong crop named,all,3432,628,0
