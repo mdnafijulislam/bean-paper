@@ -45,6 +45,8 @@ AB = [ABBR[c] for c in CLASSES]
 # two colour families: bean = blues/greens, gourd = oranges/reds
 CLS_COL = MM.CLS_COL
 SEQ = MM.BLUES
+F_NOTE = 8.3                                     # smallest label; axis labels and titles are 9 pt at 17 cm width
+SMALL = [NAME[m].replace(" ViT-S/14", "") for m in ORDER]
 DRAFT = dict(fontsize=6, color=VERM, style="italic")
 
 
@@ -57,17 +59,17 @@ def conf(m, seed):
     return c.reindex(index=CLASSES, columns=CLASSES).values
 
 
-def heat(ax, mat, fmt="{:.0f}", vmax=None, cmap=SEQ, xt=AB, yt=AB, rot=90, thr=0.6):
+def heat(ax, mat, fmt="{:.0f}", vmax=None, cmap=SEQ, xt=AB, yt=AB, rot=90, thr=0.6, fs=8):
     vmax = vmax or np.nanmax(mat)
     ax.imshow(mat, cmap=cmap, vmin=0, vmax=vmax, aspect="auto")
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
             v = mat[i, j]
             if np.isfinite(v) and v != 0:
-                ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=5,
+                ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=fs,
                         color="white" if v > thr * vmax else "black")
-    ax.set_xticks(range(len(xt)), xt, rotation=rot, fontsize=5.5)
-    ax.set_yticks(range(len(yt)), yt, fontsize=5.5)
+    ax.set_xticks(range(len(xt)), xt, rotation=rot, fontsize=F_NOTE)
+    ax.set_yticks(range(len(yt)), yt, fontsize=F_NOTE)
     ax.grid(False)
 
 
@@ -159,9 +161,9 @@ def fig_xai_maps():
 # =========================================================================== SUPPLEMENT
 def figS_quality():
     q = pd.read_csv(A / "quality_by_class_source.csv")
-    cols = [("noise_sigma", "Noise σ (grey levels)"), ("blur_lapvar", "Sharpness (Laplacian var.)"),
-            ("brightness", "Brightness (0–255)"), ("contrast", "Contrast (RMS)"), ("fg_frac", "Plant area fraction")]
-    fig, axs = plt.subplots(1, 5, figsize=(S.DOUBLE_COL, 2.6), sharey=True, gridspec_kw={"wspace": 0.15})
+    cols = [("noise_sigma", "Noise σ\n(grey levels)"), ("blur_lapvar", "Sharpness\n(Laplacian var.)"),
+            ("brightness", "Brightness\n(0–255)"), ("contrast", "Contrast\n(RMS)"), ("fg_frac", "Plant area\n(fraction)")]
+    fig, axs = plt.subplots(1, 5, figsize=(S.DOUBLE_COL, 3.4), sharey=True, gridspec_kw={"wspace": 0.15})
     q["row"] = q.label.map(ABBR) + np.where(q.source_guess == "authors_phone", " (phone)", " (public)")
     q = q.sort_values(["label", "source_guess"]).reset_index(drop=True)
     for k, (ax, (c, t)) in enumerate(zip(axs, cols)):
@@ -171,9 +173,8 @@ def figS_quality():
         col = q.source_guess.map(S.SOURCE_COLORS)
         ax.hlines(range(len(q)), lo, hi, color=col, lw=1.5)
         ax.scatter(med, range(len(q)), c=col, s=10, zorder=3)
-        ax.set_title(t, fontsize=6.5); panel(ax, "abcde"[k]) if False else None
-    axs[0].set_yticks(range(len(q)), q.row, fontsize=5.5); axs[0].invert_yaxis()
-    fig.suptitle("Image-quality statistics per class and source: median and IQR (standardised images)", fontsize=7, y=1.02)
+        ax.set_title(t, fontsize=9); ax.tick_params(axis="x", labelsize=F_NOTE)
+    axs[0].set_yticks(range(len(q)), q.row, fontsize=9); axs[0].invert_yaxis()
     S.save(fig, OUT / "figS_quality"); plt.close(fig)
 
 
@@ -238,7 +239,8 @@ def figS_confusions():
 
 
 def figS_roc_pr():
-    fig, axs = plt.subplots(1, 3, figsize=(S.DOUBLE_COL, 2.4), gridspec_kw={"wspace": 0.35})
+    fig, axs = plt.subplots(2, 2, figsize=(S.DOUBLE_COL, 5.9), gridspec_kw={"wspace": 0.28, "hspace": 0.36})
+    axs[1, 1].axis("off"); key, axs = axs[1, 1], axs.flat[:3]
     rows = []
     for m in ORDER:
         p = pd.concat([preds(m, s) for s in SEEDS])
@@ -248,24 +250,24 @@ def figS_roc_pr():
         pr, rc, _ = precision_recall_curve(Y.ravel(), P.ravel())
         rows.append((m, auc(fpr, tpr), auc(rc, pr)))
         axs[0].plot(fpr, tpr, lw=0.8, label=NAME[m]); axs[1].plot(rc, pr, lw=0.8)
-    axs[0].set_xscale("log"); axs[0].set_xlim(1e-4, 1); axs[0].set_xlabel("False positive rate (log)")
+    axs[0].set_xscale("log"); axs[0].set_xlim(1e-4, 1); axs[0].set_ylim(0.75, 1.006); axs[0].set_xlabel("False positive rate (log)")
     axs[0].set_ylabel("True positive rate"); panel(axs[0], "a", "ROC, micro-average")
-    axs[1].set_xlabel("Recall"); axs[1].set_ylabel("Precision"); axs[1].set_ylim(0.9, 1.002); panel(axs[1], "b", "Precision–recall, micro")
-    axs[0].legend(frameon=False, fontsize=4.8, loc="lower right")
+    axs[1].set_xlabel("Recall"); axs[1].set_ylabel("Precision"); axs[1].set_ylim(0.9, 1.002); panel(axs[1], "b", "Precision–recall, micro-average")
+    key.legend(*axs[0].get_legend_handles_labels(), frameon=False, fontsize=9, loc="center left", title="Models in (a) and (b)", title_fontsize=9)
     # per-class ROC for the hardest model by errors (Custom CNN)
     p = pd.concat([preds("custom_cnn", s) for s in SEEDS])
     for c in CLASSES:
         yc = (p.label == c).values.astype(int)
         f, t, _ = roc_curve(yc, p[f"p_{c}"])
         axs[2].plot(f, t, lw=0.8, color=CLS_COL[c], label=f"{ABBR[c]} {auc(f, t):.4f}")
-    axs[2].set_xscale("log"); axs[2].set_xlim(1e-4, 1); axs[2].set_xlabel("False positive rate (log)")
-    axs[2].legend(frameon=False, fontsize=4.8, loc="lower right"); panel(axs[2], "c", "Per class, Custom CNN")
+    axs[2].set_xscale("log"); axs[2].set_xlim(1e-4, 1); axs[2].set_xlabel("False positive rate (log)"); axs[2].set_ylabel("True positive rate")
+    axs[2].legend(frameon=False, fontsize=F_NOTE, loc="lower right", title="AUC", title_fontsize=F_NOTE, labelspacing=0.25); panel(axs[2], "c", "Per class, Custom CNN")
     S.save(fig, OUT / "figS_roc_pr"); plt.close(fig)
     pd.DataFrame(rows, columns=["model", "micro_roc_auc", "micro_pr_auc"]).to_csv(OUT / "tables" / "roc_pr_auc.csv", index=False)
 
 
 def figS_reliability():
-    fig, axs = plt.subplots(2, 5, figsize=(S.DOUBLE_COL, 3.5), sharex=True, sharey=True, gridspec_kw={"hspace": 0.5, "wspace": 0.1})
+    fig, axs = plt.subplots(2, 5, figsize=(S.DOUBLE_COL, 4.1), sharex=True, sharey=True, gridspec_kw={"hspace": 0.42, "wspace": 0.12})
     bins = np.linspace(0, 1, 16)
     for ax, m in zip(axs.flat, ORDER):
         p = pd.concat([preds(m, s) for s in SEEDS])
@@ -275,13 +277,12 @@ def figS_reliability():
         ax.plot([0, 1], [0, 1], color=GREY, lw=0.5, ls="--")
         ax.bar(bins[g.index] + 1 / 30, g.acc, width=1 / 15 * 0.9, color=BLUE, alpha=0.8)
         ax.plot(g.conf, g.acc, "o", ms=2, color=ORANGE)
-        ax.set_title(f"{NAME[m]}\nECE = {ece * 100:.1f}%", fontsize=6)
+        ax.set_title(f"{SMALL[ORDER.index(m)]}\nECE = {ece * 100:.1f}%", fontsize=9)
+        ax.set_xticks([0, 0.5, 1], ["0", "0.5", "1"])
     for ax in axs[1]:
         ax.set_xlabel("Confidence")
     for ax in axs[:, 0]:
         ax.set_ylabel("Accuracy")
-    fig.suptitle("Reliability diagrams (15 bins, test, 3 seeds). Models are under-confident: label smoothing 0.1 caps confidence",
-                 fontsize=7, y=1.02)
     S.save(fig, OUT / "figS_reliability"); plt.close(fig)
 
 
@@ -324,13 +325,13 @@ def figS_stats():
         i, j = ORDER.index(r.a), ORDER.index(r.b)
         P[i, j] = P[j, i] = r.p_holm
         D[i, j] = r.a_only_correct - r.b_only_correct; D[j, i] = -D[i, j]
-    fig, axs = plt.subplots(1, 2, figsize=(S.DOUBLE_COL, 3.0), gridspec_kw={"wspace": 0.6})
+    fig, axs = plt.subplots(1, 2, figsize=(S.DOUBLE_COL, 3.9), gridspec_kw={"wspace": 0.06})
     heat(axs[0], P, fmt="{:.2f}", vmax=1, cmap=LinearSegmentedColormap.from_list("p", ["#d94801", "#ffffff"]),
-         xt=LABELS, yt=LABELS, thr=2)
-    panel(axs[0], "a", "McNemar p (Holm), majority vote of seeds")
+         xt=SMALL, yt=SMALL, thr=2)
+    panel(axs[0], "a", "McNemar p after Holm correction")
     heat(axs[1], D, fmt="{:+.0f}", vmax=max(1, np.nanmax(np.abs(D))),
-         cmap=LinearSegmentedColormap.from_list("d", ["#ffffff", "#c6dbef"]), xt=LABELS, yt=LABELS, thr=2)
-    panel(axs[1], "b", "Images only row model gets right − only column model")
+         cmap=LinearSegmentedColormap.from_list("d", ["#ffffff", "#c6dbef"]), xt=SMALL, yt=[""] * len(ORDER), thr=2)
+    panel(axs[1], "b", "Images only row right − only column right")
     S.save(fig, OUT / "figS_mcnemar"); plt.close(fig)
 
 
@@ -366,10 +367,10 @@ def figS_cv():
 
 def figS_stress_all():
     st = pd.read_csv(R / "stress" / "stress_summary.csv")
-    fams = [("blur", [0, 1, 2, 4, 8], "Gaussian blur σ (px)"), ("noise", [0, 5, 10, 20, 40], "Gaussian noise σ"),
-            ("jpeg", [100, 50, 20, 10], "JPEG quality"), ("bright_down", [1, 0.8, 0.6, 0.4], "Brightness ×"),
-            ("bright_up", [1, 1.2, 1.4, 1.6], "Brightness ×"), ("contrast", [1, 0.8, 0.6, 0.4], "Contrast ×")]
-    fig, axs = plt.subplots(2, 3, figsize=(S.DOUBLE_COL, 3.6), sharey=True, gridspec_kw={"hspace": 0.5, "wspace": 0.1})
+    fams = [("blur", [0, 1, 2, 4, 8], "Blur radius (px)"), ("noise", [0, 5, 10, 20, 40], "Gaussian noise σ"),
+            ("jpeg", [100, 50, 20, 10], "JPEG quality"), ("bright_down", [1, 0.8, 0.6, 0.4], "Darker, brightness ×"),
+            ("bright_up", [1, 1.2, 1.4, 1.6], "Brighter, brightness ×"), ("contrast", [1, 0.8, 0.6, 0.4], "Contrast ×")]
+    fig, axs = plt.subplots(2, 3, figsize=(S.DOUBLE_COL, 5.3), sharey=True, gridspec_kw={"hspace": 0.42, "wspace": 0.1, "bottom": 0.21})
     for k, (ax, (f, levels, xl)) in enumerate(zip(axs.flat, fams)):
         for m in ORDER:
             d = st[st.model == m].set_index("variant").accuracy_mean
@@ -379,14 +380,13 @@ def figS_stress_all():
         panel(ax, "abcdef"[k])
     for ax in axs[:, 0]:
         ax.set_ylabel("Test accuracy (%)")
-    axs[0, 0].legend(frameon=False, fontsize=4.8, ncol=2, loc="lower left")
-    fig.suptitle("Robustness to image corruptions, every model (mean of 3 seeds; first point = clean)", fontsize=7, y=1.0)
+    fig.legend(*axs[0, 0].get_legend_handles_labels(), frameon=False, fontsize=9, ncol=4, loc="lower center", bbox_to_anchor=(0.5, -0.01))
     S.save(fig, OUT / "figS_stress_all"); plt.close(fig)
 
 
 def figS_nobg():
     ma = pd.read_csv(R / "nobg" / "mask_area_all.csv")
-    fig, axs = plt.subplots(1, 2, figsize=(S.DOUBLE_COL, 2.4), gridspec_kw={"wspace": 0.35, "width_ratios": [1.3, 1]})
+    fig, axs = plt.subplots(2, 1, figsize=(S.DOUBLE_COL, 6.0), gridspec_kw={"hspace": 0.36})
     data = [ma[ma.label == c].fg_frac.values for c in CLASSES]
     b = axs[0].boxplot(data, vert=False, widths=0.6, patch_artist=True, showfliers=False)
     for p, c in zip(b["boxes"], CLASSES):
@@ -400,8 +400,8 @@ def figS_nobg():
     for i, r in o.iterrows():
         axs[1].bar(x + (i - 2.5) * w, val.loc[i], w, color=[BLUE, SKY, ORANGE, "#fdd49e", GREEN, "#a1d99b"][i],
                    label=f"{r.label}, {r.training}")
-    axs[1].set_xticks(x, ["original", "plant on\nwhite", "plant on\ngrey", "background\nonly", "border\nonly"], fontsize=5.5)
-    axs[1].set_ylabel("Test accuracy (%)"); axs[1].legend(frameon=False, fontsize=5, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.25))
+    axs[1].set_xticks(x, ["original", "plant on\nwhite", "plant on\ngrey", "background\nonly", "border\nonly"], fontsize=9)
+    axs[1].set_ylabel("Test accuracy (%)"); axs[1].legend(frameon=False, fontsize=F_NOTE, ncol=3, loc="upper center", bbox_to_anchor=(0.48, -0.17))
     panel(axs[1], "b", "Original vs background-free training")
     S.save(fig, OUT / "figS_nobg"); plt.close(fig)
 
@@ -413,55 +413,51 @@ def figS_cam_energy():
     area = e.iloc[:, 0].astype(float)
     vals = e.iloc[:, 1:].astype(float)
     ratio = vals.div(area, axis=0)
-    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 2.8))
+    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 3.9))
     heat(ax, ratio.values.T, fmt="{:.2f}", vmax=3, cmap=LinearSegmentedColormap.from_list("r", ["#fdae6b", "#ffffff", "#2171b5"]),
-         xt=[ABBR[c] for c in ratio.index], yt=[f"{a} ({b})" for a, b in ratio.columns], rot=0, thr=2)
+         xt=[ABBR[c] for c in ratio.index], yt=[f"{a} ({b})" for a, b in ratio.columns], rot=0, thr=2, fs=9)
     ax.images[0].set_clim(0, 2)
-    ax.set_title("LayerCAM energy on plant ÷ plant area, per class (>1 = map concentrates on the plant)", fontsize=7, loc="left")
     S.save(fig, OUT / "figS_cam_energy"); plt.close(fig)
 
 
 def figS_gap():
     g = pd.read_csv(R / "external_bean" / "gap_sensitivity.csv")
-    g = g.groupby(["set", "condition", "model", "gap_s"]).accuracy_group_weighted.mean().reset_index()
-    fig, axs = plt.subplots(1, 2, figsize=(S.DOUBLE_COL, 2.3), sharey=True, gridspec_kw={"wspace": 0.1})
+    g = g[g.training == "original"].groupby(["set", "condition", "model", "gap_s"]).accuracy_group_weighted.mean().reset_index()
+    fig, axs = plt.subplots(1, 2, figsize=(S.DOUBLE_COL, 3.9), sharey=True, gridspec_kw={"wspace": 0.08, "bottom": 0.32})
     for ax, s in zip(axs, ["ewu2024", "sirajganj2025"]):
         for m in ORDER:
             d = g[(g.set == s) & (g.model == m) & (g.condition == "raw")]
             if len(d):
                 ax.plot(d.gap_s, d.accuracy_group_weighted * 100, lw=0.8, marker="o", ms=1.5, label=NAME[m])
-        ax.set_xlabel("Burst gap used for grouping (s)"); ax.set_title(f"{s}, raw photos", fontsize=7, loc="left")
-    axs[0].set_ylabel("Group-weighted accuracy (%)"); axs[0].legend(frameon=False, fontsize=4.8, ncol=2)
-    fig.suptitle("External hyacinth bean test: sensitivity to the burst-grouping gap", fontsize=7, y=1.03)
+        ax.set_xlabel("Burst gap used for grouping (s)"); ax.set_title({"ewu2024": "EWU 2024", "sirajganj2025": "Sirajganj 2025"}[s] + ", raw photographs", fontsize=9, loc="left")
+    axs[0].set_ylabel("Group-weighted accuracy (%)"); fig.legend(*axs[0].get_legend_handles_labels(), frameon=False, fontsize=9, ncol=4, loc="lower center", bbox_to_anchor=(0.5, -0.02))
     S.save(fig, OUT / "figS_gap_sensitivity"); plt.close(fig)
 
 
 def figS_source():
     b = pd.read_csv(R / "source" / "bean_healthy_by_source_per_model.csv").set_index("model").reindex(ORDER)
-    fig, ax = plt.subplots(figsize=(S.SINGLE_COL, 2.5))
+    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 3.3))
     y = np.arange(len(ORDER))[::-1]
     for col, c, mk, lab in [("Mojumdar (PNG)", S.SOURCE_COLORS["public_[37]"], "o", "Mojumdar et al. photos (PNG)"),
                             ("authors (JPG)", S.SOURCE_COLORS["authors_phone"], "D", "authors' phone photos (JPG)")]:
-        ax.scatter(b[col], y, marker=mk, s=14, color=c, label=lab, zorder=3)
+        ax.scatter(b[col], y, marker=mk, s=26, color=c, label=lab, zorder=3)
     ax.set_yticks(y, [NAME[m] for m in ORDER]); ax.set_xlim(93, 100.5)
     ax.set_xlabel("Bean healthy test accuracy (%)")
-    ax.legend(frameon=False, fontsize=5.5, loc="upper center", bbox_to_anchor=(0.4, -0.22), ncol=1)
-    ax.set_title("Bean healthy accuracy by photo source", fontsize=7, loc="left")
+    ax.legend(frameon=False, fontsize=9, loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2)
     S.save(fig, OUT / "figS_source"); plt.close(fig)
 
 
 def figS_leakfree_class():
     t = pd.read_csv(R / "leakfree" / "test_accuracy_by_class.csv").set_index("label").reindex(CLASSES)
-    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 2.4))
+    fig, ax = plt.subplots(figsize=(S.DOUBLE_COL, 3.6))
     x = np.arange(len(CLASSES))
     for k, (c, n, lab, col, mk) in enumerate([("full", "n_full", "full test", "#2C5AA0", "o"), ("leak_free", "n_lf", "leak-free", "#1B9E8F", "D"),
                                               ("strict", "n_strict", "DINOv2-strict", "#8250A8", "s")]):
-        ax.scatter(x + (k - 1) * 0.22, t[c], marker=mk, s=16, color=col, label=lab, zorder=3)
+        ax.scatter(x + (k - 1) * 0.3, t[c], marker=mk, s=16, color=col, label=lab, zorder=3)
         for xi, v, nn in zip(x, t[c], t[n]):
-            ax.text(xi + (k - 1) * 0.22, v - 0.35, f"{int(nn)}", ha="center", va="top", fontsize=4.6, color=col)
+            ax.text(xi + (k - 1) * 0.3, v - 0.2, f"{int(nn)}", ha="center", va="top", fontsize=F_NOTE, color=col)
     ax.set_ylim(93.5, 100.6); ax.set_xticks(x, AB); ax.set_ylabel("Accuracy (%), mean of 30 runs")
-    ax.legend(frameon=False, ncol=3, fontsize=6, loc="lower left")
-    ax.set_title("Per-class accuracy on the full, leak-free and DINOv2-strict test subsets (numbers = images)", fontsize=7, loc="left")
+    ax.legend(frameon=False, ncol=3, fontsize=9, loc="lower right")
     S.save(fig, OUT / "figS_leakfree_class"); plt.close(fig)
 
 
@@ -533,7 +529,13 @@ def figS_copy_examples():
 SHORT_ = {"Bean_Halo_Blight": "Halo blight", "Bean_Healthy": "Bean healthy", "Bean_No_Disease": "No disease"}
 
 
+def _fonts():
+    plt.rcParams.update({"font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9, "xtick.labelsize": 8.5, "ytick.labelsize": 8.5,
+                         "legend.fontsize": 8.5})
+
+
 def main():
+    _fonts()
     (OUT / "tables").mkdir(exist_ok=True)
     for f in [fig_dataset, fig_confusion_perclass, fig_xai_maps, figS_quality, figS_curves, figS_confusions, figS_roc_pr,
               figS_reliability, figS_tsne, figS_stats, figS_finetune, figS_cv, figS_stress_all, figS_nobg,

@@ -192,11 +192,14 @@ def t_external():
         "Only label-matched classes scored. Crop-known = prediction restricted to the classes of the right crop.")
     put("TS6", "External sets: images expected and found", pd.concat([pd.read_csv(R / "external" / "external_counts.csv"),
                                                                      pd.read_csv(R / "external_bean" / "external_counts.csv")]))
-    put("TS7", "Where external bottle-gourd predictions go (% of images, mean over models)", pd.read_csv(R / "external" / "external_where_predictions_go.csv"))
-    gs = pd.read_csv(R / "external_bean" / "gap_sensitivity.csv").groupby(["set", "condition", "gap_s"]).agg(
+    w = pd.read_csv(R / "extra" / "where_predictions_go.csv")
+    w[CLASSES] = w[CLASSES].round(1)
+    put("TS7", "Classes predicted for the external photographs (% of images, mean over the ten original models)",
+        w.rename(columns={"condition": "variant"}).replace({"variant": {"raw": "raw photo", "plant_on_white": "plant on white"}}))
+    gs = pd.read_csv(R / "external_bean" / "gap_sensitivity.csv").query("training == 'original'").groupby(["set", "condition", "gap_s"]).agg(
         groups=("groups", "mean"), acc=("accuracy_group_weighted", "mean")).reset_index()
     gs["acc"] = (gs.acc * 100).round(1)
-    put("TS8", "External hyacinth bean: burst-gap sensitivity (mean over models)", gs)
+    put("TS8", "External hyacinth bean: burst-gap sensitivity (mean over the ten original models)", gs)
 
 
 def t_adapt():
@@ -218,6 +221,42 @@ def t_ibean():
         "Official split (128 test) and our grouped split (195 test). No duplicates found in iBean.")
 
 
+def _extra():
+    """Tables from tools/extra_checks.py."""
+    X = R / "extra"
+    nm = lambda d: d.assign(Model=d.model.map(NAME)).set_index("model").loc[ORDER].reset_index(drop=True)  # noqa: E731
+    pct = lambda s: s.map("{:.1f}".format)  # noqa: E731
+    c = nm(pd.read_csv(X / "calibration.csv"))
+    put("TS18", "Calibration on the test set before and after temperature scaling",
+        pd.DataFrame({"Model": c.Model, "Accuracy (%)": c.accuracy.map("{:.2f}".format), "Mean confidence (%)": pct(c.confidence),
+                      "ECE (%)": pct(c.ece), "Temperature": c.temperature.map("{:.2f}".format),
+                      "Mean confidence, scaled (%)": pct(c.confidence_scaled), "ECE, scaled (%)": c.ece_scaled.map("{:.2f}".format)}))
+    e, i = pd.read_csv(X / "external_confidence.csv"), pd.read_csv(X / "external_ci.csv")
+    sets = {"hasan2024": "Hasan (gourd)", "bg8": "BG-8 (gourd)", "ewu2024": "EWU (bean)", "sirajganj2025": "Sirajganj (bean)"}
+    g = pd.read_csv(X / "group_ci.csv").set_index("model").loc[ORDER]
+    ci = lambda a, lo, hi, n: f"{a:.{n}f} ({lo:.{n}f}–{hi:.{n}f})"  # noqa: E731
+    w = pd.DataFrame({"Model": [NAME[m] for m in ORDER],
+                      "Test, by image": [ci(r.accuracy, r.image_low, r.image_high, 2) for r in g.itertuples()],
+                      "Test, by object": [ci(r.accuracy, r.group_low, r.group_high, 2) for r in g.itertuples()]})
+    for s, t in sets.items():
+        x = i[i.set == s].set_index("model").loc[ORDER]
+        w[t] = [ci(r.accuracy, r.low, r.high, 1) for r in x.itertuples()]
+    put("TS19", "95% confidence intervals of test and external accuracy", w)
+    f = pd.DataFrame({"Model": [NAME[m] for m in ORDER]})
+    for s, t in sets.items():
+        x = e[e.set == s].set_index("model").loc[ORDER]
+        f[t] = [f"{r.confidence:.0f} / {r.confidence_wrong:.0f} / {r.ece:.0f}" for r in x.itertuples()]
+    put("TS20", "Confidence on external photographs", f)
+    lf = pd.read_csv(X / "leakfree_conditions.csv")
+    lab = {"original": "original", "fg_white": "plant on white", "fg_grey": "plant on grey", "bg_only": "background only",
+           "border_only": "border only", "bright_down": "brightness ×", "bright_up": "brightness ×", "contrast": "contrast ×",
+           "blur": "blur radius ", "noise": "noise σ = ", "jpeg": "JPEG quality "}
+    name = lambda v: lab.get(v) or lab[v.rsplit("_", 1)[0]] + v.rsplit("_", 1)[1]  # noqa: E731
+    put("TS21", "Background and corruption tests on all, leak-free and strict test images",
+        pd.DataFrame({"Condition": lf.variant.map(name), "All test images": pct(lf.full), "Leak-free": pct(lf.leak_free),
+                      "Strict": pct(lf.strict), "Largest change of one model (points)": pct(lf.largest_change_of_a_model)}))
+
+
 def t_supp():
     rows = []
     for m in ORDER:
@@ -235,8 +274,10 @@ def t_supp():
     if (OUT / "mcnemar_all_pairs.csv").exists():
         put("TS14", "McNemar tests, all 45 model pairs (majority vote of seeds, Holm)", pd.read_csv(OUT / "mcnemar_all_pairs.csv"))
     put("TS15", "Gain from fine-tuning (test macro-F1 of the stage-1 and stage-2 checkpoints)", pd.read_csv(R / "table_before_after_finetune.csv"))
-    put("TS16", "Phone-photo capture dates per class", pd.read_csv(A / "phone_dates_per_class.csv"))
+    put("TS16", "Phone and capture date of the own photos per class (camera tags of the original files)",
+        pd.read_csv(A / "phone_camera_per_class.csv"), "No camera tag: re-saved files; the phone was stated by the authors, the date is not known.")
     put("TS17", "Leak-free accuracy per class (%)", pd.read_csv(R / "leakfree" / "test_accuracy_by_class.csv"))
+    _extra()
 
 
 def t_webapp():

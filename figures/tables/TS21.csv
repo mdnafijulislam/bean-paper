@@ -1,0 +1,26 @@
+Condition,All test images,Leak-free,Strict,Largest change of one model (points)
+background only,33.0,34.8,40.8,5.4
+blur radius 1,99.8,99.8,99.8,0.2
+blur radius 2,99.8,99.8,99.8,0.2
+blur radius 4,96.5,96.9,97.3,5.1
+blur radius 8,80.6,80.6,81.7,7.2
+border only,28.3,28.5,33.9,2.8
+brightness ×0.4,90.2,89.7,90.1,2.4
+brightness ×0.6,97.3,97.3,97.2,0.7
+brightness ×0.8,99.7,99.8,99.7,0.2
+brightness ×1.2,99.5,99.5,99.3,0.2
+brightness ×1.4,98.7,98.5,98.3,0.5
+brightness ×1.6,95.3,95.0,94.8,0.8
+contrast ×0.4,94.9,94.8,94.6,0.7
+contrast ×0.6,99.3,99.2,99.1,0.7
+contrast ×0.8,99.8,99.8,99.7,0.1
+plant on grey,89.5,89.4,89.2,3.4
+plant on white,96.2,95.5,94.1,2.2
+JPEG quality 10,96.3,96.7,96.2,2.3
+JPEG quality 20,99.3,99.5,99.2,0.5
+JPEG quality 50,99.7,99.8,99.7,0.2
+noise σ = 10,99.5,99.5,99.2,0.1
+noise σ = 20,97.4,97.2,96.9,0.8
+noise σ = 40,65.9,65.4,66.1,3.6
+noise σ = 5,99.7,99.7,99.5,0.2
+original,99.8,99.8,99.7,0.2
