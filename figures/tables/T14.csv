@@ -1,6 +1,6 @@
 Measurement,How it was measured,Redmi Note 11,iPhone 14 Plus,Windows PC,Test computer
 Model file (MB),ONNX file with the LayerCAM step,29.6,29.6,29.6,29.6
-First download (MB),"all files of the app, compressed",34.3,34.3,34.3,34.3
+First download (MB),"all files of the app, as sent by the web server",30.5,30.5,30.5,30.5
 Model start (s),after the download,2.6,0.4,3.3,1.0
 Whole check of one photo (ms),repeated runs on one 3000 × 4000 JPEG photo,4420 (4727),584 (596),2599 (5168),1258 (1724)
 Opening the photo (ms),part of the whole check: JPEG decoding,246 (355),77 (83),223 (319),164 (185)

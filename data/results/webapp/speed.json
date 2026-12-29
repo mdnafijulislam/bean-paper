@@ -31,6 +31,5 @@
  "renderer_peak_memory_MB": 756.046875,
  "model_file_MB": 29.626468,
  "runtime_file_MB": 14.848852,
- "all_files_MB": 45.466336,
- "all_files_gzip_MB": 34.302449
+ "all_files_MB": 45.466336
 }

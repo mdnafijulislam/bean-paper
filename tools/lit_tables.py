@@ -187,7 +187,7 @@ def gap_table() -> pd.DataFrame:
          "and EfficientNetV2-B0"),
         ("G8 Plant parts", "Few studies cover leaves with pods or fruits", "Pods: Gomez et al. 2024 (one "
          "disease); fruit: Nuhash et al. 2025 (bottle gourd), Raufer et al. 2025 (cucumber)", "leaf, pod and fruit classes in one model",
-         "per-class F1 for every part (Fig. 4d)"),
+         "per-class F1 for every part (Fig. 5d)"),
     ]
     return pd.DataFrame(rows, columns=["Gap", "Missing in published work", "Why it matters", "What this study does",
                                        "Result here"])
