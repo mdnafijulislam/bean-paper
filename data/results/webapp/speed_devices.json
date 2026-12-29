@@ -1,27 +1,28 @@
 {
- "note": "Text shown by the app's own speed test (About page), run by an author on 27 December 2026; browser-reported core count and memory",
+ "note": "Text shown by the app's own speed test (About page), run by an author on 29 December 2026 after app pull request 8 went live; browser-reported core count and memory. The text does not name the app version; the model and preparation times fit ConvNeXt-T with the close-up step.",
+ "model": "ConvNeXt-T, notebook 15",
  "android": {
   "device": "Xiaomi Redmi Note 11, Android 13",
   "browser": "Chrome 159",
   "cores": 8,
   "memoryGB": 4,
   "runs": 50,
-  "startMs": 2585,
+  "startMs": 2596,
   "total": {
-   "median": 1283,
-   "p95": 1373
+   "median": 4420,
+   "p95": 4727
   },
   "decode": {
-   "median": 276,
-   "p95": 310
+   "median": 246,
+   "p95": 355
   },
   "prepare": {
-   "median": 791,
-   "p95": 808
+   "median": 1607,
+   "p95": 1652
   },
   "model": {
-   "median": 200,
-   "p95": 237
+   "median": 2528,
+   "p95": 2720
   }
  },
  "iphone": {
@@ -30,22 +31,22 @@
   "cores_reported": 4,
   "memoryGB": null,
   "runs": 50,
-  "startMs": 362,
+  "startMs": 407,
   "total": {
-   "median": 206,
-   "p95": 237
+   "median": 584,
+   "p95": 596
   },
   "decode": {
-   "median": 85,
-   "p95": 110
+   "median": 77,
+   "p95": 83
   },
   "prepare": {
-   "median": 96,
-   "p95": 105
+   "median": 178,
+   "p95": 185
   },
   "model": {
-   "median": 24,
-   "p95": 27
+   "median": 324,
+   "p95": 330
   }
  },
  "pc": {
@@ -54,22 +55,22 @@
   "cores": 4,
   "memoryGB": 8,
   "runs": 50,
-  "startMs": 863,
+  "startMs": 3301,
   "total": {
-   "median": 773,
-   "p95": 841
+   "median": 2599,
+   "p95": 5168
   },
   "decode": {
-   "median": 216,
-   "p95": 259
+   "median": 223,
+   "p95": 319
   },
   "prepare": {
-   "median": 479,
-   "p95": 550
+   "median": 1351,
+   "p95": 3279
   },
   "model": {
-   "median": 67,
-   "p95": 87
+   "median": 972,
+   "p95": 2225
   }
  }
 }

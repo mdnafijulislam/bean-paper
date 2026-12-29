@@ -1,0 +1,17 @@
+{
+ "run": "loso__convnext_tiny__hasan2024__swap0.4__seed123",
+ "model": "convnext_tiny",
+ "seed": 123,
+ "held_out": "hasan2024",
+ "final": false,
+ "swap": 0.4,
+ "best_epoch": 3,
+ "val_score": 0.9930783113241065,
+ "minutes": 8.241173108418783,
+ "held_out_accuracy": 0.8717735220649458,
+ "held_out_accuracy_groups": 0.9260711370329737,
+ "held_out_recall_Gourd_Downy_Mildew": 0.7748538011695907,
+ "held_out_recall_Gourd_Healthy_Leaf": 1.0,
+ "swapped_accuracy": 0.9867768595041322,
+ "val_accuracy": 0.9941927990708479
+}

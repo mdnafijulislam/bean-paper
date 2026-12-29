@@ -161,7 +161,6 @@ def split_n(man):
 def fig_overview():
     man = pd.read_csv(A / "split_manifest.csv")
     rep = json.loads((A / "audit_report.json").read_text())
-    comp = pd.read_csv(R / "table_compute.csv").set_index("model")
     strict = len(json.loads((R / "leakfree" / "dino_strict_test_ids.json").read_text()))
     tr, va, te = split_n(man); lf = int(man.leak_free_test.sum())
     d = Diagram("Fig1_workflow", 1044, 1254)
@@ -259,8 +258,7 @@ def fig_overview():
     hp = hb - 48
     phone = d.box(10, 45, 60, hp, "", fill="#2B2F36", stroke="#2B2F36", parent=P[4], arc=8)
     d.image(4, 8, 52, hp - 22, fit(sample("Bean_Halo_Blight"), 52 / (hp - 22)), phone, frame="none")
-    mm = comp.loc["mobilenetv3_large"]
-    txt(P[4], 78, 43, 324, [f"MobileNetV3-L, {mm.params_M:.1f} M parameters, {mm.cpu_ms_mean:.0f} ms/photo on CPU, class + map", "runs in the phone browser, also<br>without internet"])
+    txt(P[4], 78, 43, 324, ["ConvNeXt-T, trained again<br>with photos of other groups", "runs in the phone browser, also<br>without internet"])
 
     # ---- links between the panels
     d.edge(p1, p2, out=(1, 0.5), into=(0, 0.5), lw=3)
@@ -441,15 +439,15 @@ def fig_webapp():
     To exchange a screen, replace the PNG and run this function again, or use Edit Image in draw.io; the phones take the
     height of the screenshots."""
     C = STAGE["app"]
-    screens = [("a", "Add a photo", "upload", "Take a photo or choose one; the plant can be named."),
-               ("b", "Result", "result", "One class, and a map of where the model looked."),
-               ("c", "Advice", "advice", "Symptoms, what to do now, and prevention."),
-               ("d", "Warning", "warning", "“Not sure”: closest match and what to do.")]
+    screens = [("a", "Add a photo", "upload", "Take a photo or choose one."),
+               ("b", "Result", "result", "One class, how sure the app is, and a map of where the model looked."),
+               ("c", "Advice", "advice", "Symptoms, what to do now, and prevention; also as a PDF report with preview."),
+               ("d", "Not recognised", "unknown", "No disease and no remedy; the app asks for the plant.")]
     shots = [Image.open(PHOTOS / "webapp" / f"{f}.png") for _, _, f, _ in screens]
     pw, sw = 251, 237
     sh = round(sw * max(im.height / im.width for im in shots))
     y = 36 + sh + 34 + 86
-    d = Diagram("Fig14_webapp", 1044, y + 276)
+    d = Diagram("Fig14_webapp", 1044, y + 362)
     for k, ((l, t, _, s), im) in enumerate(zip(screens, shots)):
         x = 4 + k * 261.6
         d.label(l, t, 2, x=x)
@@ -460,20 +458,22 @@ def fig_webapp():
 
     # ---- e: flow
     d.label("e", "How the app works", y)
-    g = d.box(4, y + 36, 1036, 236, "", fill="#FBF8F2", stroke=C, dashed=1, container=1, collapsible=0)
+    g = d.box(4, y + 36, 1036, 322, "", fill="#FBF8F2", stroke=C, dashed=1, container=1, collapsible=0)
     d.text(10, 6, 1016, 28, "Every step runs on the phone, in the web browser. The photo is never uploaded.", g, color=MUTED, align="center")
-    y, h = 80, 108
-    a = node(d, 10, y, 118, h, two("Photo", "camera<br>or gallery"), C, g)
-    b = node(d, 156, y, 162, h, two("Preprocessing", "upright, resize,<br>centre crop<br>to 224 px"), C, g)
-    c = node(d, 346, y, 178, h, two("MobileNetV3-L", "10 class<br>probabilities and<br>LayerCAM map"), C, g, f=0.25)
-    q = d.cell(550, 44, 238, 180, "Top<br>probability<br>below the limit<br>of the class?", g, base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0",
-               strokeColor=C, strokeWidth=1.5)
-    no = node(d, 846, 46, 180, 82, two("Result", "class, map<br>and advice"), STAGE["eval"], g, f=0.18)
-    yes = node(d, 846, 142, 180, 82, two("Warning", "“Not sure” and<br>what to do"), "#C0392B", g, f=0.12)
-    d.edge(a, b, parent=g); d.edge(b, c, parent=g); d.edge(c, q, parent=g)
-    for n, t in ((no, "no"), (yes, "yes")):
-        d.edge(q, n, "", parent=g, out=(1, 0.5), into=(0, 0.5))
-    d.text(776, 62, 32, 24, "no", g, color=MUTED, align="right"); d.text(770, 184, 38, 24, "yes", g, color=MUTED, align="right")
+    y, h, dh = 54, 134, 150
+    a = node(d, 8, y, 98, h, two("Photo", "camera<br>or gallery"), C, g)
+    b = node(d, 130, y, 150, h, two("Preparation", "close-up of a<br>small plant,<br>centre crop<br>to 224 px"), C, g)
+    c = node(d, 304, y, 176, h, two("ConvNeXt-T", "plant score,<br>10 class proba-<br>bilities, map"), C, g, f=0.25)
+    ask = lambda x, w, t: d.cell(x, y + h / 2 - dh / 2, w, dh, t, g, base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0", strokeColor=C, strokeWidth=1.5)  # noqa: E731
+    q1, q2 = ask(504, 156, "Bean or<br>gourd?"), ask(700, 156, "One class<br>at least<br>81%?")
+    ok = node(d, 896, y, 132, h, two("Result", "class, map,<br>advice, PDF"), STAGE["eval"], g, f=0.18)
+    no1 = node(d, 452, 230, 250, 82, two("No bean or gourd found", "asks for another photo"), "#C0392B", g, f=0.12)
+    no2 = node(d, 718, 230, 310, 82, two("Not recognised", "asks for the plant or a new photo"), "#C0392B", g, f=0.12)
+    for u, v in ((a, b), (b, c), (c, q1), (q1, q2), (q2, ok)):
+        d.edge(u, v, parent=g)
+    d.edge(q1, no1, "", parent=g, out=(0.5, 1), into=((504 + 78 - 452) / 250, 0)); d.edge(q2, no2, "", parent=g, out=(0.5, 1), into=((700 + 78 - 718) / 310, 0))
+    d.text(660, 90, 38, 24, "yes", g, color=MUTED, align="center"); d.text(856, 90, 38, 24, "yes", g, color=MUTED, align="center")
+    d.text(590, 200, 34, 24, "no", g, color=MUTED); d.text(786, 200, 34, 24, "no", g, color=MUTED)
     write(d, OUT / "Fig14.drawio")
 
 

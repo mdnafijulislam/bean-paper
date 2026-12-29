@@ -1,0 +1,30 @@
+{
+ "draws_per_epoch": 3000,
+ "batch": 32,
+ "head_epochs": 3,
+ "epochs": 15,
+ "patience": 5,
+ "head_lr": 0.001,
+ "label_smoothing": 0.1,
+ "weight_decay": 0.05,
+ "swap": 0.4,
+ "workers": 2,
+ "pretrained": true,
+ "model": "convnext_tiny",
+ "seed": 42,
+ "held_out": "sirajganj2025",
+ "final": true,
+ "lr_backbone": 0.0001,
+ "train_photos": {
+  "ours": 2916,
+  "hasan2024": 1031,
+  "ewu2024": 943,
+  "bg8": 443
+ },
+ "val_photos": {
+  "ours": 616,
+  "hasan2024": 170,
+  "ewu2024": 165,
+  "bg8": 80
+ }
+}

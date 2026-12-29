@@ -1,0 +1,79 @@
+{
+ "all": {
+  "photos": 4122,
+  "right": 4110,
+  "Not recognised": 8,
+  "No bean or gourd found": 3,
+  "wrong name": 1
+ },
+ "by_split": {
+  "test": {
+   "photos": 590,
+   "right": 586,
+   "Not recognised": 3,
+   "No bean or gourd found": 1
+  },
+  "train": {
+   "photos": 2916,
+   "right": 2912,
+   "Not recognised": 3,
+   "No bean or gourd found": 1
+  },
+  "val": {
+   "photos": 616,
+   "right": 612,
+   "Not recognised": 2,
+   "No bean or gourd found": 1,
+   "wrong name": 1
+  }
+ },
+ "by_class": {
+  "Bacterial_Pathogen": {
+   "photos": 414,
+   "right": 414
+  },
+  "Bean_Halo_Blight": {
+   "photos": 231,
+   "right": 231
+  },
+  "Bean_Healthy": {
+   "photos": 991,
+   "right": 988,
+   "Not recognised": 2,
+   "No bean or gourd found": 1
+  },
+  "Bean_No_Disease": {
+   "photos": 420,
+   "right": 416,
+   "Not recognised": 4
+  },
+  "Bean_Yellow_Mosaic": {
+   "photos": 393,
+   "right": 391,
+   "Not recognised": 2
+  },
+  "Gourd_Blossom_Rot": {
+   "photos": 303,
+   "right": 302,
+   "wrong name": 1
+  },
+  "Gourd_Downy_Mildew": {
+   "photos": 404,
+   "right": 404
+  },
+  "Gourd_Gray_Mold": {
+   "photos": 399,
+   "right": 399
+  },
+  "Gourd_Healthy": {
+   "photos": 161,
+   "right": 160,
+   "No bean or gourd found": 1
+  },
+  "Gourd_Healthy_Leaf": {
+   "photos": 406,
+   "right": 405,
+   "No bean or gourd found": 1
+  }
+ }
+}

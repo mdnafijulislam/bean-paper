@@ -1,0 +1,15 @@
+{
+ "scores": {
+  "convnext_tiny": 0.7918,
+  "mobilenetv2": 0.617,
+  "mobilenetv3_large": 0.5537
+ },
+ "small": "mobilenetv2",
+ "big_margin": 0.05,
+ "big_wins": true,
+ "finalists": [
+  "mobilenetv2",
+  "convnext_tiny"
+ ],
+ "app_model": "convnext_tiny"
+}

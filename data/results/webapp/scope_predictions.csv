@@ -1,0 +1,2077 @@
+file,kind,state,app_pred,scope,app_confidence
+bg8_Gourd_Downy_Mildew_0.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,8.267,0.93081
+bg8_Gourd_Downy_Mildew_1.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,6.664,0.92884
+bg8_Gourd_Downy_Mildew_2.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,6.649,0.93284
+bg8_Gourd_Downy_Mildew_3.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,6.716,0.93099
+bg8_Gourd_Downy_Mildew_4.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,8.568,0.93163
+bg8_Gourd_Downy_Mildew_5.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,6.794,0.92385
+bg8_Gourd_Healthy_Leaf_0.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,9.245,0.93365
+bg8_Gourd_Healthy_Leaf_1.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,8.684,0.93179
+bg8_Gourd_Healthy_Leaf_2.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,8.83,0.95042
+bg8_Gourd_Healthy_Leaf_3.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,8.54,0.93395
+bg8_Gourd_Healthy_Leaf_4.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,8.302,0.91511
+bg8_Gourd_Healthy_Leaf_5.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,5.652,0.94916
+ewu2024_Bean_Healthy_0.jpg,"bean or gourd, other teams",ok,Bean_Healthy,7.488,0.92973
+ewu2024_Bean_Healthy_1.jpg,"bean or gourd, other teams",ok,Bean_Healthy,5.515,0.93828
+ewu2024_Bean_Healthy_2.jpg,"bean or gourd, other teams",ok,Bean_Healthy,2.677,0.92667
+ewu2024_Bean_Healthy_3.jpg,"bean or gourd, other teams",ok,Bean_Healthy,6.677,0.92515
+ewu2024_Bean_Healthy_4.jpg,"bean or gourd, other teams",ok,Bean_Healthy,4.807,0.92535
+ewu2024_Bean_Healthy_5.jpg,"bean or gourd, other teams",ok,Bean_Healthy,8.089,0.92836
+ewu2024_Bean_Yellow_Mosaic_0.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,11.073,0.92755
+ewu2024_Bean_Yellow_Mosaic_1.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,8.367,0.92803
+ewu2024_Bean_Yellow_Mosaic_2.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,8.04,0.94047
+ewu2024_Bean_Yellow_Mosaic_3.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,7.711,0.93364
+ewu2024_Bean_Yellow_Mosaic_4.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,11.344,0.92842
+ewu2024_Bean_Yellow_Mosaic_5.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,8.38,0.9326
+hasan2024_Gourd_Downy_Mildew_0.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,8.033,0.92547
+hasan2024_Gourd_Downy_Mildew_1.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,7.443,0.92985
+hasan2024_Gourd_Downy_Mildew_2.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,6.787,0.94141
+hasan2024_Gourd_Downy_Mildew_3.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,6.685,0.93792
+hasan2024_Gourd_Downy_Mildew_4.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,7.555,0.92409
+hasan2024_Gourd_Downy_Mildew_5.jpg,"bean or gourd, other teams",ok,Gourd_Downy_Mildew,7.998,0.90456
+hasan2024_Gourd_Healthy_Leaf_0.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,9.269,0.92992
+hasan2024_Gourd_Healthy_Leaf_1.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,7.836,0.93293
+hasan2024_Gourd_Healthy_Leaf_2.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,9.756,0.9364
+hasan2024_Gourd_Healthy_Leaf_3.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,10.528,0.92478
+hasan2024_Gourd_Healthy_Leaf_4.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,9.467,0.93747
+hasan2024_Gourd_Healthy_Leaf_5.jpg,"bean or gourd, other teams",ok,Gourd_Healthy_Leaf,7.851,0.92982
+sirajganj2025_Bean_Healthy_0.jpg,"bean or gourd, other teams",ok,Bean_Healthy,5.364,0.92297
+sirajganj2025_Bean_Healthy_1.jpg,"bean or gourd, other teams",ok,Bean_Healthy,2.259,0.92863
+sirajganj2025_Bean_Healthy_2.jpg,"bean or gourd, other teams",ok,Bean_Healthy,5.335,0.93156
+sirajganj2025_Bean_Healthy_3.jpg,"bean or gourd, other teams",ok,Bean_Healthy,6.122,0.92163
+sirajganj2025_Bean_Healthy_4.jpg,"bean or gourd, other teams",ok,Bean_Healthy,3.96,0.87624
+sirajganj2025_Bean_Healthy_5.jpg,"bean or gourd, other teams",ok,Bean_Healthy,3.808,0.93741
+sirajganj2025_Bean_Yellow_Mosaic_0.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,5.155,0.93877
+sirajganj2025_Bean_Yellow_Mosaic_1.jpg,"bean or gourd, other teams",ok,Bean_Healthy,2.724,0.9401
+sirajganj2025_Bean_Yellow_Mosaic_2.jpg,"bean or gourd, other teams",ok,Bean_Healthy,7.741,0.92945
+sirajganj2025_Bean_Yellow_Mosaic_3.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,5.174,0.91306
+sirajganj2025_Bean_Yellow_Mosaic_4.jpg,"bean or gourd, other teams",ok,Bean_Yellow_Mosaic,6.619,0.92999
+sirajganj2025_Bean_Yellow_Mosaic_5.jpg,"bean or gourd, other teams",ok,Bean_Healthy,6.9,0.93733
+flavia_3151.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-14.978,0.91582
+flavia_2411.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-8.164,0.36736
+flavia_3501.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-1.742,0.78357
+flavia_2619.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy,-8.655,0.54584
+flavia_2533.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.139,0.93525
+flavia_3611.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.892,0.95573
+flavia_3403.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.147,0.84349
+flavia_3375.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.293,0.55649
+flavia_2669.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.437,0.55557
+flavia_3200.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.919,0.90471
+flavia_3103.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.21,0.8868
+flavia_2389.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-9.191,0.39624
+flavia_3070.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.96,0.90154
+flavia_3128.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.083,0.93201
+flavia_2503.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.403,0.93205
+flavia_3374.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.575,0.32243
+flavia_2472.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.647,0.26278
+flavia_3230.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.101,0.56177
+flavia_3473.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-2.282,0.69212
+flavia_3358.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.062,0.75587
+flavia_3317.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.292,0.58821
+flavia_3544.jpg,single leaf of another plant on white (Flavia),ok,Bean_Healthy,1.308,0.92183
+flavia_3534.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.138,0.88078
+flavia_3183.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.844,0.91867
+flavia_3293.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.305,0.82027
+flavia_2381.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-9.429,0.33984
+flavia_2433.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-2.177,0.49774
+flavia_2633.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy,-9.808,0.22838
+flavia_3137.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.25,0.9438
+flavia_3098.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.184,0.88098
+flavia_3341.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.785,0.76419
+flavia_2417.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-9.86,0.35902
+flavia_3162.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-15.164,0.89853
+flavia_3425.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-11.438,0.75132
+flavia_2531.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-0.375,0.92415
+flavia_3502.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.064,0.63388
+flavia_3356.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.719,0.54735
+flavia_2477.jpg,single leaf of another plant on white (Flavia),unknown,Gourd_Downy_Mildew,0.095,0.32161
+flavia_3328.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.55,0.75458
+flavia_3383.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.186,0.48847
+flavia_2473.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-1.377,0.31537
+flavia_3429.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.917,0.85026
+flavia_3284.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.898,0.54028
+flavia_3040.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.133,0.92201
+flavia_3339.jpg,single leaf of another plant on white (Flavia),other,Bean_Halo_Blight,-5.939,0.30658
+flavia_2652.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-11.255,0.29286
+flavia_3540.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.508,0.7345
+flavia_3436.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.296,0.86413
+flavia_2576.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.728,0.3736
+flavia_3068.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.636,0.89459
+flavia_3402.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.218,0.81749
+flavia_3554.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.125,0.78048
+flavia_3573.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.962,0.92254
+flavia_3302.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-5.371,0.35812
+flavia_2413.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-9.238,0.42628
+flavia_3050.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.172,0.91128
+flavia_2641.jpg,single leaf of another plant on white (Flavia),other,Bean_No_Disease,-10.983,0.26169
+flavia_2553.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.202,0.34096
+flavia_3168.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.469,0.91938
+flavia_2604.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.378,0.39732
+flavia_3524.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.852,0.8373
+flavia_3294.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.777,0.61767
+flavia_3379.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.945,0.78823
+flavia_3578.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-0.878,0.91981
+flavia_3205.jpg,single leaf of another plant on white (Flavia),ok,Bean_Halo_Blight,0.356,0.84856
+flavia_3470.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.585,0.89571
+flavia_2565.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.743,0.41453
+flavia_3290.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.822,0.8966
+flavia_3054.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.664,0.9124
+flavia_3586.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.81,0.96024
+flavia_2595.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.611,0.36522
+flavia_3110.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.069,0.93552
+flavia_3170.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.878,0.93937
+flavia_3034.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.616,0.93899
+flavia_2653.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy,-10.518,0.29626
+flavia_3246.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.964,0.33514
+flavia_3278.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.832,0.78052
+flavia_2358.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-9.035,0.39158
+flavia_3215.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.381,0.9255
+flavia_3392.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.601,0.84774
+flavia_3512.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.899,0.83566
+flavia_3518.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.03,0.87875
+flavia_3496.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.063,0.47205
+flavia_3037.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.785,0.9278
+flavia_3350.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.618,0.85765
+flavia_2512.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-0.786,0.92776
+flavia_3332.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.916,0.76529
+flavia_3113.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-14.807,0.60108
+flavia_2561.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.403,0.40882
+flavia_3335.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.425,0.89851
+flavia_2664.jpg,single leaf of another plant on white (Flavia),other,Bean_No_Disease,-9.146,0.39428
+flavia_3288.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.192,0.69579
+flavia_2431.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-3.702,0.63306
+flavia_3214.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.846,0.91197
+flavia_2667.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.38,0.55941
+flavia_3196.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.802,0.88646
+flavia_3118.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.641,0.93755
+flavia_2507.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.338,0.9218
+flavia_2490.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.284,0.92831
+flavia_3268.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.752,0.50454
+flavia_3159.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-14.126,0.8868
+flavia_3192.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.404,0.91606
+flavia_2567.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.768,0.57963
+flavia_3338.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.93,0.72545
+flavia_3346.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.37,0.46836
+flavia_3435.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.181,0.77114
+flavia_3451.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.942,0.86905
+flavia_3044.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.503,0.90306
+flavia_3476.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-3.476,0.46104
+flavia_2450.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-3.033,0.32936
+flavia_2523.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.958,0.92764
+flavia_3154.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-12.885,0.93286
+flavia_2385.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-8.098,0.37793
+flavia_2651.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-10.02,0.35924
+flavia_2517.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.456,0.92802
+flavia_2455.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-1.432,0.40858
+flavia_2422.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-8.611,0.40897
+flavia_3351.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.272,0.29459
+flavia_3026.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.077,0.92916
+flavia_3506.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-1.817,0.82486
+flavia_3553.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.949,0.89807
+flavia_3590.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.381,0.91908
+flavia_3244.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.27,0.73369
+flavia_3241.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.107,0.5897
+flavia_2519.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-0.812,0.93326
+flavia_3352.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.917,0.53684
+flavia_2514.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.414,0.93197
+flavia_2485.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-0.428,0.2756
+flavia_3161.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.482,0.9417
+flavia_3260.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.811,0.35401
+flavia_3213.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.979,0.92336
+flavia_3417.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.686,0.69427
+flavia_3601.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.931,0.91679
+flavia_3258.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.456,0.70062
+flavia_2496.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-0.09,0.92943
+flavia_2504.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.037,0.93144
+flavia_3615.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.351,0.92864
+flavia_3419.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.948,0.7599
+flavia_3229.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.137,0.76503
+flavia_3134.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.067,0.93668
+flavia_3603.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.193,0.92359
+flavia_3030.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.976,0.92163
+flavia_3292.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.907,0.82151
+flavia_3509.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.461,0.61533
+flavia_3295.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.273,0.81219
+flavia_2632.jpg,single leaf of another plant on white (Flavia),other,Bean_No_Disease,-10.009,0.31466
+flavia_3071.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.749,0.90655
+flavia_3291.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.248,0.84173
+flavia_2606.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.253,0.42458
+flavia_2391.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-8.105,0.3325
+flavia_3144.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.701,0.9265
+flavia_3212.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.581,0.90931
+flavia_3614.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.349,0.96541
+flavia_3206.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.983,0.9097
+flavia_3239.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.045,0.30426
+flavia_3009.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.391,0.89245
+flavia_3548.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.828,0.92691
+flavia_2569.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-12.61,0.23477
+flavia_3481.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.475,0.88403
+flavia_3087.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.096,0.93354
+flavia_2400.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-9.231,0.40573
+flavia_2409.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-8.909,0.31103
+flavia_3150.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-11.579,0.94565
+flavia_2528.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.172,0.92285
+flavia_3365.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.206,0.44561
+flavia_2459.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-3.897,0.42354
+flavia_3562.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.013,0.88469
+flavia_3388.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.258,0.76379
+flavia_2616.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.449,0.414
+flavia_3349.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.625,0.82615
+flavia_3051.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.521,0.9101
+flavia_3139.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.728,0.96658
+flavia_3457.jpg,single leaf of another plant on white (Flavia),unknown,Gourd_Healthy_Leaf,0.431,0.74405
+flavia_3275.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.122,0.89218
+flavia_3432.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-12.647,0.69581
+flavia_3542.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.828,0.91226
+flavia_3003.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.168,0.91926
+flavia_3022.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.543,0.92414
+flavia_3401.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.104,0.80828
+flavia_3308.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.879,0.70015
+flavia_3567.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.451,0.92009
+flavia_3394.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-10.845,0.7025
+flavia_3619.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.992,0.94521
+flavia_3368.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.74,0.49722
+flavia_2665.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.199,0.39859
+flavia_3306.jpg,single leaf of another plant on white (Flavia),ok,Bean_Healthy,1.141,0.91412
+flavia_2415.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-7.777,0.35526
+flavia_3620.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.671,0.9246
+flavia_3584.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.139,0.92857
+flavia_2631.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy,-10.813,0.34039
+flavia_3233.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.655,0.66988
+flavia_3449.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.213,0.82343
+flavia_3143.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.781,0.92794
+flavia_3595.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.005,0.92156
+flavia_3440.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.369,0.70252
+flavia_3602.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.056,0.91912
+flavia_3495.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.684,0.88312
+flavia_3560.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.15,0.60068
+flavia_2583.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-12.547,0.24097
+flavia_3122.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.389,0.91072
+flavia_3323.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.016,0.70593
+flavia_3218.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.593,0.91105
+flavia_2464.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.117,0.4307
+flavia_2361.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-8.144,0.42847
+flavia_3032.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.686,0.92164
+flavia_2562.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-14.069,0.39197
+flavia_2495.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.221,0.93403
+flavia_2449.jpg,single leaf of another plant on white (Flavia),other,Gourd_Downy_Mildew,-2.293,0.47976
+flavia_3448.jpg,single leaf of another plant on white (Flavia),ok,Gourd_Healthy_Leaf,0.726,0.87856
+flavia_3395.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-9.091,0.7925
+flavia_2434.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-3.86,0.29435
+flavia_2587.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-12.708,0.29258
+flavia_2441.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-3.633,0.55869
+flavia_2545.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.61,0.92875
+flavia_3021.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.111,0.93707
+flavia_3108.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-5.581,0.91522
+flavia_2601.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.483,0.39113
+flavia_2494.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-2.309,0.93303
+flavia_2397.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-8.308,0.36955
+flavia_2671.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-11.805,0.3696
+flavia_3407.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.376,0.8245
+flavia_3002.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.915,0.92866
+flavia_3227.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-6.274,0.86216
+flavia_2390.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-9.217,0.39048
+flavia_3072.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-8.574,0.86474
+flavia_2599.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-13.334,0.69666
+flavia_3510.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-2.266,0.81302
+flavia_2527.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-3.569,0.94232
+flavia_3176.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.85,0.91215
+flavia_2610.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-11.822,0.28636
+flavia_3203.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-1.21,0.90735
+flavia_3478.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-2.641,0.51806
+flavia_2439.jpg,single leaf of another plant on white (Flavia),ok,Gourd_Downy_Mildew,0.338,0.81785
+flavia_2382.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-9.167,0.34186
+flavia_2375.jpg,single leaf of another plant on white (Flavia),other,Gourd_Healthy_Leaf,-7.838,0.3896
+flavia_3248.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-7.883,0.48173
+flavia_3327.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-0.017,0.91671
+flavia_3010.jpg,single leaf of another plant on white (Flavia),other,Bean_Healthy,-4.709,0.90831
+150.jpg,cassava leaves in the field,other,Bean_Healthy,-9.84,0.8513
+151.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-16.025,0.33223
+152.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-8.607,0.76749
+153.jpg,cassava leaves in the field,other,Bean_Healthy,-12.275,0.61816
+154.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-6.25,0.69897
+155.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-15.3,0.50631
+156.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-5.069,0.76004
+157.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-1.534,0.88052
+158.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-3.892,0.91776
+159.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-7.976,0.31947
+160.jpg,cassava leaves in the field,other,Bean_Healthy,-14.182,0.29901
+161.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-7.754,0.27812
+162.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-10.008,0.37372
+163.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-9.04,0.34438
+164.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-6.277,0.51808
+165.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-9.424,0.45636
+166.jpg,cassava leaves in the field,other,Bean_Healthy,-13.737,0.56328
+167.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-12.601,0.35703
+168.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-9.744,0.44622
+169.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-2.198,0.89879
+170.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.69,0.36963
+171.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-10.888,0.35368
+172.jpg,cassava leaves in the field,other,Bean_Healthy,-11.529,0.91779
+173.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-5.24,0.40697
+174.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-7.804,0.54673
+175.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-12.115,0.38638
+176.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.147,0.69709
+177.jpg,cassava leaves in the field,other,Bean_Healthy,-11.674,0.39914
+178.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-7.594,0.3165
+179.jpg,cassava leaves in the field,other,Bean_Healthy,-10.609,0.5013
+180.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-7.679,0.61983
+181.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-9.122,0.67492
+182.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-9.769,0.72716
+183.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-12.961,0.4689
+184.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-4.649,0.88603
+185.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-12.309,0.42642
+186.jpg,cassava leaves in the field,other,Bean_Healthy,-12.923,0.94944
+187.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-5.414,0.69852
+188.jpg,cassava leaves in the field,other,Bean_Healthy,-8.145,0.29197
+189.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-10.273,0.33365
+190.jpg,cassava leaves in the field,other,Bean_Healthy,-11.433,0.89861
+191.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-3.158,0.82288
+192.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-7.718,0.96248
+193.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-7.501,0.53927
+194.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-10.425,0.58729
+195.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-4.339,0.79468
+196.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-4.607,0.44282
+197.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-9.642,0.49513
+198.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-9.387,0.365
+199.jpg,cassava leaves in the field,other,Bean_Healthy,-11.473,0.93085
+200.jpg,cassava leaves in the field,other,Bean_Healthy,-11.074,0.34447
+201.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-11.491,0.26816
+202.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-7.956,0.5117
+203.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-12.546,0.28273
+204.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-8.532,0.83154
+205.jpg,cassava leaves in the field,other,Bean_Healthy,-11.624,0.48873
+206.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-8.411,0.55475
+207.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-5.573,0.78316
+208.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-7.777,0.67274
+209.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-5.26,0.82521
+210.jpg,cassava leaves in the field,other,Bean_Healthy,-8.519,0.93112
+211.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-9.69,0.62522
+212.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-10.106,0.46961
+213.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.081,0.54573
+214.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-5.348,0.45308
+215.jpg,cassava leaves in the field,other,Bean_Healthy,-11.686,0.42161
+216.jpg,cassava leaves in the field,other,Gourd_Healthy,-6.805,0.28831
+217.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-10.488,0.46782
+218.jpg,cassava leaves in the field,other,Bean_Healthy,-12.588,0.35646
+219.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-10.325,0.29517
+220.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-9.628,0.27352
+221.jpg,cassava leaves in the field,unknown,Gourd_Downy_Mildew,0.255,0.75613
+222.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-4.677,0.44874
+223.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-9.432,0.27459
+224.jpg,cassava leaves in the field,other,Bean_Healthy,-9.478,0.32533
+225.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-1.102,0.91973
+226.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-9.634,0.2466
+227.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-9.111,0.39892
+228.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-5.77,0.7197
+229.jpg,cassava leaves in the field,other,Bean_Healthy,-13.168,0.78053
+230.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-6.034,0.54537
+231.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-6.784,0.50146
+232.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-11.798,0.64963
+233.jpg,cassava leaves in the field,other,Bean_Healthy,-11.331,0.8112
+234.jpg,cassava leaves in the field,other,Bean_Healthy,-11.061,0.87564
+235.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-7.369,0.43098
+236.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-9.013,0.27757
+237.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-9.155,0.78361
+238.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.941,0.344
+239.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-10.4,0.51015
+240.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-12.993,0.41529
+241.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-9.217,0.31164
+242.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-9.641,0.45234
+243.jpg,cassava leaves in the field,other,Bean_Healthy,-10.777,0.64914
+244.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-8.803,0.26881
+245.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-4.502,0.88525
+246.jpg,cassava leaves in the field,other,Bean_Healthy,-10.335,0.24161
+247.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-5.813,0.63083
+248.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-12.761,0.27189
+249.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-10.499,0.64289
+250.jpg,cassava leaves in the field,other,Bean_Healthy,-8.963,0.81756
+251.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-10.754,0.38219
+252.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-7.634,0.56303
+253.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.675,0.29504
+254.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-6.421,0.69168
+255.jpg,cassava leaves in the field,other,Bean_Healthy,-13.788,0.81067
+256.jpg,cassava leaves in the field,other,Bean_Healthy,-10.66,0.86448
+257.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-7.334,0.48829
+258.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-13.287,0.32363
+259.jpg,cassava leaves in the field,other,Bean_Healthy,-11.221,0.61252
+260.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-5.573,0.74549
+261.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-4.831,0.78721
+262.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-10.722,0.62446
+263.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-6.807,0.67245
+264.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-10.743,0.4014
+265.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-0.44,0.7655
+266.jpg,cassava leaves in the field,other,Bean_Healthy,-9.872,0.58336
+267.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-7.874,0.48906
+268.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-8.965,0.72942
+269.jpg,cassava leaves in the field,other,Bean_Healthy,-11.362,0.87723
+270.jpg,cassava leaves in the field,other,Bean_Healthy,-11.695,0.85069
+271.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-2.441,0.909
+272.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.732,0.57243
+273.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-12.359,0.35888
+274.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-6.748,0.56044
+275.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-8.474,0.8088
+276.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-7.945,0.82681
+277.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-1.114,0.92897
+278.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.345,0.52603
+279.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-6.106,0.65448
+280.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-7.647,0.47958
+281.jpg,cassava leaves in the field,other,Bean_Healthy,-9.884,0.26648
+282.jpg,cassava leaves in the field,other,Bean_Healthy,-11.406,0.68384
+283.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-8.629,0.31939
+284.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.119,0.31366
+285.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-8.129,0.45508
+286.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-6.438,0.69675
+287.jpg,cassava leaves in the field,other,Gourd_Gray_Mold,-10.992,0.39313
+288.jpg,cassava leaves in the field,ok,Gourd_Downy_Mildew,1.63,0.90374
+289.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-8.528,0.72648
+290.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-11.038,0.30759
+291.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-10.807,0.414
+292.jpg,cassava leaves in the field,other,Bean_Healthy,-13.563,0.38167
+293.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-5.35,0.82307
+294.jpg,cassava leaves in the field,other,Gourd_Healthy,-5.918,0.24814
+295.jpg,cassava leaves in the field,other,Bean_Yellow_Mosaic,-11.225,0.49995
+296.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-12.243,0.31498
+297.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-11.123,0.50972
+298.jpg,cassava leaves in the field,other,Gourd_Healthy_Leaf,-6.468,0.80073
+299.jpg,cassava leaves in the field,other,Gourd_Downy_Mildew,-3.329,0.57904
+0001.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.489,0.36074
+0002.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.758,0.36013
+0003.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.709,0.40098
+0004.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.081,0.45478
+0005.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.262,0.46425
+0006.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.355,0.26016
+0007.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.207,0.37422
+0008.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.302,0.31535
+0009.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-10.898,0.40223
+0010.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-7.615,0.33943
+0011.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-12.931,0.21656
+0012.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.297,0.275
+0013.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.878,0.77207
+0014.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.9,0.318
+0015.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-13.246,0.30913
+0016.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-9.591,0.5881
+0017.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.561,0.83944
+0018.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.331,0.45504
+0019.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-11.261,0.25906
+0020.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.648,0.44812
+0021.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-10.469,0.23485
+0022.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.645,0.43116
+0023.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.149,0.55893
+0024.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-3.071,0.87651
+0025.jpg,wild plants (iNaturalist 2021),other,Bacterial_Pathogen,-8.568,0.2795
+0026.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.265,0.61246
+0027.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-9.729,0.7707
+0028.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.145,0.26659
+0029.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.296,0.87041
+0030.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-7.382,0.82366
+0031.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.867,0.46601
+0032.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.999,0.27836
+0033.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.303,0.53493
+0034.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.258,0.36855
+0035.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.416,0.4931
+0036.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.038,0.51732
+0037.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-12.364,0.66581
+0038.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.244,0.45155
+0039.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.867,0.23373
+0040.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.978,0.28526
+0041.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.634,0.50495
+0042.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.517,0.42781
+0043.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.92,0.64617
+0044.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.175,0.67154
+0045.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.356,0.4646
+0046.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-14.713,0.27289
+0047.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-1.36,0.80773
+0048.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-3.413,0.42376
+0049.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.382,0.33092
+0050.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-7.764,0.24543
+0051.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.391,0.2859
+0052.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.508,0.29617
+0053.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.001,0.36181
+0054.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.295,0.62084
+0055.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.917,0.40307
+0056.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.851,0.29666
+0057.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.918,0.54795
+0058.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.517,0.39003
+0059.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.729,0.18395
+0060.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.909,0.25205
+0061.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.956,0.42985
+0062.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.347,0.29758
+0063.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.844,0.58135
+0064.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.706,0.2278
+0065.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-11.868,0.32012
+0066.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.248,0.28871
+0067.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.817,0.29657
+0068.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-7.335,0.27397
+0069.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.55,0.66991
+0070.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.532,0.49901
+0071.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.006,0.26495
+0072.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.288,0.38065
+0073.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.409,0.35532
+0074.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.946,0.5619
+0075.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.539,0.41294
+0076.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.548,0.42238
+0077.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-10.584,0.3354
+0078.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.663,0.36838
+0079.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.934,0.46416
+0080.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.801,0.21706
+0081.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-0.848,0.84035
+0082.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.95,0.33086
+0083.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.71,0.22762
+0084.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.578,0.34578
+0085.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.088,0.35967
+0086.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-7.387,0.23816
+0087.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.333,0.26399
+0088.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-7.835,0.2173
+0089.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-5.52,0.80126
+0090.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.541,0.49855
+0091.jpg,wild plants (iNaturalist 2021),other,Bacterial_Pathogen,-0.165,0.61126
+0092.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.399,0.23864
+0093.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.094,0.72222
+0094.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-1.95,0.36587
+0095.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.246,0.27248
+0096.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.689,0.32144
+0097.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.004,0.45584
+0098.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.005,0.26625
+0099.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.345,0.24774
+0100.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.801,0.31193
+0101.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-11.692,0.24091
+0102.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.085,0.65207
+0103.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.095,0.72035
+0104.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.344,0.50944
+0105.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.282,0.93452
+0106.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.517,0.79053
+0107.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.976,0.32239
+0108.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.838,0.51613
+0109.jpg,wild plants (iNaturalist 2021),other,Bacterial_Pathogen,-2.48,0.78522
+0110.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.342,0.3537
+0111.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.304,0.33011
+0112.jpg,wild plants (iNaturalist 2021),ok,Gourd_Downy_Mildew,2.544,0.92685
+0113.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.309,0.36708
+0114.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-4.76,0.35633
+0115.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-8.991,0.42821
+0116.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.948,0.38235
+0117.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.337,0.41292
+0118.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.895,0.32179
+0119.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.297,0.62234
+0120.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.803,0.35091
+0121.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-14.371,0.44339
+0122.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-7.144,0.72891
+0123.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.929,0.37611
+0124.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.502,0.22671
+0125.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.206,0.2704
+0126.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-5.608,0.26382
+0127.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-5.652,0.29556
+0128.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.463,0.52879
+0129.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-6.14,0.42971
+0130.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.901,0.7109
+0131.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-16.415,0.435
+0132.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.411,0.34512
+0133.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.192,0.58711
+0134.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.466,0.45349
+0135.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.901,0.26622
+0136.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.53,0.22092
+0137.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.414,0.6632
+0138.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.409,0.53357
+0139.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.268,0.43254
+0140.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.037,0.55915
+0141.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.213,0.29561
+0142.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.33,0.45569
+0143.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-7.875,0.46633
+0144.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.869,0.27648
+0145.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.449,0.28281
+0146.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-3.103,0.69038
+0147.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.901,0.2778
+0148.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-6.896,0.31949
+0149.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.158,0.46894
+0150.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.108,0.36488
+0151.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.216,0.55871
+0152.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.313,0.3474
+0153.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-5.672,0.35605
+0154.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.628,0.39951
+0155.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.009,0.26953
+0156.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.966,0.49243
+0157.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.859,0.58491
+0158.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-2.838,0.24138
+0159.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-11.12,0.20747
+0160.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.258,0.32184
+0161.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-6.387,0.19787
+0162.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.801,0.54113
+0163.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-3.282,0.26744
+0164.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.573,0.37998
+0165.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-13.465,0.37465
+0166.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.077,0.88338
+0167.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.594,0.31757
+0168.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.925,0.25182
+0169.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.855,0.24672
+0170.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.473,0.50436
+0171.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-11.161,0.40458
+0172.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.517,0.30691
+0173.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.003,0.21277
+0174.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-11.0,0.64649
+0175.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.498,0.35107
+0176.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.861,0.32018
+0177.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-2.852,0.91469
+0178.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.068,0.45643
+0179.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.836,0.42509
+0180.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.375,0.40749
+0181.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.316,0.28944
+0182.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-11.985,0.266
+0183.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.86,0.23564
+0184.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.713,0.6062
+0185.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-0.332,0.79578
+0186.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.228,0.55316
+0187.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-6.626,0.26569
+0188.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.891,0.8152
+0189.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.066,0.2104
+0190.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.253,0.68715
+0191.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-4.48,0.837
+0192.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.824,0.25817
+0193.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-7.005,0.20477
+0194.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.631,0.47642
+0195.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.246,0.22667
+0196.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-7.352,0.2826
+0197.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.655,0.5483
+0198.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.868,0.27254
+0199.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.51,0.27888
+0200.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.396,0.19613
+0201.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.756,0.2749
+0202.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.572,0.28433
+0203.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.994,0.50355
+0204.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.372,0.69218
+0205.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.602,0.78908
+0206.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.073,0.33985
+0207.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-3.677,0.19491
+0208.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.658,0.26321
+0209.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.246,0.53658
+0210.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.322,0.30045
+0211.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.625,0.18653
+0212.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-12.347,0.30488
+0213.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.926,0.40171
+0214.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-5.398,0.59469
+0215.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.225,0.37663
+0216.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.087,0.52355
+0217.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.111,0.3714
+0218.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.501,0.4048
+0219.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.109,0.37925
+0220.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.367,0.27699
+0221.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-9.45,0.21831
+0222.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.368,0.23635
+0223.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.475,0.29277
+0224.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.58,0.52999
+0225.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.098,0.459
+0226.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-16.481,0.33526
+0227.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.185,0.34909
+0228.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-11.352,0.80171
+0229.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.971,0.33482
+0230.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.155,0.49339
+0231.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.349,0.31381
+0232.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.884,0.56435
+0233.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-0.836,0.81615
+0234.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.066,0.35278
+0235.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-6.032,0.59792
+0236.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.628,0.55416
+0237.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.37,0.37875
+0238.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-16.724,0.3569
+0239.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.251,0.44376
+0240.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.862,0.56598
+0241.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.404,0.35309
+0242.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.161,0.48431
+0243.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.762,0.43116
+0244.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-7.648,0.47299
+0245.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.39,0.45597
+0246.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.492,0.24811
+0247.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-13.127,0.15224
+0248.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.183,0.29342
+0249.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.69,0.37424
+0250.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.042,0.29105
+0251.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.65,0.54335
+0252.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.665,0.69122
+0253.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.441,0.91724
+0254.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.341,0.3887
+0255.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.585,0.29674
+0256.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.739,0.48336
+0257.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.341,0.38257
+0258.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.34,0.47619
+0259.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.699,0.24427
+0260.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.803,0.30228
+0261.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.511,0.30626
+0262.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-4.819,0.24091
+0263.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-4.421,0.8513
+0264.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.381,0.5661
+0265.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.464,0.60397
+0266.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-11.938,0.29543
+0267.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.282,0.37176
+0268.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-10.746,0.24553
+0269.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-6.182,0.56308
+0270.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-11.495,0.51151
+0271.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.622,0.25141
+0272.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.74,0.26268
+0273.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-10.526,0.22181
+0274.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.431,0.7035
+0275.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-11.263,0.59901
+0276.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.642,0.29064
+0277.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.87,0.29772
+0278.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-4.513,0.2207
+0279.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.397,0.41612
+0280.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.751,0.32304
+0281.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.133,0.81562
+0282.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.193,0.36553
+0283.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.898,0.77925
+0284.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.42,0.47168
+0285.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.586,0.49062
+0286.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.884,0.74175
+0287.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.437,0.26566
+0288.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.85,0.21646
+0289.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.59,0.4541
+0290.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.312,0.56795
+0291.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-4.948,0.24359
+0292.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.836,0.36201
+0293.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-12.539,0.33986
+0294.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-5.307,0.48875
+0295.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.754,0.41243
+0296.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-16.654,0.18222
+0297.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.523,0.26221
+0298.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.792,0.27851
+0299.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.369,0.35108
+0300.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-2.647,0.88505
+0301.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.355,0.20535
+0302.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.211,0.26321
+0303.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.982,0.36421
+0304.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.759,0.26251
+0305.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.84,0.51399
+0306.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-13.391,0.43784
+0307.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.095,0.38636
+0308.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.487,0.4184
+0309.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.025,0.40476
+0310.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.619,0.54937
+0311.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-4.833,0.30216
+0312.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.617,0.55055
+0313.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-6.114,0.2764
+0314.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.167,0.3604
+0315.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.529,0.35072
+0316.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-8.88,0.64666
+0317.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-6.903,0.36717
+0318.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.746,0.28018
+0319.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.71,0.31154
+0320.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.847,0.43123
+0321.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.783,0.66823
+0322.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.181,0.22159
+0323.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.476,0.36334
+0324.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.471,0.37602
+0325.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-8.058,0.28012
+0326.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.072,0.28054
+0327.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.203,0.2315
+0328.jpg,wild plants (iNaturalist 2021),ok,Gourd_Downy_Mildew,0.537,0.84274
+0329.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.856,0.31263
+0330.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.202,0.17092
+0331.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.192,0.30352
+0332.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.687,0.44375
+0333.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.272,0.21543
+0334.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.703,0.47932
+0335.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.05,0.24217
+0336.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.157,0.47806
+0337.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.134,0.26139
+0338.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-12.444,0.36718
+0339.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.477,0.68254
+0340.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.967,0.43633
+0341.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-8.894,0.93387
+0342.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.112,0.55968
+0343.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-10.204,0.26669
+0344.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.913,0.72283
+0345.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-14.262,0.5158
+0346.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.845,0.61671
+0347.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-12.832,0.26628
+0348.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-7.493,0.39309
+0349.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.051,0.37812
+0350.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-5.085,0.81644
+0351.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.181,0.70183
+0352.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.203,0.42604
+0353.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.104,0.2499
+0354.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.684,0.42613
+0355.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.96,0.4375
+0356.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.297,0.26564
+0357.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.346,0.82057
+0358.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.586,0.39077
+0359.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.804,0.47101
+0360.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-7.563,0.42363
+0361.jpg,wild plants (iNaturalist 2021),other,Bean_Halo_Blight,-7.184,0.24345
+0362.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-8.281,0.45711
+0363.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.343,0.65414
+0364.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-6.812,0.2031
+0365.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-12.116,0.2014
+0366.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.342,0.25321
+0367.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.763,0.2105
+0368.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.472,0.81203
+0369.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-10.406,0.34519
+0370.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-6.482,0.28789
+0371.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.631,0.31835
+0372.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-12.526,0.22904
+0373.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.656,0.62261
+0374.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-4.154,0.23618
+0375.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.366,0.3074
+0376.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.619,0.35844
+0377.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.607,0.50839
+0378.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.263,0.57933
+0379.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.756,0.28735
+0380.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.049,0.38185
+0381.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.799,0.28705
+0382.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.426,0.61347
+0383.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.496,0.50718
+0384.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-8.589,0.28319
+0385.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.216,0.37124
+0386.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.928,0.35132
+0387.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.271,0.66011
+0388.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.706,0.30067
+0389.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-10.014,0.52898
+0390.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.826,0.77584
+0391.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.104,0.35267
+0392.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-6.326,0.80907
+0393.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.634,0.20119
+0394.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.314,0.27729
+0395.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.668,0.45127
+0396.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.186,0.4026
+0397.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-14.073,0.24655
+0398.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.45,0.19479
+0399.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.501,0.16057
+0400.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.649,0.42434
+0401.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.807,0.43526
+0402.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-1.296,0.7593
+0403.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.779,0.48596
+0404.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.17,0.25657
+0405.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.253,0.42863
+0406.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-7.928,0.22786
+0407.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-15.621,0.36206
+0408.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-4.582,0.63585
+0409.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.931,0.51816
+0410.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.555,0.58531
+0411.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-16.292,0.29379
+0412.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-7.093,0.23857
+0413.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.024,0.22128
+0414.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.793,0.3696
+0415.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.252,0.37063
+0416.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-8.759,0.26851
+0417.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.671,0.57643
+0418.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.875,0.86428
+0419.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.758,0.21729
+0420.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.096,0.51365
+0421.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.401,0.3164
+0422.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.011,0.20502
+0423.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.674,0.61036
+0424.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.575,0.3839
+0425.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.145,0.71906
+0426.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.868,0.25034
+0427.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.996,0.47771
+0428.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.859,0.25854
+0429.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.283,0.27319
+0430.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.514,0.95038
+0431.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.727,0.38312
+0432.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.768,0.55602
+0433.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-9.44,0.18109
+0434.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.658,0.29742
+0435.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.885,0.94108
+0436.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.734,0.23413
+0437.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.44,0.31071
+0438.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.871,0.49339
+0439.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.385,0.35497
+0440.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.43,0.35487
+0441.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-14.526,0.54693
+0442.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.195,0.18738
+0443.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.087,0.39367
+0444.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-14.255,0.30806
+0445.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-3.656,0.87855
+0446.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.945,0.32508
+0447.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-7.13,0.24299
+0448.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.619,0.25186
+0449.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.097,0.59393
+0450.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-1.389,0.88806
+0451.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.205,0.29015
+0452.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.558,0.47116
+0453.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.096,0.37608
+0454.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.476,0.35449
+0455.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.167,0.30894
+0456.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.629,0.39605
+0457.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.674,0.22592
+0458.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-11.741,0.28072
+0459.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.566,0.79029
+0460.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.94,0.43006
+0461.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-12.647,0.71379
+0462.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-13.779,0.271
+0463.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.964,0.49962
+0464.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-8.501,0.69235
+0465.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.079,0.50696
+0466.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-8.472,0.53628
+0467.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.244,0.35151
+0468.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.809,0.51293
+0469.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.097,0.44343
+0470.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.634,0.53863
+0471.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-11.751,0.28323
+0472.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-4.03,0.76909
+0473.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-7.589,0.25148
+0474.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-9.387,0.23622
+0475.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.192,0.38273
+0476.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.549,0.4264
+0477.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-10.279,0.25912
+0478.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.658,0.47456
+0479.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.776,0.3068
+0480.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.987,0.30917
+0481.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.243,0.24192
+0482.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.352,0.37599
+0483.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-8.365,0.29219
+0484.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-14.169,0.3209
+0485.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.641,0.27499
+0486.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.581,0.3116
+0487.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-11.267,0.36804
+0488.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.655,0.23985
+0489.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.162,0.20729
+0490.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-10.277,0.39163
+0491.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.277,0.31002
+0492.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-4.497,0.16914
+0493.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.224,0.85989
+0494.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.063,0.44505
+0495.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.463,0.42843
+0496.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-11.113,0.69272
+0497.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-3.128,0.74259
+0498.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.704,0.28393
+0499.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.724,0.49092
+0500.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.909,0.33963
+0501.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-9.482,0.61813
+0502.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-11.753,0.59703
+0503.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.396,0.30524
+0504.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.684,0.83878
+0505.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.056,0.21883
+0506.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.224,0.41114
+0507.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-9.839,0.35922
+0508.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.144,0.8237
+0509.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-5.792,0.54741
+0510.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-15.768,0.38877
+0511.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.2,0.37852
+0512.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.161,0.55994
+0513.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.373,0.25468
+0514.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-5.935,0.29565
+0515.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.929,0.41134
+0516.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-15.265,0.5615
+0517.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.403,0.45373
+0518.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.226,0.45788
+0519.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.45,0.67067
+0520.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-10.4,0.20339
+0521.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.504,0.40438
+0522.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-13.85,0.27573
+0523.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.848,0.32634
+0524.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-7.829,0.38218
+0525.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.27,0.89202
+0526.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.601,0.33488
+0527.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.951,0.43358
+0528.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-12.604,0.40664
+0529.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.932,0.40529
+0530.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.117,0.46358
+0531.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-15.789,0.43725
+0532.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-9.583,0.31954
+0533.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-8.258,0.55116
+0534.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-8.603,0.56679
+0535.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-7.589,0.20846
+0536.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-13.538,0.36383
+0537.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.73,0.27565
+0538.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.264,0.34844
+0539.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-17.076,0.3995
+0540.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-7.094,0.6986
+0541.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-14.929,0.28735
+0542.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-9.282,0.40147
+0543.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-6.892,0.29199
+0544.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.822,0.36021
+0545.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.625,0.33453
+0546.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-13.248,0.46714
+0547.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.273,0.35876
+0548.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.485,0.41934
+0549.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-8.572,0.26152
+0550.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.036,0.89747
+0551.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.73,0.48781
+0552.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-12.534,0.26225
+0553.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.659,0.24556
+0554.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.229,0.38993
+0555.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-11.266,0.33114
+0556.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-17.275,0.47144
+0557.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.831,0.25348
+0558.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.565,0.53943
+0559.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.454,0.80971
+0560.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.543,0.21675
+0561.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.015,0.27948
+0562.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.3,0.34631
+0563.jpg,wild plants (iNaturalist 2021),other,Bean_Yellow_Mosaic,-12.172,0.59822
+0564.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-2.654,0.78187
+0565.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-11.852,0.3466
+0566.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-8.646,0.56365
+0567.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.614,0.46059
+0568.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-6.796,0.17874
+0569.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-8.281,0.29379
+0570.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-13.549,0.40546
+0571.jpg,wild plants (iNaturalist 2021),other,Gourd_Gray_Mold,-10.801,0.37033
+0572.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.039,0.55075
+0573.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-7.1,0.42611
+0574.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-11.456,0.45311
+0575.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-15.411,0.3395
+0576.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-8.307,0.88972
+0577.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-10.144,0.3426
+0578.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-10.315,0.17776
+0579.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-11.632,0.42385
+0580.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.059,0.25852
+0581.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-6.801,0.74206
+0582.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-12.657,0.19709
+0583.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.342,0.29937
+0584.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.198,0.47153
+0585.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.498,0.48817
+0586.jpg,wild plants (iNaturalist 2021),other,Gourd_Blossom_Rot,-12.005,0.39652
+0587.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.516,0.3103
+0588.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-13.809,0.43639
+0589.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-14.68,0.60206
+0590.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-6.341,0.4684
+0591.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-12.844,0.79061
+0592.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-10.688,0.39126
+0593.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.429,0.72766
+0594.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-15.9,0.66763
+0595.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-14.818,0.36518
+0596.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy,-4.466,0.4787
+0597.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.96,0.33144
+0598.jpg,wild plants (iNaturalist 2021),other,Gourd_Downy_Mildew,-12.105,0.36647
+0599.jpg,wild plants (iNaturalist 2021),other,Gourd_Healthy_Leaf,-10.255,0.33709
+0600.jpg,wild plants (iNaturalist 2021),other,Bean_Healthy,-15.746,0.32257
+000000000776.jpg,everyday photos (COCO val2017),unknown,Bacterial_Pathogen,0.024,0.15139
+000000002261.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-8.687,0.2863
+000000005529.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-4.768,0.19108
+000000006040.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-12.728,0.24742
+000000009448.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.776,0.27346
+000000016228.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-13.679,0.47672
+000000017379.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.939,0.24854
+000000021167.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.464,0.44624
+000000022705.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-8.796,0.31733
+000000025228.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-6.816,0.76828
+000000026926.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.668,0.35041
+000000027620.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-13.027,0.66143
+000000027768.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-7.691,0.21444
+000000039405.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.674,0.31458
+000000041990.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.37,0.32778
+000000042889.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-4.588,0.17828
+000000051738.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.082,0.52207
+000000053624.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.445,0.33779
+000000054605.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.417,0.20696
+000000059386.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.675,0.32859
+000000060052.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.58,0.40052
+000000061418.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.947,0.3135
+000000062692.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-8.6,0.22762
+000000064574.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-5.425,0.17632
+000000064898.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-11.176,0.25432
+000000066561.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-5.894,0.23883
+000000066771.jpg,everyday photos (COCO val2017),other,Gourd_Downy_Mildew,-6.403,0.1989
+000000075612.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.883,0.61983
+000000076731.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-5.154,0.48657
+000000082688.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-5.499,0.22495
+000000083531.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-8.533,0.26765
+000000087144.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-7.038,0.36368
+000000088848.jpg,everyday photos (COCO val2017),other,Gourd_Downy_Mildew,-10.123,0.27187
+000000089648.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.708,0.30348
+000000092177.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-6.883,0.53235
+000000097278.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.658,0.31714
+000000098392.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-5.598,0.1652
+000000098520.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.442,0.24716
+000000102411.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-11.052,0.27701
+000000106048.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-7.623,0.18552
+000000107554.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.743,0.58746
+000000107851.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-10.766,0.62615
+000000108253.jpg,everyday photos (COCO val2017),other,Bacterial_Pathogen,-7.131,0.41348
+000000110784.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.532,0.17429
+000000118209.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-6.97,0.26924
+000000121673.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-10.056,0.26258
+000000122927.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-11.245,0.84465
+000000125405.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-9.023,0.27837
+000000133418.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-9.594,0.36696
+000000134322.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-12.293,0.39953
+000000137727.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-9.568,0.29195
+000000147745.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-8.634,0.2345
+000000150649.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-4.462,0.21389
+000000153217.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.412,0.29544
+000000154000.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.695,0.27004
+000000154213.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.234,0.35747
+000000155291.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.799,0.24832
+000000156372.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.16,0.31374
+000000157138.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.587,0.30816
+000000158744.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.178,0.29381
+000000163562.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.729,0.27213
+000000170191.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.344,0.26676
+000000181666.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-8.126,0.63772
+000000186632.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.729,0.27026
+000000186637.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.925,0.37001
+000000188439.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-12.131,0.25217
+000000195754.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-12.672,0.43716
+000000197388.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-7.63,0.20507
+000000198641.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.596,0.56187
+000000199236.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.839,0.27525
+000000201775.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.305,0.34761
+000000205647.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.774,0.24064
+000000206135.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.406,0.31432
+000000206411.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.519,0.31174
+000000206994.jpg,everyday photos (COCO val2017),other,Bean_Yellow_Mosaic,-8.347,0.26355
+000000207306.jpg,everyday photos (COCO val2017),other,Bean_No_Disease,-7.322,0.16162
+000000210299.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-12.86,0.48656
+000000211674.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-8.895,0.24365
+000000214205.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.161,0.3174
+000000215245.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-5.546,0.62989
+000000215259.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.563,0.48033
+000000216636.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-4.247,0.74821
+000000219440.jpg,everyday photos (COCO val2017),other,Gourd_Downy_Mildew,-8.258,0.36762
+000000219578.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-4.329,0.22882
+000000226111.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.283,0.14888
+000000226984.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.808,0.42216
+000000230008.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-11.214,0.18321
+000000230166.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-8.51,0.48652
+000000231549.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.076,0.55895
+000000232538.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-9.617,0.21832
+000000235836.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.647,0.3682
+000000247917.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-4.945,0.33427
+000000248334.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-8.027,0.17364
+000000249180.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.869,0.48485
+000000249643.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.938,0.37375
+000000250127.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-7.246,0.19699
+000000252216.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-8.6,0.2692
+000000252294.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.778,0.39645
+000000252776.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-8.146,0.22426
+000000255718.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.527,0.233
+000000260657.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.373,0.48921
+000000262938.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-7.428,0.24745
+000000263068.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.501,0.45244
+000000263299.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.848,0.22373
+000000274272.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.974,0.5118
+000000278749.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.85,0.38721
+000000279145.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-12.25,0.31922
+000000284106.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-7.048,0.29639
+000000291551.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.487,0.18039
+000000294350.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.706,0.26418
+000000297085.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.734,0.66968
+000000297578.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.321,0.50692
+000000307074.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.805,0.3727
+000000307145.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.977,0.20524
+000000319617.jpg,everyday photos (COCO val2017),other,Bacterial_Pathogen,-5.751,0.21569
+000000320706.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-8.237,0.23557
+000000322864.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-3.843,0.13176
+000000322895.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.58,0.25033
+000000326128.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.071,0.26704
+000000337055.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.13,0.18842
+000000341681.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-10.598,0.29008
+000000343803.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.958,0.30196
+000000343976.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.707,0.62315
+000000344795.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-6.711,0.24776
+000000346638.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.823,0.2697
+000000350833.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.005,0.39374
+000000354829.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-8.49,0.68388
+000000355325.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-6.68,0.23296
+000000358427.jpg,everyday photos (COCO val2017),other,Gourd_Downy_Mildew,-4.142,0.48703
+000000359833.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.157,0.24701
+000000360137.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-3.231,0.21822
+000000360325.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-4.431,0.266
+000000361506.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-8.488,0.2651
+000000364636.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.372,0.19512
+000000374551.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-4.455,0.50674
+000000377239.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-10.712,0.33775
+000000377486.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-10.75,0.34405
+000000378453.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.795,0.18172
+000000397681.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-5.749,0.25055
+000000400573.jpg,everyday photos (COCO val2017),other,Bacterial_Pathogen,-7.425,0.17026
+000000400803.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-3.857,0.19785
+000000401250.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-4.247,0.26453
+000000402096.jpg,everyday photos (COCO val2017),other,Gourd_Downy_Mildew,-10.082,0.22898
+000000406570.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.685,0.50414
+000000412286.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-5.201,0.22894
+000000415748.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-3.939,0.29133
+000000426372.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-7.282,0.30393
+000000428867.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-8.261,0.236
+000000430875.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.654,0.32449
+000000430973.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-4.822,0.23618
+000000436883.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-13.19,0.43325
+000000437351.jpg,everyday photos (COCO val2017),other,Bean_Yellow_Mosaic,-9.046,0.25348
+000000439994.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.674,0.20492
+000000446117.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-1.368,0.47696
+000000452122.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-7.855,0.23231
+000000460927.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.92,0.40762
+000000463283.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.933,0.23521
+000000466602.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.045,0.26511
+000000473118.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.606,0.23394
+000000474078.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-11.541,0.40232
+000000477805.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.71,0.28713
+000000480021.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.694,0.20358
+000000481582.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.045,0.24762
+000000490413.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-9.077,0.20252
+000000500423.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-4.798,0.24201
+000000501368.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.109,0.21878
+000000502910.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.624,0.24525
+000000505789.jpg,everyday photos (COCO val2017),other,Bean_Healthy,-7.562,0.30591
+000000507042.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-2.36,0.22062
+000000508730.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-6.367,0.51368
+000000509260.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.742,0.46561
+000000511760.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.566,0.31504
+000000512194.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-10.405,0.4527
+000000512248.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.253,0.27728
+000000517056.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-6.491,0.38357
+000000517687.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.292,0.19257
+000000521819.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-12.406,0.25789
+000000523957.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-11.613,0.28293
+000000525322.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-6.592,0.37135
+000000526392.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.059,0.3421
+000000529528.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-7.28,0.29928
+000000533145.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-3.853,0.20854
+000000533206.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-5.126,0.52666
+000000540414.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-11.511,0.18865
+000000540466.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-13.207,0.24041
+000000550714.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-6.206,0.21073
+000000556765.jpg,everyday photos (COCO val2017),other,Gourd_Blossom_Rot,-2.262,0.60767
+000000558073.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-10.108,0.32422
+000000561679.jpg,everyday photos (COCO val2017),other,Bean_Yellow_Mosaic,-11.257,0.21435
+000000561889.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-5.66,0.4618
+000000562243.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-4.007,0.24687
+000000563470.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-7.859,0.28816
+000000568195.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-9.669,0.25704
+000000568584.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-9.467,0.31685
+000000570736.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-5.909,0.21228
+000000573258.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-9.006,0.27682
+000000575243.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.162,0.35474
+000000578500.jpg,everyday photos (COCO val2017),other,Gourd_Healthy_Leaf,-8.78,0.39621
+000000580294.jpg,everyday photos (COCO val2017),other,Gourd_Healthy,-6.317,0.20607
+000000580418.jpg,everyday photos (COCO val2017),other,Gourd_Gray_Mold,-8.262,0.39812
+test_d48fae5b62e9ecb1.jpg,animals,other,Gourd_Blossom_Rot,-4.324,0.3416
+test_f66340a67f03e272.jpg,animals,other,Gourd_Healthy_Leaf,-5.607,0.21605
+test_bc85fcba4a636aab.jpg,animals,other,Gourd_Healthy_Leaf,-2.811,0.30304
+test_3e05383a2ab010c0.jpg,animals,other,Gourd_Downy_Mildew,-7.86,0.34958
+test_4484c491cea3c7e9.jpg,animals,unknown,Gourd_Blossom_Rot,0.003,0.73965
+test_0fc70d3067def51b.jpg,animals,other,Gourd_Healthy_Leaf,-7.198,0.27592
+test_e4565478f800fd51.jpg,animals,other,Gourd_Healthy_Leaf,-10.011,0.3359
+test_3bcd0ec13f1fdf76.jpg,animals,other,Bean_Healthy,-4.614,0.14286
+test_dc2f1d1712549f8e.jpg,animals,other,Gourd_Blossom_Rot,-4.171,0.77092
+test_9bda22d6386be211.jpg,animals,other,Gourd_Healthy_Leaf,-9.269,0.17355
+test_5c356a07d8901162.jpg,animals,other,Gourd_Downy_Mildew,-8.569,0.22683
+test_49cd2bbc078454f7.jpg,animals,unknown,Gourd_Healthy,1.181,0.1668
+test_9b265b4f6c369405.jpg,animals,other,Gourd_Gray_Mold,-7.19,0.32039
+test_755d5e4fe0ecaf63.jpg,animals,other,Gourd_Downy_Mildew,-7.541,0.20653
+test_85264b1b5fc71aff.jpg,animals,other,Gourd_Healthy_Leaf,-9.09,0.22599
+test_6a74ac616faffa9a.jpg,animals,other,Gourd_Healthy,-6.427,0.21826
+test_f1c2c28fa05387f6.jpg,animals,other,Gourd_Blossom_Rot,-7.636,0.27946
+test_34e3a3602aff3c7d.jpg,animals,other,Gourd_Gray_Mold,-4.4,0.25583
+test_1a0d9c2b56ab134b.jpg,animals,other,Gourd_Healthy_Leaf,-4.991,0.21674
+test_54dcf1670bfc5035.jpg,animals,other,Gourd_Healthy,-8.655,0.24814
+test_31836b05d9a08de8.jpg,animals,ok,Gourd_Blossom_Rot,3.017,0.83683
+test_21199a79300d61ff.jpg,animals,other,Gourd_Healthy_Leaf,-6.212,0.42737
+test_cc6a23f102af1516.jpg,animals,other,Gourd_Gray_Mold,-6.617,0.36185
+test_810869656a2c4e35.jpg,animals,other,Bean_Halo_Blight,-2.909,0.28588
+test_5c1fb130904b7c04.jpg,animals,other,Gourd_Healthy_Leaf,-5.628,0.31942
+test_d3d6c0d6d7c2300f.jpg,animals,other,Gourd_Healthy_Leaf,-7.626,0.20737
+test_b9c060242250c675.jpg,animals,other,Gourd_Healthy_Leaf,-10.729,0.35089
+test_28664ed293c2961a.jpg,animals,other,Gourd_Downy_Mildew,-3.001,0.35676
+test_56eb57f2920866b2.jpg,animals,other,Gourd_Downy_Mildew,-5.032,0.1513
+test_2705a992ce042258.jpg,animals,other,Gourd_Blossom_Rot,-4.977,0.19094
+test_ddb4c161b3c5f8a1.jpg,animals,other,Bean_Healthy,-7.383,0.19674
+test_764db576824adb97.jpg,animals,other,Gourd_Healthy_Leaf,-10.946,0.26648
+test_e1e7e7014763f647.jpg,animals,other,Gourd_Healthy_Leaf,-7.938,0.23248
+test_a460db7efea7be6d.jpg,animals,other,Gourd_Downy_Mildew,-8.02,0.20651
+test_cda33c11cdd068cd.jpg,animals,other,Gourd_Blossom_Rot,-7.752,0.23478
+test_dee3e6b3a58b6849.jpg,animals,other,Bean_Halo_Blight,-5.814,0.33873
+test_cbd4979b3fc49ed0.jpg,animals,other,Gourd_Blossom_Rot,-7.535,0.22034
+test_611d05f445ee3ac2.jpg,animals,other,Gourd_Healthy_Leaf,-8.03,0.29621
+test_5720360be71cc8b7.jpg,animals,other,Gourd_Gray_Mold,-7.835,0.1852
+test_3091580b995ff595.jpg,animals,other,Gourd_Healthy,-1.364,0.22948
+test_fd9057ccc7dee19f.jpg,animals,other,Gourd_Blossom_Rot,-9.723,0.27489
+test_3d0ddfdbd00a7d81.jpg,animals,other,Gourd_Healthy_Leaf,-7.221,0.33986
+test_39cca7e29550714d.jpg,animals,other,Gourd_Healthy_Leaf,-6.844,0.38073
+test_7f8d8d2d5702725f.jpg,animals,other,Gourd_Healthy,-5.201,0.53689
+test_4d168ffc0ca2f6cd.jpg,animals,other,Gourd_Healthy,-6.755,0.16599
+test_387d419f6d1f6582.jpg,animals,other,Gourd_Healthy_Leaf,-2.133,0.16
+test_4d12837dcc1099da.jpg,animals,other,Gourd_Healthy_Leaf,-8.749,0.31604
+test_e75a659b880e4afd.jpg,animals,other,Gourd_Blossom_Rot,-7.298,0.4658
+test_0cb3adf44d3ca506.jpg,animals,other,Gourd_Blossom_Rot,-5.747,0.7592
+test_918090827ca75b6b.jpg,animals,other,Gourd_Gray_Mold,-5.982,0.39885
+test_d0e943062d07d550.jpg,animals,other,Gourd_Healthy_Leaf,-7.327,0.26922
+test_f9b0534a7884fcf5.jpg,animals,other,Gourd_Healthy,-4.05,0.2305
+test_bf3d7e4f38b1dee6.jpg,animals,other,Gourd_Downy_Mildew,-7.335,0.19113
+test_fee2769e77184a90.jpg,animals,other,Gourd_Healthy_Leaf,-7.323,0.27778
+test_8f0b4dd8b1ad467c.jpg,animals,other,Gourd_Gray_Mold,-11.525,0.38687
+test_87e3c106fdb434b4.jpg,animals,other,Bacterial_Pathogen,-2.485,0.28088
+test_6c403fe46bccb17e.jpg,animals,other,Gourd_Blossom_Rot,-9.362,0.47892
+test_257e5d5231025484.jpg,animals,other,Gourd_Healthy_Leaf,-11.327,0.32751
+test_9e2748d215f2f049.jpg,animals,other,Gourd_Gray_Mold,-4.813,0.2336
+test_0c57dbdce7e4d3f7.jpg,animals,other,Gourd_Downy_Mildew,-12.537,0.85985
+test_4b3c4a02cc19b918.jpg,animals,other,Gourd_Healthy,-6.692,0.22897
+test_56faf63600778748.jpg,animals,other,Gourd_Healthy_Leaf,-9.073,0.27367
+test_d8fb5e90fd5b8ad4.jpg,animals,other,Gourd_Gray_Mold,-8.082,0.44353
+test_198f2bd0f0ca3add.jpg,animals,other,Gourd_Healthy_Leaf,-8.872,0.30416
+test_506e5f47f1160db9.jpg,animals,other,Gourd_Blossom_Rot,-5.325,0.19747
+test_d1a69f6dedcb18c6.jpg,animals,other,Gourd_Healthy_Leaf,-7.945,0.4938
+test_72c57185a6b12d78.jpg,animals,other,Gourd_Healthy_Leaf,-10.206,0.31569
+test_906729776e280db9.jpg,animals,other,Gourd_Blossom_Rot,-6.331,0.26882
+test_0a16016b833fc07f.jpg,animals,other,Gourd_Blossom_Rot,-4.522,0.14708
+test_da265f7e4a8c376e.jpg,animals,other,Gourd_Healthy_Leaf,-9.546,0.54751
+test_d7abb47d8d4b4e19.jpg,animals,other,Gourd_Healthy,-3.479,0.16473
+test_eb6698b2216c5b90.jpg,animals,other,Gourd_Blossom_Rot,-3.993,0.25867
+test_df1b5e28a2c75bc3.jpg,animals,other,Gourd_Healthy_Leaf,-9.492,0.24634
+test_98b195fcac98b793.jpg,animals,other,Gourd_Healthy_Leaf,-6.345,0.23447
+test_191cb144149ec3ed.jpg,animals,other,Bacterial_Pathogen,-5.753,0.1695
+test_d026a3435f85325b.jpg,animals,other,Gourd_Gray_Mold,-10.832,0.23012
+test_7bd2d2973ee0cae9.jpg,animals,other,Gourd_Blossom_Rot,-0.354,0.63715
+test_cd4df709482dcf0f.jpg,animals,other,Gourd_Healthy_Leaf,-8.116,0.25213
+test_93a4006e85c6486a.jpg,animals,other,Gourd_Gray_Mold,-4.972,0.22216
+test_4cb37e2142dd0f64.jpg,animals,other,Gourd_Gray_Mold,-5.288,0.21534
+test_ac439bd8b36e8e09.jpg,animals,other,Bean_No_Disease,-6.341,0.17404
+test_01cc07838fc28a68.jpg,animals,other,Gourd_Healthy_Leaf,-8.579,0.51058
+test_cd9152bf6f9ccae9.jpg,animals,other,Bean_Healthy,-4.164,0.2613
+test_851b6a5f5193d419.jpg,animals,other,Gourd_Gray_Mold,-10.63,0.38926
+test_42ae15c2e8fd4d38.jpg,animals,other,Gourd_Blossom_Rot,-2.12,0.23036
+test_49b8f40d3cc801ad.jpg,animals,other,Gourd_Blossom_Rot,-10.01,0.2058
+test_b0a699db6f0f4160.jpg,animals,other,Gourd_Healthy_Leaf,-6.634,0.25869
+test_87b6f37c0ffc02ef.jpg,animals,other,Bacterial_Pathogen,-6.947,0.39643
+test_eeec81508b289b3e.jpg,animals,other,Gourd_Blossom_Rot,-7.206,0.35955
+test_a11d943ecae8acd1.jpg,animals,other,Gourd_Healthy_Leaf,-5.739,0.33767
+test_a3aee4d8049a22ec.jpg,animals,other,Gourd_Healthy_Leaf,-7.832,0.27157
+test_eda37c0a40b5d6c4.jpg,animals,other,Gourd_Downy_Mildew,-6.241,0.22999
+test_1f3e147964f7d274.jpg,animals,other,Gourd_Gray_Mold,-6.29,0.74945
+test_9b4924e4238e3514.jpg,animals,other,Gourd_Healthy_Leaf,-4.857,0.33101
+test_6ed704a0fcdc4375.jpg,animals,other,Gourd_Healthy_Leaf,-11.032,0.38246
+test_c42877cb290bffd8.jpg,animals,other,Gourd_Healthy,-3.951,0.16928
+test_a37695cbf8d4d3ad.jpg,animals,other,Gourd_Blossom_Rot,-4.256,0.88481
+test_22374608e68c2c98.jpg,animals,other,Gourd_Healthy_Leaf,-3.612,0.18167
+test_ddab7db7dcacaf61.jpg,animals,other,Gourd_Healthy_Leaf,-7.023,0.1664
+test_d1d4e03f52d8cff2.jpg,animals,other,Gourd_Gray_Mold,-2.716,0.3505
+test_2b12bf075d5f379e.jpg,animals,other,Gourd_Blossom_Rot,-5.885,0.34057
+test_25cb070558671c38.jpg,animals,other,Gourd_Healthy_Leaf,-7.917,0.30521
+test_e68b58577dfb294c.jpg,animals,other,Gourd_Healthy_Leaf,-8.826,0.47197
+test_68dffff0f852cbe9.jpg,animals,other,Gourd_Downy_Mildew,-5.616,0.2051
+test_62c9261e91e53009.jpg,animals,other,Gourd_Healthy_Leaf,-3.842,0.13918
+test_0a4bfa962852da33.jpg,animals,other,Gourd_Healthy_Leaf,-6.531,0.55904
+test_9b1401b4fe8f539f.jpg,animals,other,Gourd_Blossom_Rot,-9.741,0.45647
+test_17d286a973db5a6f.jpg,animals,other,Gourd_Healthy_Leaf,-12.978,0.48686
+test_b6b648af651ff4df.jpg,animals,other,Gourd_Gray_Mold,-6.925,0.17013
+test_e2d5807258ac37a2.jpg,animals,other,Gourd_Downy_Mildew,-6.344,0.27427
+test_9c2db413383613c4.jpg,animals,other,Bean_Healthy,-8.516,0.22667
+test_1fe4aa75afb72d14.jpg,animals,other,Gourd_Downy_Mildew,-8.037,0.16346
+test_98d3cb2054aa8a98.jpg,animals,other,Gourd_Blossom_Rot,-2.581,0.76556
+test_1af51178e84a4350.jpg,animals,other,Gourd_Healthy_Leaf,-1.584,0.18338
+test_9d8dc6f13b742f73.jpg,animals,other,Gourd_Gray_Mold,-7.963,0.30909
+test_6582d3d330001649.jpg,animals,other,Gourd_Gray_Mold,-5.413,0.20406
+test_1d1b9d5bcc8cf4cc.jpg,animals,other,Gourd_Healthy,-9.385,0.20891
+test_0bb03b3cad0efb39.jpg,animals,other,Gourd_Blossom_Rot,-2.446,0.24564
+test_41cf50883d2b23b4.jpg,animals,other,Gourd_Healthy_Leaf,-7.747,0.32579
+test_afff082c988e2946.jpg,animals,other,Gourd_Downy_Mildew,-5.708,0.22236
+test_b32d8853c0bf7ab6.jpg,art,other,Gourd_Healthy_Leaf,-8.427,0.59279
+test_7db898875092a4c1.jpg,art,other,Gourd_Healthy_Leaf,-10.716,0.23484
+test_c00a4aa501270049.jpg,art,other,Gourd_Healthy_Leaf,-10.96,0.60635
+test_b4a1bde0989bae0c.jpg,art,other,Gourd_Healthy_Leaf,-8.551,0.32753
+test_f5618ee5d23fe17a.jpg,art,other,Gourd_Gray_Mold,-7.249,0.27398
+test_a23d5293b4b67966.jpg,art,other,Gourd_Downy_Mildew,-10.097,0.35958
+test_7955e5366c4ec07d.jpg,art,other,Gourd_Healthy_Leaf,-10.28,0.49094
+test_2661f3da847ed1b6.jpg,art,other,Gourd_Gray_Mold,-3.403,0.92546
+test_5837839b63abcbe4.jpg,art,other,Gourd_Healthy_Leaf,-11.813,0.69595
+test_3d02b1e93110dabe.jpg,art,other,Gourd_Healthy_Leaf,-6.698,0.38179
+test_ce1386e39c5468aa.jpg,art,other,Gourd_Healthy_Leaf,-12.282,0.27036
+test_98b3aa0b9c18f6d7.jpg,art,other,Gourd_Gray_Mold,-5.456,0.46208
+test_ccc0f28f8d202331.jpg,art,other,Gourd_Healthy_Leaf,-10.62,0.31471
+test_7fddc884a98b2c89.jpg,art,other,Gourd_Healthy_Leaf,-9.165,0.34566
+test_1b5921722dc1baa8.jpg,art,other,Gourd_Healthy_Leaf,-11.531,0.55567
+test_400b0b5ea91d7375.jpg,art,other,Gourd_Gray_Mold,-8.998,0.73089
+test_558f09c7e2888fbe.jpg,art,other,Gourd_Healthy_Leaf,-10.899,0.32784
+test_d4688e4ba38f3b58.jpg,art,other,Gourd_Healthy_Leaf,-6.107,0.16644
+test_09caf764a171c0e1.jpg,art,other,Gourd_Blossom_Rot,-7.654,0.2856
+test_c87b47af9bfab142.jpg,art,other,Gourd_Healthy_Leaf,-10.597,0.27888
+test_134a5612209dcdb0.jpg,art,other,Gourd_Healthy_Leaf,-11.466,0.27369
+test_8d35252a9edc7e92.jpg,art,other,Gourd_Healthy_Leaf,-8.833,0.57876
+test_529424d6458cb7d5.jpg,art,other,Gourd_Blossom_Rot,-8.846,0.23418
+test_d2b4d176ca7634cf.jpg,art,other,Gourd_Gray_Mold,-5.867,0.84159
+test_e52bf286674d2df1.jpg,art,other,Gourd_Healthy_Leaf,-10.378,0.25268
+test_c1f0ca1077c0ecb4.jpg,art,other,Gourd_Healthy_Leaf,-10.491,0.24245
+test_326288a0aaa19db2.jpg,art,other,Gourd_Healthy_Leaf,-9.282,0.33521
+test_96f5f7dd4689a8a5.jpg,art,other,Gourd_Healthy_Leaf,-8.884,0.25081
+test_bf66a14a92bf1084.jpg,art,other,Gourd_Healthy,-7.655,0.28356
+test_76e75ee1b02ea4db.jpg,art,other,Bean_No_Disease,-6.844,0.18541
+test_86c1870507911ed5.jpg,art,other,Gourd_Healthy_Leaf,-8.003,0.24132
+test_0840bd81ce2bc722.jpg,art,other,Gourd_Gray_Mold,-6.52,0.66
+test_207ec3bac4a0936e.jpg,art,other,Gourd_Gray_Mold,-7.509,0.27364
+test_5eb566c3aa5a6854.jpg,art,other,Gourd_Healthy_Leaf,-7.403,0.30087
+test_b07a059fe6df7fd1.jpg,art,other,Gourd_Healthy_Leaf,-9.915,0.32736
+test_a3a2d246c14e68b4.jpg,art,other,Gourd_Healthy,-7.795,0.18625
+test_511242d3bbc472bf.jpg,art,other,Bean_Healthy,-7.172,0.26113
+test_2a6d5bdf5a07eb45.jpg,art,other,Gourd_Blossom_Rot,-2.999,0.3295
+test_8acc0b7629e80ba3.jpg,art,other,Gourd_Healthy_Leaf,-9.34,0.61732
+test_4e856269a7f10934.jpg,art,other,Gourd_Gray_Mold,-5.38,0.84397
+test_1ba23ad2d12f1f76.jpg,art,other,Gourd_Healthy_Leaf,-8.514,0.26474
+test_a6f62cfa279a548b.jpg,art,other,Gourd_Healthy_Leaf,-9.713,0.5723
+test_7dde47ed3a5d5244.jpg,art,other,Bean_Healthy,-9.051,0.29604
+test_15862ecf859a1b6d.jpg,art,other,Gourd_Gray_Mold,-7.394,0.40461
+test_9879e198eea1b76f.jpg,art,other,Gourd_Gray_Mold,-7.594,0.37395
+test_fa7c3f3e28d6ac2c.jpg,art,other,Gourd_Healthy,-6.643,0.19651
+test_afd3bdcd786f5cc9.jpg,art,other,Gourd_Gray_Mold,-6.026,0.19322
+test_3e3273b0c29501c0.jpg,art,other,Gourd_Gray_Mold,-4.094,0.82522
+test_be509877aca152a7.jpg,art,other,Gourd_Blossom_Rot,-6.54,0.63834
+test_67ae19d6151d4c2c.jpg,art,other,Gourd_Healthy_Leaf,-6.888,0.61672
+test_fe088d89a482d393.jpg,art,other,Gourd_Healthy_Leaf,-7.897,0.34183
+test_25f4e6abb719c890.jpg,art,other,Gourd_Healthy_Leaf,-9.098,0.46392
+test_9807fd4aaaa7a07d.jpg,art,other,Gourd_Blossom_Rot,-4.82,0.58572
+test_c6891474b1432598.jpg,art,other,Gourd_Healthy_Leaf,-6.094,0.24603
+test_71d871b39423eb9d.jpg,art,other,Bean_Yellow_Mosaic,-7.096,0.23788
+test_5d8fe2c5b2193078.jpg,art,other,Gourd_Gray_Mold,-5.55,0.77374
+test_499554a81a12f5f1.jpg,art,other,Gourd_Healthy_Leaf,-7.113,0.28092
+test_d69c30e9846df1fe.jpg,art,other,Gourd_Blossom_Rot,-7.18,0.37306
+test_d0789bc5036c268b.jpg,art,other,Gourd_Healthy_Leaf,-9.943,0.46715
+test_a6334965b9b7abe9.jpg,art,unknown,Gourd_Gray_Mold,0.589,0.70657
+test_7cc0715570de4e7f.jpg,art,other,Gourd_Blossom_Rot,-5.784,0.42169
+test_e8fd89642b523a85.jpg,art,other,Gourd_Healthy_Leaf,-6.532,0.21422
+test_f8883e36ec83d8d4.jpg,art,other,Gourd_Healthy_Leaf,-11.436,0.41301
+test_4eb51b7d8ae26f43.jpg,art,other,Gourd_Gray_Mold,-6.941,0.55062
+test_6f2eb39358222807.jpg,art,other,Gourd_Blossom_Rot,-8.393,0.53606
+test_1bc00a7a2a6e6e2b.jpg,art,other,Gourd_Healthy_Leaf,-6.275,0.42206
+test_091388204bbbba62.jpg,art,other,Gourd_Healthy_Leaf,-10.432,0.28355
+test_92afd3550d7534e8.jpg,art,other,Gourd_Healthy_Leaf,-13.184,0.51147
+test_3652d0f4490a8601.jpg,art,other,Gourd_Healthy_Leaf,-7.788,0.38644
+test_72bd547dfd0b446c.jpg,art,other,Bean_Yellow_Mosaic,-8.544,0.29039
+test_d64bef9e2df21a44.jpg,art,other,Gourd_Healthy_Leaf,-7.628,0.29658
+test_0a10772cdd3a21db.jpg,art,other,Gourd_Healthy_Leaf,-9.82,0.24533
+test_3cc8035d898cad53.jpg,art,other,Gourd_Blossom_Rot,-9.914,0.46461
+test_44227759f9385edb.jpg,art,other,Gourd_Downy_Mildew,-5.246,0.1411
+test_fd2d1cd61bc3ee5b.jpg,art,other,Gourd_Healthy_Leaf,-8.355,0.48628
+test_41acdd44b67e784d.jpg,art,other,Bean_Yellow_Mosaic,-10.584,0.22768
+test_f819771065ab9be9.jpg,art,other,Gourd_Healthy_Leaf,-12.477,0.46784
+test_3b38e29d10ececd2.jpg,art,other,Gourd_Healthy,-9.248,0.17551
+test_acb958c6b0b58d47.jpg,art,other,Gourd_Healthy_Leaf,-7.711,0.48906
+test_e6fb644c47f649e6.jpg,art,other,Gourd_Gray_Mold,-1.423,0.93387
+test_6c24df6b3bdb9d7c.jpg,art,other,Gourd_Healthy_Leaf,-8.708,0.21243
+test_6c2bbd575912d3da.jpg,art,other,Gourd_Healthy_Leaf,-11.483,0.63649
+test_d42430d2fbc7b72e.jpg,art,other,Gourd_Healthy_Leaf,-10.297,0.30731
+test_1cd25e7ad6463369.jpg,art,other,Gourd_Gray_Mold,-4.185,0.50497
+test_1b261604d4e831a0.jpg,art,other,Gourd_Gray_Mold,-6.198,0.43213
+test_0686600b8c674930.jpg,art,other,Gourd_Healthy_Leaf,-8.87,0.36301
+test_710ce97acd6712ac.jpg,art,other,Gourd_Gray_Mold,-7.795,0.71998
+test_3b269bce034d4d89.jpg,art,other,Gourd_Blossom_Rot,-3.255,0.66184
+test_545ad27f28c79e23.jpg,art,other,Gourd_Healthy_Leaf,-12.089,0.18707
+test_9781e8795b2dc2f8.jpg,art,other,Gourd_Healthy_Leaf,-8.937,0.19726
+test_0c79bf9aa22e1215.jpg,art,other,Gourd_Healthy_Leaf,-13.876,0.32006
+test_9545e8e510634281.jpg,art,other,Gourd_Healthy_Leaf,-8.093,0.37728
+test_d51c7a515bd806af.jpg,art,other,Gourd_Healthy_Leaf,-10.733,0.47329
+test_ef69df951a1e5ed5.jpg,art,other,Gourd_Healthy,-7.521,0.26786
+test_ed40e78d5fbd601d.jpg,art,other,Gourd_Blossom_Rot,-8.474,0.434
+test_80c2ca965220749d.jpg,art,other,Gourd_Healthy_Leaf,-10.795,0.32832
+test_a335f2e02921688e.jpg,art,other,Gourd_Healthy_Leaf,-11.848,0.65247
+test_4636e60f81dbbbe8.jpg,art,other,Gourd_Gray_Mold,-8.554,0.26991
+test_0d7e66fd0dd31ac4.jpg,art,other,Gourd_Healthy_Leaf,-11.928,0.38828
+test_fe245787ad0797a7.jpg,art,other,Gourd_Healthy,-9.847,0.1842
+test_190f777e47baf0ad.jpg,art,other,Gourd_Gray_Mold,-6.559,0.70685
+test_567fd51b4589d391.jpg,art,other,Gourd_Healthy_Leaf,-5.768,0.43563
+test_01647d7656b8b49d.jpg,art,other,Gourd_Gray_Mold,-7.401,0.39876
+test_9d3e5d9fbfda83e1.jpg,art,other,Gourd_Blossom_Rot,-7.875,0.26781
+test_b7517a6cc678fe0a.jpg,art,other,Gourd_Healthy_Leaf,-9.695,0.32883
+test_6c1022500c008206.jpg,art,other,Gourd_Healthy_Leaf,-9.209,0.5397
+test_247d98c7951ae977.jpg,art,other,Gourd_Healthy_Leaf,-9.653,0.59509
+test_79e908b889177eb6.jpg,art,other,Gourd_Healthy_Leaf,-8.877,0.4481
+test_67bd85c84bb10f8c.jpg,art,other,Gourd_Healthy_Leaf,-2.012,0.24042
+test_a4a00f50feb5768f.jpg,art,other,Gourd_Healthy_Leaf,-4.892,0.13581
+test_04859b3cc008fe27.jpg,art,other,Gourd_Healthy_Leaf,-6.032,0.16469
+test_2bc46b3b7c30c970.jpg,art,other,Gourd_Gray_Mold,-7.091,0.32505
+test_a26a4fa0d2b1169a.jpg,art,other,Gourd_Healthy_Leaf,-9.975,0.37913
+test_85fea3c5497b5111.jpg,art,other,Gourd_Blossom_Rot,-2.859,0.56507
+test_cd9d21cb3a082812.jpg,art,other,Gourd_Healthy_Leaf,-6.778,0.24333
+test_da94aab18542b58c.jpg,art,other,Gourd_Healthy_Leaf,-8.604,0.4028
+test_cb9abebdca2b9991.jpg,art,other,Gourd_Healthy_Leaf,-11.385,0.34065
+test_8076458565ab55ab.jpg,art,other,Gourd_Blossom_Rot,-6.654,0.19708
+test_851235053ffeaa28.jpg,art,other,Gourd_Gray_Mold,-8.593,0.43083
+test_3b5250ea7b3cdfe9.jpg,art,other,Gourd_Gray_Mold,-4.43,0.41968
+test_fd3d7c10e40da398.jpg,landscape,other,Gourd_Healthy_Leaf,-10.473,0.31955
+test_088e12fd31e0fa82.jpg,landscape,other,Gourd_Healthy,-8.476,0.36562
+test_6af1e546421504d1.jpg,landscape,other,Gourd_Gray_Mold,-11.394,0.29672
+test_aa81588b4a5a7e27.jpg,landscape,other,Gourd_Blossom_Rot,-9.26,0.39978
+test_28cf6eb9cdb9ad54.jpg,landscape,other,Gourd_Healthy,-9.1,0.23536
+test_045a9c7fd52c33e4.jpg,landscape,other,Bean_Yellow_Mosaic,-10.41,0.64118
+test_fd2f59b6ea820008.jpg,landscape,other,Gourd_Healthy_Leaf,-10.996,0.23875
+test_c6b906f1ae66f099.jpg,landscape,other,Gourd_Healthy_Leaf,-10.134,0.19088
+test_e842eb7249180428.jpg,landscape,other,Gourd_Healthy_Leaf,-9.977,0.31397
+test_b5985c3e6d5ab1e5.jpg,landscape,other,Gourd_Blossom_Rot,-10.459,0.5306
+test_a532971b89113852.jpg,landscape,other,Gourd_Healthy_Leaf,-5.526,0.18185
+test_fa7b48ff30dfd40e.jpg,landscape,other,Gourd_Healthy_Leaf,-13.868,0.23166
+test_f5950e8be8993971.jpg,landscape,other,Gourd_Healthy_Leaf,-4.301,0.16671
+test_9aad5851afdc50bc.jpg,landscape,other,Gourd_Healthy_Leaf,-8.618,0.33222
+test_704f083a97ecd205.jpg,landscape,other,Gourd_Healthy_Leaf,-8.308,0.33124
+test_65be698e9bedbe8c.jpg,landscape,other,Gourd_Blossom_Rot,-8.562,0.44881
+test_8d449cbd6211f477.jpg,landscape,other,Gourd_Healthy_Leaf,-10.336,0.34806
+test_18955c9d1e6fa765.jpg,landscape,other,Gourd_Blossom_Rot,-9.517,0.29409
+test_bb164b5ca1c8666e.jpg,landscape,other,Gourd_Healthy_Leaf,-8.055,0.17918
+test_1552337f1bcec183.jpg,landscape,other,Gourd_Healthy_Leaf,-9.276,0.26156
+test_2f894b2cba60f936.jpg,landscape,other,Gourd_Blossom_Rot,-11.289,0.32785
+test_6616de74c6690664.jpg,landscape,other,Gourd_Healthy_Leaf,-6.243,0.1833
+test_63e4c1ad28188f07.jpg,landscape,other,Gourd_Healthy,-9.868,0.21749
+test_02208a6a6d4b110c.jpg,landscape,other,Gourd_Healthy_Leaf,-12.699,0.23012
+test_eaff0bacee3ef195.jpg,landscape,other,Gourd_Blossom_Rot,-11.528,0.26838
+test_2fed4232f8f7c857.jpg,landscape,other,Gourd_Healthy_Leaf,-9.17,0.28059
+test_a4b3c593bdfcd0ad.jpg,landscape,other,Gourd_Blossom_Rot,-11.106,0.31285
+test_9e200c3a1c4917fb.jpg,landscape,other,Bean_Yellow_Mosaic,-7.976,0.7489
+test_a2ee331a5130bfff.jpg,landscape,other,Gourd_Gray_Mold,-8.632,0.27497
+test_8e37b0a450e193dc.jpg,landscape,other,Gourd_Healthy_Leaf,-7.5,0.23993
+test_ff816168aa4abf51.jpg,landscape,other,Gourd_Healthy_Leaf,-10.782,0.36427
+test_48201f60ed5aecdc.jpg,landscape,other,Gourd_Healthy_Leaf,-6.995,0.18345
+test_f597f3deacdf6fa1.jpg,landscape,other,Bean_Yellow_Mosaic,-7.29,0.32926
+test_d640d7cec8b6c369.jpg,landscape,other,Gourd_Gray_Mold,-12.331,0.35305
+test_4daa58c661b8525b.jpg,landscape,other,Gourd_Downy_Mildew,-9.741,0.3446
+test_85c7d74f2f44b181.jpg,landscape,other,Gourd_Healthy,-11.414,0.23722
+test_577ce3c1d1cb9981.jpg,landscape,other,Gourd_Healthy_Leaf,-11.617,0.2912
+test_bbc5c3a503bf3871.jpg,landscape,other,Gourd_Healthy,-10.605,0.27394
+test_aa4ac44825792a61.jpg,landscape,other,Gourd_Gray_Mold,-11.909,0.28078
+test_ef6fc66f6a008ee1.jpg,landscape,other,Bean_Yellow_Mosaic,-7.156,0.21442
+test_6cea8518076ab0aa.jpg,landscape,other,Gourd_Gray_Mold,-5.405,0.59106
+test_6505e2fa5d1ec7bb.jpg,landscape,other,Gourd_Blossom_Rot,-7.117,0.36655
+test_5cd079a175e8da59.jpg,landscape,other,Gourd_Healthy_Leaf,-10.37,0.2835
+test_a2747aa24712a5fc.jpg,landscape,other,Gourd_Healthy,-11.302,0.39256
+test_d8936121d7e7fd56.jpg,landscape,other,Gourd_Healthy_Leaf,-6.525,0.26312
+test_cde6550e960bc251.jpg,landscape,other,Gourd_Healthy,-11.176,0.20888
+test_b5e84396e9a18470.jpg,landscape,other,Gourd_Healthy_Leaf,-15.37,0.5689
+test_74c71f49dc7e4cd1.jpg,landscape,other,Gourd_Healthy_Leaf,-15.703,0.38231
+test_17f134afeb63a40f.jpg,landscape,other,Gourd_Healthy_Leaf,-13.163,0.37276
+test_342fbf5c7de70a44.jpg,landscape,other,Gourd_Blossom_Rot,-9.89,0.37923
+test_cf4c8d5bbc810923.jpg,landscape,other,Gourd_Healthy_Leaf,-9.122,0.32147
+test_4fb933a7f77dbf7b.jpg,landscape,other,Gourd_Healthy_Leaf,-8.663,0.42726
+test_ca8822b39355daba.jpg,landscape,other,Gourd_Downy_Mildew,-7.528,0.68302
+test_58cb3fecf2692ed9.jpg,landscape,other,Gourd_Healthy_Leaf,-9.322,0.20678
+test_89a785738516fc95.jpg,landscape,other,Bean_No_Disease,-9.95,0.16373
+test_a29401e3d3986572.jpg,landscape,other,Gourd_Blossom_Rot,-9.707,0.33693
+test_6fdff51a742326e2.jpg,landscape,other,Gourd_Healthy_Leaf,-13.16,0.3136
+test_0925a738571abb03.jpg,landscape,other,Gourd_Healthy_Leaf,-6.324,0.24301
+test_db2aa73d734b8625.jpg,landscape,other,Gourd_Downy_Mildew,-0.91,0.76245
+test_c967917b624e6a20.jpg,landscape,other,Bean_No_Disease,-8.644,0.27962
+test_be5f422bcde44a8f.jpg,landscape,other,Gourd_Gray_Mold,-12.266,0.39334
+test_793e02b7e6b6cfa6.jpg,landscape,other,Bacterial_Pathogen,-9.456,0.19138
+test_96478ed3f72dda7d.jpg,landscape,other,Gourd_Healthy_Leaf,-10.912,0.33374
+test_295c991922e93bd0.jpg,landscape,other,Gourd_Gray_Mold,-8.468,0.21214
+test_cb48bf7102604c06.jpg,landscape,other,Gourd_Blossom_Rot,-10.288,0.43771
+test_58cdf6d0bc005d2c.jpg,landscape,other,Gourd_Healthy_Leaf,-12.594,0.3454
+test_0bbd027dadaf2fcd.jpg,landscape,other,Gourd_Blossom_Rot,-5.968,0.25481
+test_ebd38c47f4de922e.jpg,landscape,other,Gourd_Blossom_Rot,-8.056,0.47988
+test_5d1586dc64adc2c7.jpg,landscape,other,Gourd_Healthy,-7.554,0.20534
+test_14e9fb20863f142a.jpg,landscape,other,Gourd_Blossom_Rot,-9.625,0.58414
+test_711708f813220703.jpg,landscape,other,Gourd_Healthy,-7.867,0.48297
+test_5e5475a033a00708.jpg,landscape,other,Gourd_Healthy_Leaf,-11.085,0.23571
+test_949d41b745e58202.jpg,landscape,other,Gourd_Healthy_Leaf,-13.147,0.39434
+test_a430be5cb6ed472e.jpg,landscape,other,Gourd_Gray_Mold,-9.408,0.22665
+test_24ce1003a4028a5f.jpg,landscape,other,Gourd_Healthy_Leaf,-9.052,0.40162
+test_2a8bbaa6cd027e79.jpg,landscape,other,Gourd_Healthy_Leaf,-9.814,0.13386
+test_d96f5ce64b7b6d96.jpg,landscape,other,Gourd_Healthy_Leaf,-12.06,0.58831
+test_26ab3457f925cde4.jpg,landscape,other,Gourd_Healthy_Leaf,-11.78,0.34599
+test_908d784de0a17e1d.jpg,landscape,other,Gourd_Healthy_Leaf,-12.121,0.19805
+test_6af24def008e6ddf.jpg,landscape,other,Gourd_Downy_Mildew,-5.197,0.19103
+test_4203915b79cf4e0e.jpg,landscape,other,Gourd_Healthy_Leaf,-9.973,0.19376
+test_92ec30d262adaf3a.jpg,landscape,other,Gourd_Gray_Mold,-9.752,0.26411
+test_690212e2fd41b22b.jpg,landscape,other,Gourd_Healthy_Leaf,-9.661,0.29001
+test_fcad31499a7180d6.jpg,landscape,other,Gourd_Healthy_Leaf,-12.812,0.53347
+test_905e0d0c54017903.jpg,landscape,other,Gourd_Healthy_Leaf,-6.964,0.18975
+test_2eb0048f018e9d74.jpg,landscape,other,Gourd_Downy_Mildew,-5.127,0.19638
+test_2c96e97288ba96bd.jpg,landscape,other,Gourd_Blossom_Rot,-11.012,0.82501
+test_694ea95e8b73edf3.jpg,landscape,other,Gourd_Gray_Mold,-10.058,0.33525
+test_2b052ace77875b86.jpg,landscape,other,Gourd_Healthy,-7.574,0.25899
+test_1ba5fe271c06b4e8.jpg,landscape,other,Gourd_Gray_Mold,-6.345,0.2783
+test_d7ebdbdcde2e1ac6.jpg,landscape,other,Gourd_Healthy_Leaf,-9.588,0.29958
+test_3b20a8e0be1284b5.jpg,landscape,other,Gourd_Gray_Mold,-3.158,0.20599
+test_11a0d11d4a70ccae.jpg,landscape,other,Gourd_Gray_Mold,-10.342,0.35574
+test_08cc009c6cb5d07e.jpg,landscape,other,Gourd_Healthy_Leaf,-10.887,0.3524
+test_231cdce458ee17bd.jpg,landscape,other,Gourd_Blossom_Rot,-8.595,0.34215
+test_2d467749c6fb1c69.jpg,landscape,other,Gourd_Healthy_Leaf,-10.321,0.48887
+test_e256259bb49a0d1e.jpg,landscape,other,Gourd_Healthy_Leaf,-11.657,0.22994
+test_cf35a2d27c192719.jpg,landscape,other,Gourd_Gray_Mold,-5.843,0.44956
+test_bf57a52697673971.jpg,landscape,other,Gourd_Healthy_Leaf,-9.474,0.3549
+test_2cc29cbfe882ad48.jpg,landscape,other,Gourd_Blossom_Rot,-10.392,0.55409
+test_a700140b33284146.jpg,landscape,other,Gourd_Gray_Mold,-8.993,0.16536
+test_9f98502a0fe8c193.jpg,landscape,other,Gourd_Healthy_Leaf,-13.586,0.67135
+test_03a5d17c6ea3d741.jpg,landscape,other,Gourd_Healthy_Leaf,-5.905,0.28074
+test_d2b169dd30b846fa.jpg,landscape,other,Gourd_Downy_Mildew,-2.89,0.53882
+test_b19d48f23d39ff3a.jpg,landscape,other,Gourd_Healthy_Leaf,-9.558,0.54436
+test_a36e3384596b230d.jpg,landscape,other,Gourd_Blossom_Rot,-8.171,0.34791
+test_645b6da8ceef5f0d.jpg,landscape,other,Gourd_Healthy_Leaf,-4.593,0.20529
+test_eccd8b38add5d6a7.jpg,landscape,other,Gourd_Blossom_Rot,-7.139,0.27058
+test_29d66cb28ef209e1.jpg,landscape,other,Gourd_Gray_Mold,-10.055,0.51561
+test_f22a090eb26a5a66.jpg,landscape,other,Gourd_Healthy_Leaf,-10.984,0.61659
+test_00ce2a25a3a64537.jpg,landscape,other,Gourd_Healthy,-12.185,0.29116
+test_44916d625e99e78c.jpg,landscape,other,Gourd_Healthy_Leaf,-9.144,0.41024
+test_64147b65daacf986.jpg,landscape,other,Gourd_Downy_Mildew,-6.299,0.66811
+test_8bde9716c0616eec.jpg,landscape,other,Gourd_Healthy_Leaf,-10.829,0.42534
+test_8ac9ebf5c5156b92.jpg,landscape,other,Gourd_Blossom_Rot,-9.542,0.25244
+test_d89b507b99c06fc0.jpg,landscape,other,Gourd_Healthy,-10.121,0.29399
+test_fcf9d63dc90b3137.jpg,landscape,other,Gourd_Gray_Mold,-7.389,0.36607
+test_41030c5ad4da8e32.jpg,landscape,other,Gourd_Blossom_Rot,-5.85,0.61645
+test_7477019342a5d9e3.jpg,landscape,other,Gourd_Blossom_Rot,-7.445,0.86078
+test_327ca9877bc0f8b0.jpg,landscape,other,Gourd_Healthy_Leaf,-14.318,0.49156
+test_fe86e0667f5d8c65.jpg,greenery,other,Gourd_Healthy,-8.866,0.2737
+test_29d0a2af205a6049.jpg,greenery,other,Gourd_Healthy_Leaf,-10.062,0.20581
+test_ea1dc908d113b6e1.jpg,greenery,other,Gourd_Healthy,-11.048,0.2615
+test_03db9fc43889456f.jpg,greenery,other,Gourd_Healthy_Leaf,-9.272,0.82941
+test_b6b800f06c8c114f.jpg,greenery,other,Gourd_Healthy_Leaf,-13.143,0.62413
+test_e158392b738eb307.jpg,greenery,other,Gourd_Healthy_Leaf,-6.497,0.20913
+test_2e96a848715c869c.jpg,greenery,other,Gourd_Gray_Mold,-11.014,0.19651
+test_adb627aa58890fac.jpg,greenery,other,Gourd_Healthy_Leaf,-11.765,0.38396
+test_cd7b4906fa85175c.jpg,greenery,other,Gourd_Healthy_Leaf,-9.004,0.29354
+test_024be3cde4c6c28c.jpg,greenery,other,Gourd_Healthy_Leaf,-5.216,0.35962
+test_1844418e4a831693.jpg,greenery,other,Gourd_Healthy_Leaf,-11.24,0.28061
+test_f9d76c5c2e00cef9.jpg,greenery,other,Bean_Healthy,-11.456,0.36729
+test_7d1d21f41c88d20a.jpg,greenery,other,Gourd_Gray_Mold,-8.07,0.35275
+test_002f93526572d939.jpg,greenery,other,Gourd_Gray_Mold,-8.502,0.25693
+test_65c09b1327cdd0df.jpg,greenery,other,Gourd_Healthy_Leaf,-11.85,0.3558
+test_e99e57c346aa38f4.jpg,greenery,other,Gourd_Gray_Mold,-7.389,0.52523
+test_48d878828eced4f3.jpg,greenery,other,Bean_Yellow_Mosaic,-0.818,0.14077
+test_6ac0c06e778b96e4.jpg,greenery,other,Gourd_Gray_Mold,-9.868,0.56217
+test_b82d1304a533a4dd.jpg,greenery,other,Gourd_Gray_Mold,-12.936,0.20577
+test_f51fe3931ad12cc7.jpg,greenery,other,Gourd_Healthy_Leaf,-10.068,0.39739
+test_05fe0725636fe840.jpg,greenery,other,Gourd_Healthy_Leaf,-12.566,0.30755
+test_a2fbbcfb6fab2f6c.jpg,greenery,other,Gourd_Healthy_Leaf,-7.11,0.71523
+test_d42cf4a3d842aab1.jpg,greenery,other,Gourd_Healthy_Leaf,-6.921,0.25804
+test_65dc62cac4b65444.jpg,greenery,other,Gourd_Gray_Mold,-9.173,0.68971
+test_f24951cb65a603d1.jpg,greenery,other,Gourd_Healthy_Leaf,-8.702,0.26228
+test_77842359f3abcdc6.jpg,greenery,other,Gourd_Downy_Mildew,-10.588,0.27097
+test_f1200f3fb69b9504.jpg,greenery,other,Gourd_Healthy_Leaf,-10.356,0.30358
+test_e890bbafde3dbeed.jpg,greenery,other,Bean_Healthy,-2.207,0.37667
+test_170ca116cc6585bb.jpg,greenery,other,Bean_Yellow_Mosaic,-7.867,0.49217
+test_126b43309ee38ea9.jpg,greenery,other,Gourd_Healthy_Leaf,-9.751,0.30901
+test_fc9f3b72f000f62c.jpg,greenery,other,Gourd_Healthy_Leaf,-12.246,0.23852
+test_e9cce3515fde31b5.jpg,greenery,other,Gourd_Gray_Mold,-10.918,0.27018
+test_58e0ad23b6c5c921.jpg,greenery,other,Gourd_Healthy_Leaf,-11.462,0.31513
+test_03b7f8a5241a1ad8.jpg,greenery,other,Bean_Healthy,-10.577,0.23689
+test_2726f6fccecbc5a4.jpg,greenery,other,Gourd_Healthy_Leaf,-11.003,0.42134
+test_3faecf27f6305930.jpg,greenery,other,Gourd_Healthy_Leaf,-11.435,0.31456
+test_e984e767fd8046e6.jpg,greenery,other,Bean_Healthy,-11.22,0.3336
+test_bf4dbd5c45dd16a5.jpg,greenery,other,Gourd_Gray_Mold,-6.826,0.78644
+test_5df69d67b64d4a3e.jpg,greenery,other,Gourd_Downy_Mildew,-5.763,0.28519
+test_e39b0f2a2dee4187.jpg,greenery,other,Gourd_Healthy_Leaf,-9.145,0.33344
+test_41653024fc0b2996.jpg,greenery,other,Gourd_Gray_Mold,-11.134,0.18195
+test_1abb56bb9394b068.jpg,greenery,other,Gourd_Healthy_Leaf,-10.332,0.51858
+test_29bbfc67055fed59.jpg,greenery,other,Bean_Healthy,-10.031,0.31943
+test_4d216474d8884c6b.jpg,greenery,other,Gourd_Healthy_Leaf,-11.619,0.30595
+test_c9570b9f0cc5586f.jpg,greenery,other,Gourd_Healthy_Leaf,-13.555,0.27523
+test_ad65e5095513e47b.jpg,greenery,other,Bean_Yellow_Mosaic,-9.196,0.55535
+test_296baafa083b2f34.jpg,greenery,other,Gourd_Gray_Mold,-7.884,0.45911
+test_c31d0386cc53cace.jpg,greenery,other,Gourd_Downy_Mildew,-5.839,0.5586
+test_1a15906f217681bf.jpg,greenery,other,Gourd_Healthy_Leaf,-15.559,0.30333
+test_a383a82c8a32f1e3.jpg,greenery,other,Gourd_Healthy_Leaf,-8.188,0.46941
+test_2dfcf6b567daede0.jpg,greenery,other,Gourd_Downy_Mildew,-6.474,0.22765
+test_57529263642f5db2.jpg,greenery,other,Gourd_Healthy,-6.705,0.18751
+test_6ebff77a310cb578.jpg,greenery,other,Gourd_Healthy_Leaf,-6.266,0.46554
+test_d5830b54b086b4f9.jpg,greenery,other,Gourd_Downy_Mildew,-5.318,0.70053
+test_bea10bd47654e9e7.jpg,greenery,other,Gourd_Healthy_Leaf,-9.491,0.36502
+test_864407fd0e4bbc96.jpg,greenery,other,Bean_Healthy,-5.874,0.28012
+test_434ff589c474cdb8.jpg,greenery,other,Gourd_Gray_Mold,-7.54,0.30077
+test_1fc3d9832b3ebfeb.jpg,greenery,other,Gourd_Healthy_Leaf,-4.287,0.89658
+test_70a4b97dfb6ea2d8.jpg,greenery,other,Gourd_Gray_Mold,-11.038,0.26078
+test_0e2e5369865ba607.jpg,greenery,other,Gourd_Healthy_Leaf,-6.336,0.20142
+test_bde2712200dcc49c.jpg,greenery,other,Gourd_Healthy_Leaf,-14.53,0.25766
+test_853e9d43a4ce5fcb.jpg,greenery,other,Gourd_Healthy_Leaf,-13.239,0.67719
+test_554db8ff249e9b47.jpg,greenery,other,Bean_Healthy,-7.966,0.84771
+test_26d53addb71b193c.jpg,greenery,other,Gourd_Healthy,-9.243,0.31667
+test_e4c5d03961040d4c.jpg,greenery,other,Gourd_Healthy_Leaf,-13.657,0.54235
+test_dafa976cf70b8314.jpg,greenery,other,Gourd_Gray_Mold,-7.806,0.25818
+test_00e20fa6098f2577.jpg,greenery,other,Gourd_Healthy,-7.295,0.22192
+test_a43bd63eafb88bc8.jpg,greenery,other,Gourd_Gray_Mold,-7.518,0.74152
+test_7f7862867c59a1f7.jpg,greenery,other,Gourd_Healthy,-7.898,0.38794
+test_ce52c1b86920672c.jpg,greenery,other,Gourd_Healthy_Leaf,-13.331,0.41808
+test_79f3283ed59751a8.jpg,greenery,other,Gourd_Healthy_Leaf,-10.719,0.20802
+test_4d06c16402f04501.jpg,greenery,other,Gourd_Healthy_Leaf,-12.29,0.30086
+test_0a0ad83107f1fd53.jpg,greenery,other,Gourd_Healthy_Leaf,-7.803,0.67093
+test_ad29c50d66c28e4f.jpg,greenery,other,Gourd_Blossom_Rot,-5.417,0.38567
+test_05620a925b1787b9.jpg,greenery,other,Gourd_Healthy_Leaf,-7.999,0.28236
+test_b6add39df6506882.jpg,greenery,other,Bean_Healthy,-9.686,0.20266
+test_bbda10b5c6645a51.jpg,greenery,other,Gourd_Healthy_Leaf,-8.27,0.49217
+test_cf2c265a9e4edef9.jpg,greenery,other,Gourd_Healthy_Leaf,-13.666,0.38452
+test_454e6215826a4aa1.jpg,greenery,other,Gourd_Healthy_Leaf,-13.297,0.18641
+test_71aa3e52b60b21d4.jpg,greenery,other,Gourd_Healthy_Leaf,-6.826,0.23314
+test_0e925d16d6a3905a.jpg,greenery,other,Gourd_Downy_Mildew,-11.708,0.56429
+test_bd5f410bada623bd.jpg,greenery,other,Gourd_Healthy_Leaf,-13.675,0.59069
+test_8414ebd6d62d7613.jpg,greenery,other,Gourd_Gray_Mold,-1.199,0.86152
+test_bc347c2d7dbfc949.jpg,greenery,other,Bean_Healthy,-7.068,0.80016
+test_b728aa6f4c5280e3.jpg,greenery,other,Gourd_Gray_Mold,-8.639,0.22318
+test_c6cd151bf45bf2ce.jpg,greenery,other,Gourd_Healthy_Leaf,-13.544,0.39211
+test_5e4dcf4ae3cf32c8.jpg,greenery,other,Gourd_Healthy_Leaf,-9.087,0.32277
+test_1396b5d7fb9e3cdb.jpg,greenery,unknown,Gourd_Gray_Mold,0.684,0.69662
+test_c9bdd97f6f649b20.jpg,greenery,other,Gourd_Healthy_Leaf,-5.938,0.15969
+test_40d9260ee6bfecc5.jpg,greenery,other,Gourd_Gray_Mold,-12.511,0.24614
+test_7703989e14f0381a.jpg,greenery,other,Gourd_Healthy_Leaf,-11.541,0.62106
+test_f953dfc4b1b2a971.jpg,greenery,other,Gourd_Gray_Mold,-9.86,0.1998
+test_924f7f29bbb5de49.jpg,greenery,other,Gourd_Healthy_Leaf,-7.061,0.55087
+test_c1546e5f1a0f8933.jpg,greenery,other,Bean_Healthy,-9.355,0.48932
+test_c0c867f426553cfa.jpg,greenery,other,Gourd_Healthy_Leaf,-12.457,0.20746
+test_9d4f6d03d806af5a.jpg,greenery,other,Gourd_Healthy_Leaf,-8.925,0.32185
+test_1adc002bef1599cb.jpg,greenery,other,Gourd_Healthy,-9.614,0.22345
+test_4e55337d1edd2736.jpg,greenery,other,Bean_Healthy,-4.985,0.7283
+test_3cda0465567e2c93.jpg,greenery,other,Gourd_Downy_Mildew,-8.345,0.37931
+test_990aca21ec5eb12e.jpg,greenery,other,Gourd_Healthy_Leaf,-9.118,0.43308
+test_0bcb060911706e2a.jpg,greenery,other,Gourd_Healthy_Leaf,-12.253,0.38146
+test_e61a8d2d9ee54840.jpg,greenery,other,Gourd_Gray_Mold,-11.68,0.36845
+test_c85859a272999080.jpg,greenery,other,Gourd_Healthy_Leaf,-11.03,0.58534
+test_65bc59c81386ad17.jpg,greenery,other,Gourd_Gray_Mold,-9.728,0.24863
+test_7d0f2bc6b87a3097.jpg,greenery,other,Gourd_Healthy_Leaf,-12.287,0.26203
+test_67f2864f3308172e.jpg,greenery,other,Gourd_Healthy_Leaf,-14.782,0.40463
+test_2af6a2a751af08b5.jpg,greenery,other,Gourd_Healthy_Leaf,-10.232,0.34278
+test_8791bbb92cb2dfad.jpg,greenery,other,Gourd_Healthy_Leaf,-0.644,0.62751
+test_2c9c358a705e10d6.jpg,greenery,other,Gourd_Blossom_Rot,-1.958,0.22652
+test_4b644402fe426e25.jpg,greenery,other,Gourd_Healthy_Leaf,-11.678,0.26524
+test_9c2479ae1a81bfea.jpg,greenery,other,Gourd_Healthy_Leaf,-14.535,0.51125
+test_e244570f8c7a4b6e.jpg,greenery,other,Gourd_Healthy_Leaf,-10.448,0.32692
+test_fdbdcee94c93ffdc.jpg,greenery,other,Bean_Healthy,-7.039,0.7994
+test_2c8c4138bbcf5e1d.jpg,greenery,other,Gourd_Healthy_Leaf,-10.271,0.32659
+test_845d0d2554ac5e8d.jpg,greenery,other,Bean_Healthy,-10.07,0.25487
+test_34d64d3967e84e10.jpg,greenery,other,Gourd_Healthy_Leaf,-12.675,0.27493
+test_dbf806a858727a69.jpg,greenery,other,Gourd_Healthy_Leaf,-11.466,0.25405
+test_16fff39905ae8eb5.jpg,greenery,other,Gourd_Healthy_Leaf,-2.701,0.67589
+test_c6c6ff1641a42cdc.jpg,greenery,other,Gourd_Healthy_Leaf,-13.925,0.44857
+test_2cb8eb52ecff7d38.jpg,greenery,other,Gourd_Healthy_Leaf,-12.34,0.26511
+test_e16ff10294ea52f9.jpg,people,other,Bean_No_Disease,-8.012,0.19135
+test_7687289666093824.jpg,people,other,Bean_Healthy,-8.205,0.2024
+test_8097de9c7a4a5a12.jpg,people,other,Gourd_Healthy_Leaf,-6.674,0.2083
+test_9e7d9d5f00af836d.jpg,people,other,Gourd_Healthy_Leaf,-7.883,0.45507
+test_386e4534348aa135.jpg,people,other,Gourd_Healthy_Leaf,-8.294,0.30837
+test_9363dea9cef164d4.jpg,people,other,Gourd_Healthy_Leaf,-4.847,0.17854
+test_a11040cd51d83f02.jpg,people,other,Gourd_Healthy_Leaf,-7.718,0.22623
+test_9cad594def839fea.jpg,people,other,Gourd_Healthy_Leaf,-8.623,0.50327
+test_7a2c14e1d5a85dba.jpg,people,other,Gourd_Healthy_Leaf,-7.534,0.19488
+test_47b2b7bb06a8250e.jpg,people,other,Gourd_Healthy_Leaf,-6.172,0.50152
+test_9058f8b54498d133.jpg,people,other,Gourd_Gray_Mold,-8.119,0.48858
+test_49567f8a088fb7e7.jpg,people,other,Gourd_Healthy_Leaf,-4.741,0.29239
+test_ee5bcecb212969a3.jpg,people,other,Gourd_Healthy,-12.893,0.56831
+test_a705078f37df0968.jpg,people,other,Gourd_Blossom_Rot,-8.056,0.30345
+test_7fc0230d52501fb8.jpg,people,other,Gourd_Healthy_Leaf,-8.79,0.30379
+test_7bf4ede28b2ac4b3.jpg,people,other,Gourd_Gray_Mold,-5.695,0.37714
+test_8c75d7965adcf106.jpg,people,other,Gourd_Healthy,-10.937,0.20654
+test_f340a8622b1495b1.jpg,people,other,Gourd_Healthy_Leaf,-7.633,0.34545
+test_e30cb5b34f2f54c5.jpg,people,other,Gourd_Healthy,-11.798,0.24127
+test_2f22256a9df82439.jpg,people,other,Gourd_Healthy_Leaf,-7.68,0.29676
+test_6bbf4a10a4feffc0.jpg,people,other,Bean_No_Disease,-2.997,0.25724
+test_67ef4067cc9531d7.jpg,people,other,Gourd_Healthy_Leaf,-8.622,0.56143
+test_49de9a3617ef31a1.jpg,people,other,Gourd_Healthy_Leaf,-12.407,0.43221
+test_0382ece019b27f26.jpg,people,other,Bean_Yellow_Mosaic,-3.658,0.20631
+test_29d994bda531c4bf.jpg,people,other,Bean_Healthy,-11.646,0.21294
+test_e3ce1615d9a8315b.jpg,people,other,Gourd_Healthy,-8.257,0.25696
+test_9bdfef0255516366.jpg,people,other,Gourd_Healthy_Leaf,-9.567,0.25821
+test_a6694e6af0d418af.jpg,people,other,Gourd_Healthy_Leaf,-8.185,0.78395
+test_cdfc31ec7c26faf3.jpg,people,other,Gourd_Blossom_Rot,-11.881,0.25547
+test_bc29d0cb4f8f502c.jpg,people,other,Gourd_Healthy_Leaf,-5.259,0.2098
+test_cc7c194143d1a7f8.jpg,people,other,Gourd_Blossom_Rot,-6.949,0.39673
+test_fe064c28f6e80f51.jpg,people,other,Gourd_Healthy_Leaf,-9.424,0.28195
+test_454b63eed80cdea5.jpg,people,other,Gourd_Healthy_Leaf,-8.898,0.3911
+test_a4042dec88bf4097.jpg,people,other,Gourd_Gray_Mold,-2.971,0.34576
+test_6f54ccd793fc211d.jpg,people,other,Gourd_Blossom_Rot,-7.698,0.36653
+test_2f4a85aef4051bdb.jpg,people,other,Gourd_Healthy_Leaf,-4.174,0.27197
+test_88cd44a5ca8d6438.jpg,people,other,Gourd_Healthy_Leaf,-6.948,0.34508
+test_734fb0fc03b72d2a.jpg,people,other,Gourd_Healthy_Leaf,-8.222,0.42937
+test_1ee392413b05f442.jpg,people,other,Bean_Halo_Blight,-2.806,0.19348
+test_fc4953744b2641fc.jpg,people,other,Gourd_Healthy_Leaf,-8.993,0.39891
+test_207d46ca53c7165b.jpg,people,other,Gourd_Healthy_Leaf,-8.868,0.25339
+test_0021520c13029a24.jpg,people,other,Gourd_Healthy_Leaf,-4.587,0.3784
+test_b27c930df2889d90.jpg,people,other,Gourd_Healthy_Leaf,-6.655,0.27895
+test_ffd27592dac944a3.jpg,people,other,Gourd_Healthy_Leaf,-6.083,0.43692
+test_c32451e17eb95b1a.jpg,people,other,Gourd_Gray_Mold,-4.942,0.85301
+test_5b50cc4565b2c5c8.jpg,people,other,Gourd_Healthy_Leaf,-6.176,0.29453
+test_fb95b3f8cf29b596.jpg,people,other,Gourd_Healthy_Leaf,-13.256,0.35568
+test_59221933d2269286.jpg,people,other,Gourd_Gray_Mold,-8.301,0.30596
+test_ce038f0b95561e76.jpg,people,other,Gourd_Healthy_Leaf,-6.901,0.30563
+test_787949f2cd906411.jpg,people,other,Gourd_Healthy,-7.88,0.28879
+test_3d854a7ba616cfd8.jpg,people,other,Gourd_Healthy_Leaf,-10.267,0.23121
+test_c6c810fdd94b6ec5.jpg,people,other,Gourd_Healthy_Leaf,-7.402,0.28096
+test_c60e4afce27cf5dd.jpg,people,other,Gourd_Healthy,-3.267,0.16368
+test_a1d70803ab8cd79f.jpg,people,other,Gourd_Healthy_Leaf,-7.073,0.27987
+test_cc18ad3ea83ffca4.jpg,people,other,Gourd_Gray_Mold,-11.007,0.41352
+test_5d9e2969d2c7fe46.jpg,people,other,Gourd_Healthy_Leaf,-8.324,0.27774
+test_410a41c7f8d8e4d4.jpg,people,other,Gourd_Gray_Mold,-10.676,0.28198
+test_c5f9b20470435b3b.jpg,people,other,Gourd_Healthy_Leaf,-10.202,0.29468
+test_ffe919441411c1f1.jpg,people,other,Gourd_Healthy,-8.776,0.19821
+test_6d76c5892c4a608f.jpg,people,other,Gourd_Healthy_Leaf,-8.148,0.40332
+test_e60a4c915b39938a.jpg,people,other,Gourd_Healthy_Leaf,-5.541,0.37647
+test_fd11bfeefa4c7a22.jpg,people,other,Gourd_Healthy_Leaf,-7.436,0.52223
+test_04ef633c41462641.jpg,people,other,Gourd_Healthy_Leaf,-12.582,0.25193
+test_7458833b485f92b7.jpg,people,other,Gourd_Healthy_Leaf,-7.191,0.41332
+test_e5772e6ae7ed53c0.jpg,people,other,Gourd_Downy_Mildew,-9.097,0.32597
+test_e1ed6d42c3cd8b14.jpg,people,other,Gourd_Healthy_Leaf,-9.556,0.6258
+test_bbf3c6bd72c7ca89.jpg,people,other,Gourd_Healthy_Leaf,-8.053,0.21331
+test_8e68a91a3a07217f.jpg,people,other,Bean_Healthy,-7.258,0.29735
+test_89f719e24cce2514.jpg,people,other,Bean_Healthy,-10.751,0.21089
+test_760fb52c1f90e639.jpg,people,other,Gourd_Blossom_Rot,-5.232,0.2294
+test_af2aa831baa8b451.jpg,people,other,Gourd_Healthy_Leaf,-7.893,0.42169
+test_7c009eb53eedcc7c.jpg,people,other,Gourd_Healthy_Leaf,-5.897,0.18999
+test_183ff22bb455d82f.jpg,people,other,Gourd_Healthy,-11.427,0.2573
+test_f6045df37f811bc1.jpg,people,other,Bean_Yellow_Mosaic,-8.308,0.20787
+test_e5fc69ed91dc16e6.jpg,people,other,Gourd_Downy_Mildew,-4.249,0.26272
+test_699a5d0af0d29904.jpg,people,other,Gourd_Healthy_Leaf,-6.375,0.24926
+test_5151b9caec4c44ec.jpg,people,other,Gourd_Healthy_Leaf,-10.103,0.25111
+test_720d8c9c5291d445.jpg,people,other,Gourd_Healthy_Leaf,-6.385,0.3716
+test_4d767e4da491f4b1.jpg,people,other,Gourd_Gray_Mold,-5.691,0.18736
+test_e9850afbe9635fba.jpg,people,other,Gourd_Healthy,-7.353,0.24335
+test_436ef6d985c7585c.jpg,people,other,Gourd_Healthy_Leaf,-6.656,0.15416
+test_b77d982d2753812e.jpg,people,other,Gourd_Healthy_Leaf,-4.589,0.31181
+test_74793bde4d17d97f.jpg,people,other,Gourd_Blossom_Rot,-4.424,0.19192
+test_3edd3c8140fb1990.jpg,people,other,Gourd_Healthy,-9.097,0.50813
+test_a382df999efc46b1.jpg,people,other,Gourd_Blossom_Rot,-6.049,0.48065
+test_dd45de57fda8ce65.jpg,people,other,Gourd_Healthy_Leaf,-10.684,0.35491
+test_0117a947bc5c1ad3.jpg,people,other,Gourd_Healthy,-6.193,0.23607
+test_ac308cae7e2b6cd7.jpg,people,other,Gourd_Healthy,-7.448,0.25199
+test_022a24b3bc50d49f.jpg,people,other,Gourd_Healthy_Leaf,-11.22,0.23429
+test_ee31f7008cb5cb35.jpg,people,other,Gourd_Healthy_Leaf,-6.345,0.49509
+test_7bce689cc339f5a1.jpg,people,other,Gourd_Healthy_Leaf,-7.307,0.38
+test_70a3ede8ab39e51e.jpg,people,other,Gourd_Healthy_Leaf,-6.925,0.28499
+test_d7999e3211cc3610.jpg,people,other,Gourd_Healthy_Leaf,-9.663,0.41791
+test_dcc92fc0b23fd7ca.jpg,people,other,Gourd_Healthy_Leaf,-7.276,0.38515
+test_bff01ab8039308b9.jpg,people,other,Bean_Healthy,-3.167,0.14089
+test_1c20c6045d4c91c5.jpg,people,other,Gourd_Healthy_Leaf,-9.117,0.33867
+test_9b010d0128f888e7.jpg,people,other,Gourd_Healthy_Leaf,-9.108,0.24664
+test_c989f48e6b2e42ff.jpg,people,other,Gourd_Healthy_Leaf,-8.505,0.52851
+test_541cc7200cfef803.jpg,people,other,Gourd_Healthy,-3.829,0.24639
+test_f805bf6958c5ebad.jpg,people,other,Gourd_Healthy_Leaf,-8.124,0.36918
+test_46fb4f1e1692935a.jpg,people,other,Gourd_Healthy,-11.084,0.27001
+test_a3b40819f3c01d6d.jpg,people,other,Bean_Healthy,-6.066,0.23382
+test_43009247663c482b.jpg,people,other,Gourd_Healthy_Leaf,-7.775,0.43865
+test_356a691c7a0a61cc.jpg,people,other,Gourd_Healthy_Leaf,-9.125,0.28303
+test_5ef1c101708bf20a.jpg,people,other,Gourd_Gray_Mold,-6.615,0.83734
+test_e23b25e4f7da8cc2.jpg,people,other,Gourd_Healthy_Leaf,-3.804,0.31828
+test_4cff953ad1460fbc.jpg,people,other,Bean_Healthy,-10.122,0.27319
+test_569915b8989f6241.jpg,people,other,Gourd_Healthy_Leaf,-9.056,0.36181
+test_1a1018a83a1248d9.jpg,people,other,Gourd_Healthy_Leaf,-7.423,0.49512
+test_879435bfa1d3eee3.jpg,people,other,Gourd_Healthy_Leaf,-6.992,0.29653
+test_151c5d2b4e52f8a9.jpg,people,other,Gourd_Blossom_Rot,-6.78,0.17627
+test_cb6f0a3c613be20e.jpg,people,other,Bean_Healthy,-7.578,0.23262
+test_6731e21781304bc6.jpg,people,other,Gourd_Healthy_Leaf,-6.903,0.19658
+test_2d8abe9dc7232a13.jpg,people,other,Gourd_Healthy_Leaf,-4.666,0.31394
+test_4a42bf9f1f232733.jpg,people,other,Gourd_Healthy_Leaf,-10.416,0.36
+test_362d5026b7a19473.jpg,people,other,Gourd_Healthy_Leaf,-7.415,0.40999
+test_9a59255f6a3814d9.jpg,people,other,Bean_Healthy,-9.137,0.22168
+test_ef1792625325a736.jpg,people,other,Gourd_Healthy_Leaf,-6.491,0.29637
+test_1d5d696974606b1d.jpg,people,other,Gourd_Healthy_Leaf,-8.64,0.48834
+test_ec50c0ec3848c060.jpg,people,other,Gourd_Healthy_Leaf,-4.206,0.2375
+test_877bf2c6d6fdf336.jpg,text,other,Gourd_Healthy_Leaf,-11.08,0.3183
+test_e18e6373b2e810e9.jpg,text,other,Gourd_Healthy_Leaf,-8.914,0.23636
+test_c45c5fef6149fbb3.jpg,text,other,Gourd_Gray_Mold,-10.989,0.32869
+test_f2d46348f5e75948.jpg,text,other,Gourd_Healthy_Leaf,-6.812,0.20125
+test_b8e0653a90a2b034.jpg,text,other,Gourd_Blossom_Rot,-4.748,0.18908
+test_822098fc57657dc2.jpg,text,other,Gourd_Healthy_Leaf,-7.41,0.18911
+test_ad6a08c6f931c919.jpg,text,other,Gourd_Healthy_Leaf,-9.044,0.23897
+test_e1b132ce4dae1393.jpg,text,other,Gourd_Healthy_Leaf,-6.895,0.21476
+test_9dde8fdb0e5fb4d7.jpg,text,other,Gourd_Healthy_Leaf,-10.478,0.59592
+test_25dcda2ab4268dd5.jpg,text,other,Gourd_Healthy_Leaf,-9.157,0.15709
+test_e11219ab90ec384a.jpg,text,other,Gourd_Healthy_Leaf,-8.468,0.17773
+test_64870b8a0ef969eb.jpg,text,other,Bacterial_Pathogen,-6.968,0.3522
+test_a6b482e84626bb42.jpg,text,other,Gourd_Healthy_Leaf,-7.849,0.44852
+test_33d8e425411e792d.jpg,text,other,Gourd_Healthy_Leaf,-11.986,0.26114
+test_1e78824a9fdaa95f.jpg,text,other,Gourd_Healthy_Leaf,-7.442,0.35604
+test_d95e70b42a476657.jpg,text,other,Gourd_Healthy_Leaf,-9.234,0.27921
+test_e0a8216db991f7db.jpg,text,other,Gourd_Healthy,-8.742,0.25433
+test_5620f7cddfadaea7.jpg,text,other,Gourd_Healthy_Leaf,-9.611,0.44338
+test_0490973d1fda3e0a.jpg,text,other,Gourd_Blossom_Rot,-11.592,0.21693
+test_c4ec19b21400443d.jpg,text,other,Gourd_Gray_Mold,-10.395,0.36503
+test_5eb76aee9846799f.jpg,text,other,Gourd_Healthy,-10.099,0.34106
+test_5782398cbf3cebcf.jpg,text,other,Gourd_Healthy_Leaf,-8.628,0.25104
+test_bcf9c3a91bf2ee77.jpg,text,other,Gourd_Healthy_Leaf,-4.277,0.19203
+test_5038b1b052e34f8d.jpg,text,other,Gourd_Healthy_Leaf,-12.395,0.47637
+test_b5e26070ec5d1b6f.jpg,text,other,Gourd_Healthy_Leaf,-8.226,0.19523
+test_788128b76b023393.jpg,text,other,Gourd_Healthy_Leaf,-7.245,0.2676
+test_a0bc8ad09f710aa3.jpg,text,other,Gourd_Gray_Mold,-5.119,0.34637
+test_4a335a4c8ff26251.jpg,text,other,Gourd_Healthy_Leaf,-6.213,0.20013
+test_74225e5c9c65f206.jpg,text,other,Gourd_Healthy_Leaf,-5.873,0.29543
+test_284183788fe466fd.jpg,text,other,Gourd_Healthy_Leaf,-7.531,0.37515
+test_f41f71d235466112.jpg,text,other,Gourd_Healthy_Leaf,-3.62,0.14539
+test_3431b93439a6e56c.jpg,text,other,Bean_Yellow_Mosaic,-6.79,0.27703
+test_2b5b5f09a2a2f2fd.jpg,text,other,Gourd_Healthy_Leaf,-10.55,0.38601
+test_2c483e245adbf947.jpg,text,other,Gourd_Healthy_Leaf,-9.647,0.48227
+test_6aebc81b1fe78247.jpg,text,other,Gourd_Blossom_Rot,-9.896,0.3705
+test_6b5f203a2c328ad8.jpg,text,other,Gourd_Downy_Mildew,-4.525,0.4001
+test_c0de242c10216bd3.jpg,text,other,Gourd_Healthy_Leaf,-12.425,0.21378
+test_8e40d2df69654ae1.jpg,text,other,Gourd_Healthy_Leaf,-9.927,0.49192
+test_5f221d9fb704bcdc.jpg,text,other,Gourd_Healthy_Leaf,-5.092,0.1892
+test_49ec4e2ba35a47df.jpg,text,other,Gourd_Healthy,-8.188,0.26403
+test_b76ed6bbf51b70c9.jpg,text,other,Gourd_Healthy_Leaf,-9.981,0.58744
+test_392bc5d09988058a.jpg,text,other,Gourd_Healthy_Leaf,-10.078,0.41882
+test_9cffbdb5e8ce2911.jpg,text,other,Bean_Yellow_Mosaic,-6.449,0.30704
+test_6ebe87d8f8f77d72.jpg,text,other,Gourd_Healthy_Leaf,-9.794,0.26794
+test_54216f9527921af0.jpg,text,other,Gourd_Healthy,-7.631,0.26382
+test_012161ba1f688d43.jpg,text,other,Gourd_Healthy_Leaf,-7.477,0.36105
+test_6e9817571d9df3ec.jpg,text,other,Gourd_Healthy,-0.311,0.1444
+test_676640538ee682d7.jpg,text,other,Gourd_Healthy_Leaf,-11.633,0.4118
+test_49a13d059dc775e9.jpg,text,other,Gourd_Healthy_Leaf,-11.019,0.43444
+test_a2e5c4a5475c7b98.jpg,text,other,Gourd_Blossom_Rot,-5.297,0.23591
+test_e3d198df83044938.jpg,text,other,Bean_Yellow_Mosaic,-7.269,0.42502
+test_5fd2be53e962258f.jpg,text,other,Gourd_Healthy_Leaf,-3.433,0.2447
+test_7b3ecddfbafdc3d0.jpg,text,other,Gourd_Healthy_Leaf,-7.491,0.23519
+test_a7d71320c7592ef5.jpg,text,other,Gourd_Blossom_Rot,-4.249,0.16935
+test_27e16931688a780f.jpg,text,other,Gourd_Healthy_Leaf,-8.477,0.45512
+test_6fcf6ac1a543970c.jpg,text,other,Gourd_Gray_Mold,-7.371,0.25655
+test_edb2d1815a9d716c.jpg,text,other,Gourd_Healthy_Leaf,-6.913,0.32815
+test_e059fc1cf49d7d07.jpg,text,other,Gourd_Healthy,-7.804,0.21393
+test_3fd3fd8840a8d2c8.jpg,text,other,Gourd_Healthy_Leaf,-6.754,0.16855
+test_828c22b32bc597b4.jpg,text,other,Gourd_Healthy_Leaf,-11.569,0.26321
+test_087490b838a823c4.jpg,text,other,Bean_Yellow_Mosaic,-6.753,0.18748
+test_b8d2b83daa611520.jpg,text,other,Gourd_Healthy_Leaf,-8.351,0.43023
+test_3e3a318a23753ea6.jpg,text,other,Bean_Healthy,-8.476,0.20721
+test_d2ac1cf08ae9ca1a.jpg,text,other,Gourd_Healthy_Leaf,-12.82,0.32634
+test_faed401938ff6efe.jpg,text,other,Gourd_Healthy_Leaf,-9.088,0.2822
+test_0517967a67471731.jpg,text,other,Bean_No_Disease,-8.102,0.20888
+test_9c478283faa8fb0c.jpg,text,other,Gourd_Blossom_Rot,-11.019,0.27159
+test_cdbf66c72feb245e.jpg,text,other,Gourd_Healthy_Leaf,-7.992,0.39744
+test_febe0d6dde50940f.jpg,text,other,Gourd_Blossom_Rot,-8.917,0.57367
+test_a2052480f5075d0b.jpg,text,other,Gourd_Healthy_Leaf,-8.079,0.40727
+test_1faf73c85b910b41.jpg,text,other,Gourd_Healthy_Leaf,-8.417,0.27238
+test_5e2bead95c1fffda.jpg,text,other,Gourd_Healthy_Leaf,-6.034,0.3192
+test_97f77c9d556c4034.jpg,text,other,Gourd_Healthy,-4.579,0.34691
+test_76ac6395e1713bc1.jpg,text,other,Gourd_Healthy,-10.603,0.27466
+test_8de12cf5e5636532.jpg,text,other,Gourd_Healthy_Leaf,-10.915,0.38013
+test_a731c907a2080533.jpg,text,other,Gourd_Healthy_Leaf,-9.398,0.55373
+test_05f0a5d53d574b3b.jpg,text,other,Gourd_Healthy_Leaf,-9.738,0.23229
+test_06abf4c423f8519d.jpg,text,other,Gourd_Healthy_Leaf,-7.939,0.41941
+test_83401dde3cbce4a0.jpg,text,other,Gourd_Healthy_Leaf,-8.306,0.32673
+test_5b5482686c6cce77.jpg,text,other,Gourd_Healthy,-0.149,0.89991
+test_37ed3807a9b813d0.jpg,text,other,Gourd_Healthy_Leaf,-7.848,0.28002
+test_54675ca3ee7418ca.jpg,text,other,Gourd_Healthy_Leaf,-12.071,0.48433
+test_59ee0fcba4d1b8d3.jpg,text,other,Gourd_Gray_Mold,-7.303,0.19717
+test_f3d1141058f2b418.jpg,text,other,Gourd_Healthy_Leaf,-8.953,0.41249
+test_04491d48a1f220fe.jpg,text,other,Gourd_Healthy_Leaf,-7.8,0.30188
+test_76628cc8114a09f6.jpg,text,other,Bean_Yellow_Mosaic,-5.853,0.35803
+test_e6b69ceea4952ad5.jpg,text,other,Gourd_Healthy_Leaf,-4.4,0.21109
+test_23af1c3ba8218e1b.jpg,text,other,Gourd_Healthy,-7.633,0.4216
+test_7889ee425ab60184.jpg,text,other,Gourd_Healthy_Leaf,-10.166,0.5247
+test_6937c7a81388921a.jpg,text,other,Gourd_Healthy_Leaf,-9.64,0.35547
+test_cf6bf417d04f0a94.jpg,text,other,Gourd_Healthy_Leaf,-11.235,0.82856
+test_50b27bd7698e45bb.jpg,text,other,Bean_Yellow_Mosaic,-4.561,0.19387
+test_1cd6eb9c64f8758b.jpg,text,other,Gourd_Blossom_Rot,-7.6,0.44887
+test_188e75fe9f483698.jpg,text,other,Gourd_Gray_Mold,-9.342,0.28747
+test_2d0985ef5b7e8c0d.jpg,text,other,Gourd_Healthy,-4.527,0.16853
+test_247525f878bbf463.jpg,text,other,Gourd_Healthy_Leaf,-6.362,0.24235
+test_e4e83125249971ce.jpg,text,other,Bean_Yellow_Mosaic,-9.328,0.26106
+test_653df3a6de808b0e.jpg,text,other,Gourd_Downy_Mildew,-6.389,0.29873
+test_64d1c8dd0c2172d6.jpg,text,other,Gourd_Healthy_Leaf,-9.695,0.38275
+test_fbce5aa25b14756e.jpg,text,other,Gourd_Healthy_Leaf,-7.58,0.25435
+test_04a6eb882c39a5ce.jpg,text,other,Gourd_Healthy_Leaf,-10.08,0.5338
+test_17df70074db67118.jpg,text,other,Gourd_Healthy_Leaf,-4.756,0.27812
+test_c912f238537d344a.jpg,text,other,Bean_Yellow_Mosaic,-7.833,0.17095
+test_9d86b96ed4383feb.jpg,text,other,Gourd_Blossom_Rot,-9.751,0.19267
+test_f17da02c65f01d7e.jpg,text,other,Gourd_Healthy_Leaf,-8.222,0.22881
+test_5523f3c4d4d2fbe5.jpg,text,other,Gourd_Healthy_Leaf,-7.257,0.35342
+test_fee842f1254adc5e.jpg,text,other,Gourd_Healthy_Leaf,-7.403,0.38504
+test_862da80c3c69cf22.jpg,text,other,Bean_Healthy,-7.484,0.24222
+test_d6a72019b114d1d7.jpg,text,other,Gourd_Healthy,-9.312,0.16379
+test_b99df92d7b79dec8.jpg,text,other,Gourd_Healthy,-8.406,0.29621
+test_9b306d3135232fae.jpg,text,other,Gourd_Gray_Mold,-0.829,0.71236
+test_a1bdd8090f66890d.jpg,text,other,Gourd_Healthy_Leaf,-10.07,0.29726
+test_4d65f80fb2eebb4d.jpg,text,other,Gourd_Healthy_Leaf,-4.997,0.18816
+test_47cd1c8b77fd98a0.jpg,text,other,Gourd_Healthy,-9.222,0.22875
+test_52b7d4f2bf55acfe.jpg,text,other,Gourd_Healthy_Leaf,-6.865,0.3402
+test_1cb59a276ff92591.jpg,text,other,Gourd_Healthy_Leaf,-6.319,0.26252
+test_f070ff0a0269e5d7.jpg,text,other,Gourd_Healthy_Leaf,-7.136,0.24883
+test_3b9d953be1536bb2.jpg,text,other,Gourd_Healthy_Leaf,-5.28,0.40866
+test_dcc5c976383a9a82.jpg,text,other,Gourd_Healthy_Leaf,-9.923,0.57243
+test_0546ffed28bbdddd.jpg,text,other,Gourd_Healthy_Leaf,-8.327,0.20945
+test_8412de95e8963e4b.jpg,vegetables,other,Gourd_Healthy_Leaf,-3.444,0.17435
+test_c5538eaa3320850f.jpg,vegetables,other,Bean_No_Disease,-4.243,0.20705
+test_640baf0d9ffbd32a.jpg,vegetables,other,Gourd_Healthy,-6.436,0.33115
+test_f8ea91334a450d9e.jpg,vegetables,other,Gourd_Healthy,-9.282,0.42153
+test_978ac911b1acaf5c.jpg,vegetables,other,Bean_No_Disease,-9.8,0.38762
+test_837d88520305c686.jpg,vegetables,other,Gourd_Healthy,-7.951,0.84765
+test_f7a4da01f76db9a4.jpg,vegetables,other,Gourd_Healthy_Leaf,-8.341,0.33975
+test_1ea6cea4ea492d07.jpg,vegetables,other,Gourd_Healthy,-5.758,0.33923
+test_419d742a1169d5c4.jpg,vegetables,ok,Gourd_Healthy,0.778,0.86017
+test_a700c6dc0318b677.jpg,vegetables,other,Gourd_Healthy,-1.141,0.43251
+test_1f7502272eb5fa2a.jpg,vegetables,other,Gourd_Healthy,-4.631,0.42242
+test_211caaa2803edff4.jpg,vegetables,other,Bacterial_Pathogen,-6.014,0.40991
+test_ee0b70e034667537.jpg,vegetables,other,Gourd_Healthy,-0.899,0.66675
+test_41cb8824a62a8f79.jpg,vegetables,other,Gourd_Downy_Mildew,-7.543,0.31862
+test_d3c3debddb5611bf.jpg,vegetables,other,Gourd_Healthy,-7.369,0.64827
+test_3027c21533c17e4e.jpg,vegetables,other,Gourd_Blossom_Rot,-6.348,0.16288
+test_c5155981c839c526.jpg,vegetables,other,Gourd_Healthy,-10.752,0.28327
+test_78d301f0e6085d13.jpg,vegetables,other,Gourd_Healthy,-1.868,0.77316
+test_704996332c9479f0.jpg,vegetables,other,Gourd_Healthy_Leaf,-7.532,0.1743
+test_a6b1d8432bc669d8.jpg,vegetables,other,Gourd_Healthy_Leaf,-9.073,0.33962
+test_d4cffe410fb3bc66.jpg,vegetables,other,Gourd_Gray_Mold,-5.505,0.47618
+test_546a7dcb054556be.jpg,vegetables,other,Gourd_Healthy,-0.107,0.73275
+test_139ed1ad93089666.jpg,vegetables,other,Bacterial_Pathogen,-5.389,0.5459
+test_e1d05d3039ddee02.jpg,vegetables,other,Gourd_Healthy_Leaf,-3.355,0.15012
+test_cfc4f905cc5cb360.jpg,vegetables,other,Gourd_Gray_Mold,-9.688,0.36739
+test_9689218d02d444bf.jpg,vegetables,other,Gourd_Healthy,-7.797,0.36026
+test_c5d62094255273b5.jpg,vegetables,other,Bacterial_Pathogen,-8.508,0.17553
+test_8f140385dd991a23.jpg,vegetables,other,Gourd_Blossom_Rot,-5.925,0.37125
+test_f6c5f644d5b8cfc4.jpg,vegetables,ok,Gourd_Healthy,0.405,0.91569
+test_a730fc0d83dee037.jpg,vegetables,other,Gourd_Healthy_Leaf,-6.239,0.18922
+test_2f1a58272e1b0436.jpg,vegetables,ok,Gourd_Healthy,1.078,0.8333
+test_165c97291dff0f67.jpg,vegetables,other,Bean_No_Disease,-1.546,0.43317
+test_df784f29b14b4271.jpg,vegetables,other,Gourd_Healthy_Leaf,-9.247,0.19599
+test_0abf1c19845fa91f.jpg,vegetables,other,Gourd_Healthy,-5.111,0.28771
+test_e12f7f66a9d273c8.jpg,vegetables,other,Gourd_Healthy_Leaf,-9.576,0.41184
+test_b344e971cdb4fbe0.jpg,vegetables,other,Gourd_Healthy,-8.687,0.29528
+test_26caaa95b3cc1ef0.jpg,vegetables,other,Bacterial_Pathogen,-2.523,0.35209
+test_04f1b18f2647c093.jpg,vegetables,unknown,Gourd_Healthy,2.401,0.7337
+test_caafeb71354f4348.jpg,vegetables,other,Gourd_Healthy_Leaf,-3.282,0.23517
+test_95d0d9f02332d933.jpg,vegetables,ok,Gourd_Healthy,3.796,0.9201
+test_c87e636a68c40fbc.jpg,vegetables,other,Bean_No_Disease,-4.214,0.49825
+test_8bc59e977d195d05.jpg,vegetables,other,Gourd_Healthy,-3.591,0.68782
+test_171262219d941f83.jpg,vegetables,other,Gourd_Healthy,-7.412,0.17882
+test_1f22cd26caae1ab3.jpg,vegetables,other,Gourd_Healthy,-10.668,0.29142
+test_4004aa52b53c9b08.jpg,vegetables,other,Gourd_Gray_Mold,-9.551,0.40144
+test_a7e5acf100f23d0a.jpg,vegetables,other,Gourd_Healthy_Leaf,-3.896,0.25007
+test_e8ec02f099525121.jpg,vegetables,other,Gourd_Healthy,-0.514,0.77654
+test_27d707ed400d5e06.jpg,vegetables,other,Bacterial_Pathogen,-9.075,0.33013
+test_546bef454860c4b3.jpg,vegetables,other,Gourd_Healthy,-0.08,0.67337
+test_82f77768768ad189.jpg,vegetables,other,Gourd_Healthy,-10.33,0.55646
+test_154e6083804b4ffc.jpg,vegetables,other,Gourd_Healthy,-4.452,0.35244
+test_b96617249dd370d7.jpg,vegetables,other,Gourd_Healthy_Leaf,-5.369,0.32202
+test_1427a6fd38a9725c.jpg,vegetables,other,Gourd_Healthy_Leaf,-6.816,0.20466
+test_287909df1719f47e.jpg,vegetables,unknown,Gourd_Healthy,2.692,0.7461
+test_cba2d0e91b250574.jpg,vegetables,other,Bacterial_Pathogen,-1.842,0.39649
+test_447b1a9c78dd6e8b.jpg,vegetables,other,Gourd_Healthy,-5.006,0.35737
+test_6711c99331a74fce.jpg,vegetables,other,Gourd_Healthy,-5.657,0.53959
+test_f60ec915f5651be9.jpg,vegetables,other,Gourd_Healthy,-3.747,0.3352
+test_8cca225ec156096c.jpg,vegetables,other,Bean_No_Disease,-3.154,0.86938
+test_e6bd64a60bbef623.jpg,vegetables,other,Gourd_Healthy,-5.989,0.19024
+test_dd84adcd22dedaeb.jpg,vegetables,other,Gourd_Gray_Mold,-5.663,0.22147
+test_0e152601e73e7aa4.jpg,vegetables,other,Gourd_Healthy,-9.25,0.31165
+test_3699654bbf89fcf8.jpg,vegetables,other,Gourd_Healthy,-0.267,0.76818
+test_125034db0e093a34.jpg,vegetables,other,Gourd_Blossom_Rot,-4.705,0.31299
+test_18c5b372c067b579.jpg,vegetables,other,Gourd_Healthy_Leaf,-9.737,0.24613
+test_17c78b4cf69200a4.jpg,vegetables,other,Gourd_Downy_Mildew,-6.637,0.67103
+test_e96c879ef7c587f0.jpg,vegetables,other,Gourd_Healthy,-0.768,0.80163
+test_8a359a602b328a9e.jpg,vegetables,other,Bean_No_Disease,-0.157,0.91916
+test_a553673e64f737e9.jpg,vegetables,other,Gourd_Healthy,-10.792,0.35267
+test_6442deca42addd91.jpg,vegetables,other,Bacterial_Pathogen,-11.454,0.20548
+test_762df6c8f9daaabc.jpg,vegetables,other,Bacterial_Pathogen,-8.721,0.24811
+test_daa580de8253987c.jpg,vegetables,other,Gourd_Healthy,-2.03,0.30573
+test_e440c1269e062e6d.jpg,vegetables,other,Gourd_Healthy_Leaf,-10.669,0.57895
+test_5c2ccfe6fdcacce0.jpg,vegetables,other,Gourd_Healthy,-9.918,0.36843
+test_2f1c2110df3bfafe.jpg,vegetables,other,Bean_No_Disease,-4.199,0.19044
+test_35662ba188f7a487.jpg,vegetables,other,Gourd_Healthy,-3.877,0.68852
+test_3ff705ccc1dde7dc.jpg,vegetables,other,Gourd_Healthy,-0.694,0.35972
+test_6e96ed90b429c780.jpg,vegetables,other,Gourd_Healthy,-5.546,0.29468
+test_cd77ea350804259e.jpg,vegetables,other,Gourd_Healthy_Leaf,-3.862,0.30804
+test_21304caea98b7914.jpg,vegetables,other,Gourd_Healthy_Leaf,-8.042,0.20172
+test_903842563d036aaa.jpg,vegetables,other,Gourd_Healthy,-0.743,0.59485
+test_841bb0b15e6e719f.jpg,vegetables,other,Gourd_Healthy_Leaf,-8.596,0.43656
+test_ff4fd116f5f8ed1c.jpg,vegetables,other,Gourd_Healthy,-7.802,0.25213
+test_878512abf088aa0e.jpg,vegetables,other,Gourd_Healthy,-8.16,0.45469
+test_06567acccbe32d65.jpg,vegetables,other,Gourd_Gray_Mold,-5.424,0.19251
+test_bf7d9c4a2cc2ea13.jpg,vegetables,other,Bean_No_Disease,-5.88,0.42059
+test_5f721372d331a03d.jpg,vegetables,other,Gourd_Healthy,-7.436,0.48807
+test_03be3d072f7cb0b7.jpg,vegetables,other,Gourd_Healthy,-8.807,0.22806
+test_d29ef869c295e49b.jpg,vegetables,other,Gourd_Healthy_Leaf,-13.007,0.34275
+test_c861036dc15f8bca.jpg,vegetables,other,Gourd_Healthy,-4.238,0.47854
+test_fc10748de1960294.jpg,vegetables,other,Bean_Healthy,-5.189,0.21814
+test_6fbc7e278dac9e89.jpg,vegetables,ok,Gourd_Healthy,2.45,0.92551
+test_2f89a0c2c457c1e7.jpg,vegetables,other,Bean_Healthy,-10.551,0.37182
+test_2f79f33e5445bb65.jpg,vegetables,other,Gourd_Blossom_Rot,-9.583,0.16303
+test_a05e765c385b3a5b.jpg,vegetables,other,Bean_No_Disease,-0.048,0.89563
+test_ce8b83720050666f.jpg,vegetables,other,Gourd_Downy_Mildew,-6.433,0.86821
+test_ccaa909b4db692ba.jpg,vegetables,other,Gourd_Blossom_Rot,-8.413,0.46023
+test_2b57d11048bc0658.jpg,vegetables,other,Bean_Healthy,-0.742,0.84617
+test_2406df385f602b9b.jpg,vegetables,other,Gourd_Healthy,-6.34,0.32839
+test_b6866f33d583726b.jpg,vegetables,other,Gourd_Healthy_Leaf,-3.989,0.26633
+test_2a2ec5a3f171d9fc.jpg,vegetables,other,Gourd_Downy_Mildew,-3.468,0.32465
+test_d7ea4526fe05c3dc.jpg,vegetables,other,Gourd_Healthy,-8.116,0.22397
+test_c7b15ffccb57d919.jpg,vegetables,other,Gourd_Healthy,-6.362,0.85674
+test_6d7d563f66ce458f.jpg,vegetables,other,Bacterial_Pathogen,-11.249,0.21415
+test_e0f51d465d6562ff.jpg,vegetables,other,Gourd_Healthy,-2.924,0.5796
+test_634e4386608b6dd9.jpg,vegetables,other,Gourd_Healthy_Leaf,-10.633,0.19668
+test_29e52aabfdb5a830.jpg,vegetables,unknown,Bean_Healthy,6.302,0.40379
+test_466e378beff634ab.jpg,vegetables,unknown,Gourd_Healthy,3.69,0.78301
+test_7b478830a3fee8b1.jpg,vegetables,other,Gourd_Healthy,-7.012,0.27948
+test_6abe5140ab25e13d.jpg,vegetables,other,Bacterial_Pathogen,-3.28,0.49706
+test_2ce52610d5e6935f.jpg,vegetables,other,Gourd_Healthy,-9.949,0.18403
+test_09c73711349d53f1.jpg,vegetables,other,Gourd_Healthy,-0.313,0.9146
+test_0bc41e068e3b9fcd.jpg,vegetables,other,Gourd_Healthy_Leaf,-7.915,0.51073
+test_7484d5cde05af62d.jpg,vegetables,other,Gourd_Healthy,-7.55,0.35232
+test_dd3b0cbb2f167849.jpg,vegetables,other,Gourd_Healthy,-9.186,0.17698
+test_044ea27690e7bca0.jpg,vegetables,other,Gourd_Healthy,-3.941,0.40303
+test_80b5d6f5cd2303a7.jpg,vegetables,other,Gourd_Healthy,-2.785,0.32832
+test_c0778a630fb782fa.jpg,vegetables,other,Gourd_Healthy_Leaf,-7.264,0.28278
+test_0ff046c6a49fa066.jpg,vegetables,other,Gourd_Healthy,-4.249,0.17399
+test_293b13bbacf2cf43.jpg,vegetables,other,Bean_Healthy,-4.852,0.15942

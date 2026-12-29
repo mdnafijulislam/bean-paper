@@ -42,7 +42,7 @@ import torch
 from PIL import Image, ImageFilter
 from torchvision.transforms import v2 as T
 
-from .config import CLASSES
+from .config import CLASSES, CROP
 from .data import INTERP, eval_ops
 from .metrics import summary as metric_summary
 from .models import ZOO, build_model, data_config, set_backbone_trainable
@@ -266,8 +266,9 @@ def _rows(df: pd.DataFrame, probs: np.ndarray, part: str) -> pd.DataFrame:
 
 
 def run(work, out, model: str, seed: int, held_out: str, swap: float | None = None, final: bool = False,
-        lr_backbone: float = 1e-4, device: str = "cpu", **recipe) -> dict:
-    """One training run. ``held_out`` is the outside set that is not trained on (the locked set for final runs)."""
+        lr_backbone: float = 1e-4, device: str = "cpu", after=None, **recipe) -> dict:
+    """One training run. ``held_out`` is the outside set that is not trained on (the locked set for final runs).
+    ``after(net, folder)`` is called with the trained model before the run is marked as done (used by notebook 15)."""
     r = {**RECIPE, **recipe}
     r["swap"] = r["swap"] if swap is None else swap
     work, dev = Path(work), torch.device(device)
@@ -367,6 +368,8 @@ def run(work, out, model: str, seed: int, held_out: str, swap: float | None = No
             m["held_out_accuracy_groups"] = float(g_ok.groupby(g["group"]).mean().mean())
             m.update({f"held_out_recall_{c}": float(g_ok[g["label"] == c].mean()) for c in sorted(g["label"].unique())})
     (d / "metrics.json").write_text(json.dumps(m, indent=1))
+    if after is not None:
+        after(net, d)
     (d / "DONE").touch()
     print(f"done {name}: held-out {m['held_out_accuracy_groups']:.3f} ({m['minutes']:.1f} min)", flush=True)
     return m

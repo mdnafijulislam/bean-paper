@@ -16,6 +16,7 @@ Dataset: Mendeley Data, doi:10.17632/w63d7xnrj5.1 (10 class folders, 4,155 image
 | `notebooks/01_data_audit.ipynb` | Kaggle notebook that runs the audit (built by `tools/build_audit_notebook.py`) |
 | `notebooks/03_image_quality.ipynb` | Kaggle notebook (CPU, ~10 min): noise, blur and exposure of every image, per class and source (built by `tools/build_quality_notebook.py`; code in `src/beanpaper/quality.py`) |
 | `notebooks/14_app_model.ipynb` | Kaggle notebook (GPU T4 x2): a separate model for the web app, trained on our photos plus three outside sets; the fourth outside set stays locked for the final score (built by `tools/build_appmodel_notebook.py`; code in `src/beanpaper/appmodel.py`). The ten models of the paper do not change |
+| `notebooks/15_app_model_v2.ipynb` | Kaggle notebook (GPU T4 x2): trains the web app's model again for photos of other teams and compares it with the present one by a rule fixed in advance (built by `tools/build_appmodel2_notebook.py`; code in `src/beanpaper/appmodel2.py`). The ten models of the paper do not change |
 | `tools/` | Notebook builders |
 
 ## Step 1: data audit on Kaggle
