@@ -104,7 +104,7 @@ def nice_col(c):
 def table_html(df, max_chars=150):
     df = df.copy()
     cols = list(df.columns)
-    lead = [c for c in cols[:2] if df[c].dtype == object] or cols[:1]
+    lead = df.attrs.get("lead") or [c for c in cols[:2] if not pd.api.types.is_numeric_dtype(df[c])] or cols[:1]
     rest = [c for c in cols if c not in lead]
     width = lambda cs: sum(min(28, max(len(nice_col(c)), df[c].map(nice_val).str.len().max() if len(df) else 0)) + 2 for c in cs)  # noqa: E731
     blocks, cur = [], []
