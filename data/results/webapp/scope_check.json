@@ -1,0 +1,106 @@
+{
+ "animals, test": {
+  "photos": 120,
+  "taken_for_bean_or_gourd": 0
+ },
+ "animals, train": {
+  "photos": 90,
+  "taken_for_bean_or_gourd": 0
+ },
+ "art, test": {
+  "photos": 120,
+  "taken_for_bean_or_gourd": 1
+ },
+ "art, train": {
+  "photos": 90,
+  "taken_for_bean_or_gourd": 0
+ },
+ "cassava, test": {
+  "photos": 150,
+  "taken_for_bean_or_gourd": 1
+ },
+ "cassava, train": {
+  "photos": 150,
+  "taken_for_bean_or_gourd": 1
+ },
+ "everyday, test": {
+  "photos": 200,
+  "taken_for_bean_or_gourd": 1
+ },
+ "everyday, train": {
+  "photos": 600,
+  "taken_for_bean_or_gourd": 0
+ },
+ "greenery, test": {
+  "photos": 120,
+  "taken_for_bean_or_gourd": 1
+ },
+ "greenery, train": {
+  "photos": 90,
+  "taken_for_bean_or_gourd": 0
+ },
+ "landscape, test": {
+  "photos": 120,
+  "taken_for_bean_or_gourd": 0
+ },
+ "landscape, train": {
+  "photos": 90,
+  "taken_for_bean_or_gourd": 0
+ },
+ "leaves, test": {
+  "photos": 238,
+  "taken_for_bean_or_gourd": 22
+ },
+ "leaves, train": {
+  "photos": 238,
+  "taken_for_bean_or_gourd": 1
+ },
+ "nature, test": {
+  "photos": 600,
+  "taken_for_bean_or_gourd": 3
+ },
+ "nature, train": {
+  "photos": 667,
+  "taken_for_bean_or_gourd": 0
+ },
+ "outside, test": {
+  "photos": 48,
+  "taken_for_bean_or_gourd": 45
+ },
+ "own, test": {
+  "photos": 590,
+  "taken_for_bean_or_gourd": 589
+ },
+ "own, train": {
+  "photos": 1095,
+  "taken_for_bean_or_gourd": 1095
+ },
+ "own, val": {
+  "photos": 616,
+  "taken_for_bean_or_gourd": 613
+ },
+ "people, test": {
+  "photos": 120,
+  "taken_for_bean_or_gourd": 0
+ },
+ "people, train": {
+  "photos": 90,
+  "taken_for_bean_or_gourd": 0
+ },
+ "text, test": {
+  "photos": 120,
+  "taken_for_bean_or_gourd": 0
+ },
+ "text, train": {
+  "photos": 90,
+  "taken_for_bean_or_gourd": 0
+ },
+ "vegetables, test": {
+  "photos": 120,
+  "taken_for_bean_or_gourd": 9
+ },
+ "vegetables, train": {
+  "photos": 48,
+  "taken_for_bean_or_gourd": 1
+ }
+}

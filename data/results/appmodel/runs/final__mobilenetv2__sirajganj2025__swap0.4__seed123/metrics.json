@@ -1,0 +1,18 @@
+{
+ "run": "final__mobilenetv2__sirajganj2025__swap0.4__seed123",
+ "model": "mobilenetv2",
+ "seed": 123,
+ "held_out": "sirajganj2025",
+ "final": true,
+ "swap": 0.4,
+ "best_epoch": 11,
+ "val_score": 0.9756285293864859,
+ "minutes": 8.160600904623667,
+ "held_out_accuracy": 0.8716666666666667,
+ "held_out_accuracy_groups": 0.8777939747327502,
+ "held_out_recall_Bean_Healthy": 0.9366666666666666,
+ "held_out_recall_Bean_Yellow_Mosaic": 0.8066666666666666,
+ "swapped_accuracy": 0.9736842105263158,
+ "test_accuracy": 0.9932203389830508,
+ "val_accuracy": 0.962172647914646
+}

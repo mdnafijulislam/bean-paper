@@ -1,36 +1,36 @@
 {
  "runs": 100,
  "photo": "3000 x 4000 JPEG",
- "startMs": 565.5,
- "downloadOrCacheMs": 38.79999999998836,
+ "startMs": 781.5999999996275,
+ "downloadOrCacheMs": 64.6000000005588,
  "total": {
-  "median": 470.6000000000058,
-  "p95": 679.5949999999663
+  "median": 872.1999999997206,
+  "p95": 1258.2
  },
  "decode": {
-  "median": 127,
-  "p95": 142.16999999997788
+  "median": 156.89999999990687,
+  "p95": 175.78999999929218
  },
  "prepare": {
-  "median": 297.95000000001164,
-  "p95": 479.13000000003376
+  "median": 235.99999999953434,
+  "p95": 407.27500000018625
  },
  "model": {
-  "median": 38.20000000001164,
-  "p95": 64.32499999998836
+  "median": 458.45000000018626,
+  "p95": 699.0749999998137
  },
  "cores": 4,
  "memoryGB": 16,
  "browser": "Chromium 159.0.8154.112",
- "date": "2026-12-26",
+ "date": "2026-12-28",
  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
- "model_ms_without_map": 33.199999999953434,
- "model_ms_with_map": 35.60000000000582,
- "model_start_ms_first_visit": 402.30000000001746,
- "ready_ms_later_visit": 753.6000000000058,
- "renderer_peak_memory_MB": 553.328125,
- "model_file_MB": 9.578781,
+ "model_ms_without_map": 447.14999999990687,
+ "model_ms_with_map": 451.74999999953434,
+ "model_start_ms_first_visit": 727.1000000005588,
+ "ready_ms_later_visit": 996.5,
+ "renderer_peak_memory_MB": 732.61328125,
+ "model_file_MB": 29.626468,
  "runtime_file_MB": 14.848852,
- "all_files_MB": 25.303142,
- "all_files_gzip_MB": 14.173572
+ "all_files_MB": 45.387447,
+ "all_files_gzip_MB": 34.233071
 }

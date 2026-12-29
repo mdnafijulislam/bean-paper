@@ -1,0 +1,17 @@
+{
+ "run": "loso__mobilenetv2__ewu2024__swap0.4__seed42",
+ "model": "mobilenetv2",
+ "seed": 42,
+ "held_out": "ewu2024",
+ "final": false,
+ "swap": 0.4,
+ "best_epoch": 9,
+ "val_score": 0.9823554662959707,
+ "minutes": 11.927360773086548,
+ "held_out_accuracy": 0.7111913357400722,
+ "held_out_accuracy_groups": 0.7294487850961757,
+ "held_out_recall_Bean_Healthy": 0.8233151183970856,
+ "held_out_recall_Bean_Yellow_Mosaic": 0.6010733452593918,
+ "swapped_accuracy": 0.9619834710743802,
+ "val_accuracy": 0.9861431870669746
+}

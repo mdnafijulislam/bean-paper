@@ -1,0 +1,17 @@
+{
+ "run": "loso__mobilenetv2__bg8__swap0.4__seed123",
+ "model": "mobilenetv2",
+ "seed": 123,
+ "held_out": "bg8",
+ "final": false,
+ "swap": 0.4,
+ "best_epoch": 4,
+ "val_score": 0.9706821913494557,
+ "minutes": 8.203972784678141,
+ "held_out_accuracy": 0.6118546845124283,
+ "held_out_accuracy_groups": 0.611003861003861,
+ "held_out_recall_Gourd_Downy_Mildew": 0.5503597122302158,
+ "held_out_recall_Gourd_Healthy_Leaf": 0.6816326530612244,
+ "swapped_accuracy": 0.9735537190082645,
+ "val_accuracy": 0.9568874868559412
+}

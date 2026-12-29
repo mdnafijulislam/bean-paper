@@ -1,20 +1,61 @@
 {
- "limits": {
-  "Bacterial_Pathogen": 0.818,
-  "Bean_Halo_Blight": 0.887,
-  "Bean_Healthy": 0.611,
-  "Bean_No_Disease": 0.783,
-  "Bean_Yellow_Mosaic": 0.761,
-  "Gourd_Blossom_Rot": 0.86,
-  "Gourd_Downy_Mildew": 0.783,
-  "Gourd_Gray_Mold": 0.882,
-  "Gourd_Healthy": 0.615,
-  "Gourd_Healthy_Leaf": 0.836
+ "animals": {
+  "photos": 120,
+  "other": 120
  },
- "photos": 200,
- "warned": 197,
- "everyday photo (COCO val2017)": {
+ "art": {
+  "photos": 120,
+  "other": 119,
+  "unknown": 1
+ },
+ "bean or gourd, other teams": {
+  "photos": 48,
+  "ok": 44,
+  "other": 3,
+  "unknown": 1
+ },
+ "cassava leaves in the field": {
+  "photos": 150,
+  "other": 149,
+  "ok": 1
+ },
+ "everyday photos (COCO val2017)": {
   "photos": 200,
-  "warned": 197
+  "other": 199,
+  "unknown": 1
+ },
+ "greenery": {
+  "photos": 120,
+  "other": 119,
+  "unknown": 1
+ },
+ "landscape": {
+  "photos": 120,
+  "other": 120
+ },
+ "people": {
+  "photos": 120,
+  "other": 120
+ },
+ "single leaf of another plant on white (Flavia)": {
+  "photos": 238,
+  "other": 216,
+  "ok": 19,
+  "unknown": 3
+ },
+ "text": {
+  "photos": 120,
+  "other": 120
+ },
+ "vegetables": {
+  "photos": 120,
+  "other": 111,
+  "unknown": 9
+ },
+ "wild plants (iNaturalist 2021)": {
+  "photos": 600,
+  "other": 597,
+  "unknown": 2,
+  "ok": 1
  }
 }
