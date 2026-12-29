@@ -79,11 +79,11 @@ def cite(text: str) -> str:
     return text
 
 
-TABLE_PT = (12, 11)                                                  # tables use 12 pt where they fit, otherwise 11 pt, never less (user, 30 Dec)
+PT = 11                                                              # size of all text: running text, tables, legends, references (user, 30 Dec)
 _SERIF = {b: ImageFont.truetype(f"LiberationSerif-{b}.ttf", 110) for b in ("Regular", "Bold")}   # same widths as Times New Roman
 
 
-def text_cm(s: str, bold: bool = False, pt: float = 12) -> float:
+def text_cm(s: str, bold: bool = False, pt: float = PT) -> float:
     """Printed width of a text in cm (the font is loaded at 110 px, so 1 px = pt / 110 points)."""
     s = re.sub(r"\[@\w+\]", "[100]", str(s)).replace("*", "")
     return _SERIF["Bold" if bold else "Regular"].getlength(s) * pt / 110 * 2.54 / 72
@@ -91,7 +91,6 @@ def text_cm(s: str, bold: bool = False, pt: float = 12) -> float:
 
 STYLE = {"head": "0B5C8A", "grid": "9DBBD0", "band": "EDF4F9", "ours": "FFF1CC", "bean": "E8F3FA", "gourd": "FBEFE3"}   # hex colours
 PLAIN = "--plain-tables" in sys.argv
-SIZES: list[int] = []                                                # size of each table in the order of the paper, for layout()
 
 
 def words(s: str) -> list[str]:
@@ -134,12 +133,7 @@ def fit(df: pd.DataFrame, total: float, pad: float, pt: float) -> list[float]:
 def pipe(df: pd.DataFrame, align: str) -> str:
     nb = lambda v: str(v) if re.search("[A-Za-z]", str(v)) else str(v).replace(" ", "\u00a0")  # noqa: E731
     df = df.map(nb)
-    for pt in TABLE_PT:
-        try:
-            widths = [round(100 * w) for w in fit(df, TEXT_W, 2 * CELL_PAD, pt)]; break
-        except ValueError as e:
-            print("wrote at", TABLE_PT[1], "pt:", e)
-    SIZES.append(pt)
+    widths = [round(100 * w) for w in fit(df, TEXT_W, 2 * CELL_PAD, PT)]
     esc = lambda v: str(v).replace("|", "\\|").replace("<", "\\<").replace(">", "\\>").replace("~", "\\~")  # noqa: E731
     rule = {"l": lambda w: ":" + "-" * w, "c": lambda w: ":" + "-" * w + ":"}
     rows = ["| " + " | ".join(esc(c) for c in df.columns) + " |",
@@ -298,7 +292,7 @@ def row_colour(i: int, texts: list[str]) -> str | None:
 def _page_number(section):
     p = section.footer.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for typ, txt in (("begin", None), (None, "PAGE"), ("end", None)):
-        r = p.add_run(); r.font.size = Pt(12)
+        r = p.add_run(); r.font.size = Pt(PT)
         if typ:
             e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), typ)
         else:
@@ -318,14 +312,14 @@ def layout(path: Path):
         sh.width, sh.height = int(sh.width * k), int(sh.height * k)
     st = {x.name: x for x in d.styles}                               # pandoc's 'Heading 1' is not found by python-docx's alias
     for n in ("Normal", "Body Text", "First Paragraph", "Compact"):
-        _font(st[n], 12); _para(st[n], after=6, line=1.2, align=JUSTIFY if n != "Compact" else None)
+        _font(st[n], PT); _para(st[n], after=6, line=1.2, align=JUSTIFY if n != "Compact" else None)
     _font(st["Heading 1"], 17, bold=True); _para(st["Heading 1"], after=8, line=1.05, align=WD_ALIGN_PARAGRAPH.LEFT)
     _font(st["Heading 2"], 14, bold=True); _para(st["Heading 2"], before=12, after=4, keep=True)
     _font(st["Heading 3"], 12, bold=True); _para(st["Heading 3"], before=8, after=3, keep=True)
-    _font(st["Figure"], 12); _para(st["Figure"], before=6, after=3, line=1.0, keep=True, align=WD_ALIGN_PARAGRAPH.CENTER)
-    _font(st["Legend"], 12); _para(st["Legend"], after=12, line=1.05, align=JUSTIFY)
-    _font(st["TableTitle"], 12); _para(st["TableTitle"], before=8, after=3, line=1.05, keep=True, align=JUSTIFY)
-    _font(st["Bibliography"], 12); _para(st["Bibliography"], after=2, line=1.05, align=JUSTIFY)
+    _font(st["Figure"], PT); _para(st["Figure"], before=6, after=3, line=1.0, keep=True, align=WD_ALIGN_PARAGRAPH.CENTER)
+    _font(st["Legend"], PT); _para(st["Legend"], after=12, line=1.05, align=JUSTIFY)
+    _font(st["TableTitle"], PT); _para(st["TableTitle"], before=8, after=3, line=1.05, keep=True, align=JUSTIFY)
+    _font(st["Bibliography"], PT); _para(st["Bibliography"], after=2, line=1.05, align=JUSTIFY)
     st["Placeholder"].font.color.rgb = RED
     st["Hyperlink"].font.color.rgb = RGBColor(0, 0, 0)
     left = [p for p in d.paragraphs if p.style.name in ("Body Text", "First Paragraph")][:3]
@@ -372,7 +366,7 @@ def layout(path: Path):
                     f.line_spacing_rule = WD_LINE_SPACING.SINGLE
                     f.keep_with_next = i < n - 1 and k not in (1, 2, 3, 10)                      # these may run over a page break
                     for r in p.runs:
-                        r.font.size = Pt(SIZES[k - 1])
+                        r.font.size = Pt(PT)
                         if i == 0 or (not PLAIN and fill == STYLE["ours"]):
                             r.font.bold = True
                         if i == 0 and not PLAIN:
@@ -445,7 +439,7 @@ def si_table(tid: str) -> pd.DataFrame:
 
 
 def si_html(d: pd.DataFrame, total: float = 17.8, pad: float = 0.2) -> str:
-    """HTML table at TABLE_PT. Columns that do not fit side by side go into stacked parts that repeat the key columns."""
+    """HTML table. Columns that do not fit side by side go into stacked parts that repeat the key columns."""
     import make_supplement as S
     lead = d.attrs["lead"]
     v = pd.DataFrame({S.nice_col(c): d[c].map(S.nice_val) for c in d.columns})
@@ -462,23 +456,18 @@ def si_html(d: pd.DataFrame, total: float = 17.8, pad: float = 0.2) -> str:
             out[-1].append(c)
         return out
 
-    options = []
-    for pt in TABLE_PT:
-        need.update({c: max([text_cm(w, True, pt) for w in words(c)] + [text_cm(w, pt=pt) for s in v[c] for w in words(s)]) + pad + 0.05
-                     for c in v})
-        parts, limit = split(total), total
-        while limit > 4 and len(split(limit - 0.2)) == len(parts):   # same number of parts, but of similar width
-            limit -= 0.2
-            parts = split(limit)
-        options.append((len(parts), -pt, parts))
-    n, pt, parts = min(options, key=lambda o: o[:2])                 # fewest parts, then the larger text
-    pt, out = -pt, ""
+    need.update({c: max([text_cm(w, True) for w in words(c)] + [text_cm(w) for s in v[c] for w in words(s)]) + pad + 0.05 for c in v})
+    parts, limit = split(total), total
+    while limit > 4 and len(split(limit - 0.2)) == len(parts):       # same number of parts, but of similar width
+        limit -= 0.2
+        parts = split(limit)
+    n, out = len(parts), ""
     for k, p in enumerate(parts, 1):
-        b = v[lead + p]; w = fit(b, total, pad, pt)
+        b = v[lead + p]; w = fit(b, total, pad, PT)
         if n > 1:
             out += f"<p class=blk>part {k} of {n}</p>"
         cols = "".join(f"<col style='width:{100 * x / sum(w):.2f}%'>" for x in w)
-        out += (f"<table style='font-size:{pt}pt'><colgroup>{cols}</colgroup><thead><tr>"
+        out += (f"<table style='font-size:{PT}pt'><colgroup>{cols}</colgroup><thead><tr>"
                 + "".join(f"<th class='{'c' * number[c]}'>{html.escape(c)}</th>" for c in b) + "</tr></thead><tbody>"
                 + "".join(("<tr class=all>" if r[0] == "all" else "<tr>") + "".join(f"<td class='{'c' * number[c]}{' o' * (len(words(s)) == 1)}'>{html.escape(s)}</td>" for c, s in zip(b, r)) + "</tr>"
                           for r in b.itertuples(index=False, name=None))
@@ -497,13 +486,13 @@ def supplement(out: Path):
     title = (P / "manuscript.md").read_text().splitlines()[0].lstrip("# ")
     by, aff = [s for s in (P / "manuscript.md").read_text().split("## Abstract")[0].splitlines()[1:] if s.strip() and "[[" not in s][:2]
     esc = lambda s: re.sub(r"\(([a-f])\)", r"(<b>\1</b>)", s.replace("&", "&amp;").replace("<", "&lt;"))  # noqa: E731
-    css = """@page{size:A4;margin:16mm 16mm 18mm}body{font-family:'Times New Roman','Liberation Serif',serif;font-size:12pt;color:#000;text-align:justify}h1,h2,.au{text-align:left}
+    css = """@page{size:A4;margin:16mm 16mm 18mm}body{font-family:'Times New Roman','Liberation Serif',serif;font-size:11pt;color:#000;text-align:justify}h1,h2,.au{text-align:left}
 h1{font-size:16pt;margin:0 0 8pt}h2{font-size:13pt;margin:0 0 8pt}.pb{page-break-before:always}
 .fig{display:inline-block;width:100%;page-break-inside:avoid;break-inside:avoid;margin:0 0 18pt}.fig img{max-width:176mm;max-height:215mm;display:block;margin:auto}
-.leg{font-size:12pt;line-height:1.3;margin:4pt 0;page-break-after:avoid;page-break-inside:avoid}.c{text-align:center}.o{white-space:nowrap}.keep{page-break-inside:avoid}.tab{margin:0 0 18pt}thead{display:table-header-group}tr{page-break-inside:avoid}
+.leg{font-size:11pt;line-height:1.3;margin:4pt 0;page-break-after:avoid;page-break-inside:avoid}.c{text-align:center}.o{white-space:nowrap}.keep{page-break-inside:avoid}.tab{margin:0 0 18pt}thead{display:table-header-group}tr{page-break-inside:avoid}
 table{border-collapse:collapse;table-layout:fixed;width:100%;margin-bottom:4pt;text-align:left}
 th{border-top:1.1pt solid #000;border-bottom:0.6pt solid #000;padding:2pt 1mm;text-align:left;vertical-align:bottom}td{padding:1.2pt 1mm;vertical-align:top}
-tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:12pt}.blk{font-size:12pt;margin:4pt 0 1pt;page-break-after:avoid}.ph{color:#b02a1e}"""
+tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:11pt}.blk{font-size:11pt;margin:4pt 0 1pt;page-break-after:avoid}.ph{color:#b02a1e}"""
     if not PLAIN:
         css += """th,td,tbody tr:last-child td{border:0.6pt solid #%(grid)s}th{background:#%(head)s;color:#fff}
 tbody tr:nth-child(even) td{background:#%(band)s}tbody tr.all td{background:#%(ours)s;font-weight:bold}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}""" % STYLE

@@ -36,7 +36,7 @@ LIT = [
      "90–91%", "70/15/15 within one dataset", "no", "full text"),
     ("Gomez et al. 2024", "Common bean, leaf and pod", "own field images", "YOLOv7, YOLOv8, YOLO-NAS",
      "97.9% mAP (leaf), > 95% (pod)", "70/20/10", "no", "full text"),
-    ("Karthik et al. 2025", "Common bean, leaf", "iBean (public)", "PVT + GCADSN", "97.66%", "iBean split", "no", "abstract"),
+    ("Karthik et al. 2025", "Common bean, leaf", "iBean (public), 1,296", "PVT v2 + custom CNN (GCADSN)", "97.66%", "80/10/10, training and validation parts augmented after the split", "no", "full text"),
     ("Ince et al. 2025", "Common bean, leaf", "iBean (public), 1,295", "ViT-B/16 after a cosine-transform filter", "99.56% (cross-validation)",
      "5-fold, grouping not reported", "no", "full text"),
     ("Tamim et al. 2025", "Bean, tomato and chili, leaf", "public sets", "modified MobileNet", "about 98% (bean)",
@@ -68,7 +68,7 @@ LIT = [
     ("Artika and Al Maki 2025", "Bitter gourd, leaf", "own, 2,490", "ResNet50, ResNet101", "98%", "80/20, no validation set reported", "no",
      "full text"),
     ("Joshi et al. 2025", "Bitter gourd, leaf (disease and nutrient deficiency)", "public (OLID I subset), 785 (2,430 after augmentation)", "YOLOv8",
-     "F1 about 91%", "within one dataset", "no", "abstract"),
+     "mAP50 92.9% (precision 89.6%, recall 86.6%)", "60/25/15, only the training part augmented", "no", "full text"),
     ("Raufer et al. 2025", "Cucumber, leaf and fruit", "public, 1,280", "VGG19", "95.31% (balanced accuracy 97.66%)", "random 70/10/20", "no",
      "full text"),
     ("Bhuria et al. 2026", "Pumpkin, leaf", "2,000, public + field", "DenseNet121 + EfficientNet-B3", "96%", "stratified 80/10/10", "no",
@@ -89,8 +89,8 @@ TRANSFER = [
      "68% (trained on 200 images per class)", "ViT with a mixture of experts; a plain ViT reached 48%", "full text"),
     ("Mahapatra et al. 2026", "Corn", "PlantVillage → other sets; CD&S without background → other sets", "–", "47.16%; 82.93% (averages)",
      "same network, very different accuracy by training set", "full text"),
-    ("Nguyen et al. 2026", "several", "PlantVillage → PlantDoc", "> 99%", "51.1% (frozen DINOv2); 23.4 points less (EfficientNet-B0)",
-     "frozen foundation features transferred best; fine-tuning them hurt", "abstract"),
+    ("Nguyen et al. 2026", "several", "PlantVillage → PlantDoc", "98.7% (DINOv2, frozen); 99.8% (DINOv2, fine-tuned)", "50.6%; 29.4%",
+     "best frozen setting 51.1%, EfficientNet-B0 27.7%; frozen features kept the right crop more often, not the right disease", "full text"),
     ("Xiang et al. 2026", "several", "PlantVillage → PlantDoc", "99.73%", "32.05% (ResNet-50)",
      "mean confidence stayed at 79.8%; best frozen network (DINOv2-S) 43.2%", "full text"),
     ("Shrivastava et al. 2026", "several", "New Plant Diseases ↔ PlantDoc", "97.8%; 93.6%", "90.1%; 92.4%",
@@ -158,12 +158,12 @@ def gap_table() -> pd.DataFrame:
          f"91 of 590 test images had a photo of the same object in train/val; accuracy without them {lf.leak_free.min():.2f}–{lf.leak_free.max():.2f}% "
          f"(strict {lf.dino_strict.min():.2f}–{lf.dino_strict.max():.2f}%)"),
         ("G3 External validation", "No hyacinth bean or bottle gourd model is tested on another group's images "
-         "without retraining", "Accuracy falls to 31–92% on other images (Table 2)",
+         "without retraining", "Accuracy falls to 28–92% on other images (Table 2)",
          "4 public sets of other groups, label-matched, no retraining; few-shot adaptation",
          f"bottle gourd: Hasan {rng(e.xs('hasan2024'))}, BG-8 {rng(e.xs('bg8'))}; hyacinth bean: EWU "
          f"{rng(b.xs('ewu2024'))}, Sirajganj {rng(b.xs('sirajganj2025'))}; 20 BG-8 photos per class raise BG-8 to 93–96%"),
         ("G4 Foundation-model baseline", "No study in Table 1 compares a self-supervised foundation model (e.g. DINOv2)",
-         "A frozen DINOv2 probe transferred better than a fine-tuned EfficientNet-B0 (Nguyen et al. 2026) and a frozen ResNet-50 "
+         "A frozen DINOv2 probe transferred better than a fully trained EfficientNet-B0 (51% vs 28%, Nguyen et al. 2026) and a frozen ResNet-50 "
          "(43% vs 28%, Xiang et al. 2026)",
          "DINOv2 ViT-S/14 linear probe under the same protocol",
          f"test {m.set_index('model').loc['dinov2_small', 'test_accuracy_mean'] * 100:.2f}%; external: Hasan "
