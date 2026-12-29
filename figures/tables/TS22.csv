@@ -1,0 +1,8 @@
+Model,Trained on,BG-8,EWU,Hasan,Mean
+MobileNetV3-L,our photographs only,48.0,73.9,41.4,54.4
+MobileNetV2,our photographs only,56.8,80.4,37.9,58.4
+ConvNeXt-T,our photographs only,53.3,83.1,38.2,58.2
+MobileNetV3-L,"ours + two sources, no background exchange",58.1,56.2,20.1,44.8
+MobileNetV3-L,ours + two sources,67.9,66.7,31.6,55.4
+MobileNetV2,ours + two sources,65.3,75.6,44.2,61.7
+ConvNeXt-T,ours + two sources,71.7,75.5,90.3,79.2

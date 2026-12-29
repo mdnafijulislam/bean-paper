@@ -40,7 +40,7 @@ FIG_NEW = {old: f"S{k}" for k, old in enumerate([i for i, *_ in FIGS if i not in
 TAB_NEW = {old: f"S{k}" for k, old in enumerate([i for i, _ in TABLES if i not in TAB_TO_MAIN], start=1)}
 FIGS = [(FIG_NEW[i], *rest) for i, *rest in FIGS if i not in FIG_TO_MAIN]
 TABLES = [(TAB_NEW[i], t) for i, t in TABLES if i not in TAB_TO_MAIN]
-TABLES += [(f"S{len(TABLES) + k}", f"TS{17 + k}") for k in (1, 2, 3, 4)]      # added with the manuscript, tools/extra_checks.py
+TABLES += [(f"S{len(TABLES) + k}", f"TS{17 + k}") for k in range(1, 10)]      # added with the manuscript: tools/extra_checks.py, tools/app_supp_tables.py
 
 
 def renum(text: str) -> str:
