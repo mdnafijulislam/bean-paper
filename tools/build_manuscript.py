@@ -43,7 +43,7 @@ PHOTO = Path(os.environ.get("FIG_PHOTO_DIR", "/mnt/project-files/figures/drawio"
 PHOTO_FIGS = {1: "Fig1_workflow.png", 2: "Fig2_dataset_split.png", 3: "Fig3_preprocessing_augmentation.png",
               14: "Fig14_webapp.png"}
 SI_IMG = Path(os.environ.get("SI_IMAGE_DIR", "/mnt/project-files/figures/supplement_images"))   # photo panels, not versioned
-FIG_WIDTH_CM = {8: 16.0}
+FIG_WIDTH_CM = {3: 16.2, 4: 16.2, 8: 17.0}                                 # 3 and 4: the legend stays on the same page
 TEXT_W, MAX_H = 17.0, 20.5
 RED = RGBColor(0xB0, 0x2A, 0x1E)
 
@@ -85,7 +85,7 @@ def tables() -> dict[int, str]:
     lit = lit_tables.lit_table().map(cite)
     gap, transfer = lit_tables.gap_table().map(cite), lit_tables.transfer_table().map(cite)
     t3 = t3.fillna("").rename(columns={t3.columns[-1]: "Objects"})
-    t3["Class"] = t3["Class"].str.replace("_", " ").str.replace("Bean Bacterial", "Bean bacterial")
+    t3["Class"] = t3["Class"].str.replace("_", " ")
     t3["Source"] = t3["Source"].str.replace("Mojumdar et al. (PNG)", "public").str.replace("Authors (phone JPG)", "own")
     t4 = t2[["Model", "Accuracy", "Macro-F1", "MCC", "ECE (%)", "Leak-free", "Strict", "5-fold CV"]].rename(
         columns={"ECE (%)": "ECE", "5-fold CV": "CV"})
@@ -214,8 +214,8 @@ def layout(path: Path):
     s.page_width, s.page_height = Cm(21), Cm(29.7)
     s.left_margin = s.right_margin = Cm(2); s.top_margin = s.bottom_margin = Cm(2)
     _page_number(s)
-    for sh in d.inline_shapes:                                       # pandoc limits images to the text width of its own template
-        k = min(Cm(TEXT_W) / sh.width, Cm(MAX_H) / sh.height) if sh.width > Cm(14) else 1
+    for n, sh in enumerate(d.inline_shapes, 1):                      # pandoc limits images to the text width of its own template
+        k = min(Cm(FIG_WIDTH_CM.get(n, TEXT_W)) / sh.width, Cm(MAX_H) / sh.height) if sh.width > Cm(14) else 1
         sh.width, sh.height = int(sh.width * k), int(sh.height * k)
     st = {x.name: x for x in d.styles}                               # pandoc's 'Heading 1' is not found by python-docx's alias
     for n in ("Normal", "Body Text", "First Paragraph", "Compact"):
@@ -273,7 +273,24 @@ def layout(path: Path):
 COLS = {"source_guess": "Source", "target": "Predicted", "name": "Information used", "balanced_accuracy": "Balanced accuracy",
         "chance_balanced": "Chance", "gap_s": "Gap (s)", "acc": "Accuracy", "expected": "Stated by the source", "found": "Used",
         "class": "Class", "training": "Training images", "fg_white": "Plant on white", "fg_grey": "Plant on grey",
-        "bg_only": "Background only", "border_only": "Border only", "original": "Original"}
+        "bg_only": "Background only", "border_only": "Border only", "original": "Original",
+        "noise_sigma": "Noise σ", "blur_lapvar": "Laplacian variance", "brightness": "Brightness", "contrast": "Contrast",
+        "clip_low": "Black pixels (share)", "clip_high": "White pixels (share)", "fg_frac": "Plant area",
+        "test_images": "Test images", "test_groups": "Test groups", "runs": "Runs", "accuracy_all_runs": "Accuracy per image (%)",
+        "accuracy_group_weighted": "Group-weighted accuracy (%)", "ci95_low": "95% CI, low", "ci95_high": "95% CI, high",
+        "a": "Model A", "b": "Model B", "metric": "Metric", "diff": "Difference", "ci_low": "95% CI, low", "ci_high": "95% CI, high",
+        "stage1_macro_f1_mean": "Macro-F1 after stage 1", "stage1_macro_f1_sd": "SD (stage 1)", "gain": "Gain",
+        "final_macro_f1_mean": "Macro-F1 after stage 2", "final_macro_f1_sd": "SD (stage 2)",
+        "epoch1_val_acc_mean": "Validation accuracy after epoch 1", "n_full": "Images, full", "full": "Accuracy, full",
+        "n_lf": "Images, leak-free", "leak_free": "Accuracy, leak-free", "n_strict": "Images, strict", "strict": "Accuracy, strict",
+        "phone": "Phone", "source": "Source", "date": "Date", "images": "Images", "dropped": "Images left out", "groups": "Groups", "accuracy": "Accuracy",
+        "condition": "Condition", "precision": "Precision", "recall": "Recall", "f1": "F1", "same-object groups": "Same-object groups",
+        "test images with a repeat in train/val": "Test images with a repeat in training or validation",
+        "Blur σ 8": "Blur radius 8", "Noise σ 40": "Noise σ = 40", "JPEG q10": "JPEG quality 10", "variant": "Images"}
+COLS |= {f"fold{k}": f"Fold {k + 1}" for k in range(5)}
+COLS |= {f"{a}_{v}": f"{b} {v}" for a, b in (("noise", "Noise σ"), ("blur", "Blur radius"), ("bright_down", "Brightness ×"),
+         ("bright_up", "Brightness ×"), ("contrast", "Contrast ×"), ("jpeg", "JPEG quality"))
+         for v in "5 10 20 40 1 2 4 8 50 0.8 0.6 0.4 1.2 1.4 1.6".split()}
 VALUES = {"metadata_only (size, bytes, format, EXIF)": "file metadata", "border_only (background colour)": "border colour",
           "source_guess": "source", "label": "class", "standardized": "standardised", "finetune": "fine-tuning",
           "macro_f1": "macro-F1", "linear_probe": "linear probe", "scratch": "from scratch"}
@@ -291,7 +308,14 @@ def si_table(tid: str) -> pd.DataFrame:
         cam = {"gradcam": "Grad-CAM", "layercam": "LayerCAM", "scorecam": "Score-CAM", "random": "random map"}
         d.columns = [f"{cam[c.split()[0]]}, ratio" if c.endswith("ratio median") else f"{cam[c.split()[1]]}, deletion"
                      if c.startswith("deletion") else c for c in d.columns]
-    d = d.replace(VALUES).rename(columns=COLS)
+    d = d.replace(VALUES)
+    lead = [c for c in d.columns[:2] if not pd.api.types.is_numeric_dtype(d[c])] or list(d.columns[:1])
+    for c in d.columns[len(lead):]:                                  # the same number of decimals within a column
+        if pd.api.types.is_numeric_dtype(d[c]):
+            v = d[c].dropna(); n = next(k for k in range(4) if k == 3 or (v - v.round(k)).abs().max() < 1e-9)
+            d[c] = [f"{x:.{n}f}" if pd.notna(x) else "–" for x in d[c]]
+    d = d.rename(columns=COLS)
+    d.attrs["lead"] = [COLS.get(c, c) for c in lead]
     return d
 
 
@@ -302,6 +326,7 @@ def supplement(out: Path):
     import make_supplement as S
     leg = dict(line.split(": ", 1) for line in (P / "supplement_legends.md").read_text().splitlines() if line.strip())
     title = (P / "manuscript.md").read_text().splitlines()[0].lstrip("# ")
+    by, aff = [s for s in (P / "manuscript.md").read_text().split("## Abstract")[0].splitlines()[1:] if s.strip() and "[[" not in s][:2]
     esc = lambda s: re.sub(r"\(([a-f])\)", r"(<b>\1</b>)", s.replace("&", "&amp;").replace("<", "&lt;"))  # noqa: E731
     css = """@page{size:A4;margin:16mm 16mm 18mm}body{font-family:'Times New Roman','Liberation Serif',serif;font-size:11pt;color:#000}
 h1{font-size:16pt;margin:0 0 8pt}h2{font-size:13pt;margin:0 0 8pt}.pb{page-break-before:always}
@@ -311,7 +336,7 @@ table{border-collapse:collapse;font-size:8pt;width:100%;margin-bottom:4pt}
 th{border-top:1.1pt solid #000;border-bottom:0.6pt solid #000;padding:2pt 3pt;text-align:left}td{padding:1.4pt 3pt}
 tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:9pt}.blk{font-size:9pt;margin:4pt 0 1pt}.ph{color:#b02a1e}"""
     parts = [f"<h1>Supplementary Information</h1><p><b>{title}</b></p>"
-             "<p class=ph>[TO CONFIRM: author list, affiliations and corresponding author, as in the main text]</p>"
+             f"<p>{by}<br>{aff}</p>"
              f"<p>This file contains Supplementary Figures S1–S{len(S.FIGS)} and Supplementary Tables S1–S{len(S.TABLES)}. "
              "Class abbreviations: " + ", ".join(f"{S.ABBR[c]}, {S.CLS[c][0].lower() + S.CLS[c][1:]}" for c in S.CLASSES) + ".</p>"]
     tmp = out / "_si"; tmp.mkdir(exist_ok=True)
@@ -326,7 +351,7 @@ tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:9pt}.blk{f
     for sid, tid in S.TABLES:
         head, _, note = leg[tid].partition("||")
         d = si_table(tid)
-        tab = S.table_html(d).replace("\u2011 ", "_")
+        tab = S.table_html(d, {"T8": 230, "T10": 230, "TS3": 185}.get(tid, 150)).replace("\u2011 ", "_")
         parts.append(f"<div class='tab{' keep' if len(d) < 16 else ''}'><p class=leg><b>Supplementary Table {sid}. {esc(head.strip())}</b></p>"
                      f"{tab}<p class=note>{esc(note.strip())}</p></div>")
     page = tmp / "si.html"
