@@ -67,9 +67,10 @@ LIT = [
     ("Artika and Al Maki 2025", "Bitter gourd, leaf", "2,490", "ResNet50, ResNet101", "98%", "within one dataset", "no", "abstract"),
     ("Joshi et al. 2025", "Bitter gourd, leaf (disease and nutrient deficiency)", "own, 785 (2,430 after augmentation)", "YOLOv8",
      "F1 about 91%", "within one dataset", "no", "abstract"),
-    ("Raufer et al. 2025", "Cucumber, leaf and fruit", "public", "VGG19", "97.66% (balanced)", "within one dataset", "no", "abstract"),
-    ("Bhuria et al. 2026", "Pumpkin, leaf", "2,000, public + field", "DenseNet121 + EfficientNet-B3", "96%", "80/10/10", "no",
-     "full text, in part"),
+    ("Raufer et al. 2025", "Cucumber, leaf and fruit", "public, 1,280", "VGG19", "95.31% (balanced accuracy 97.66%)", "random 70/10/20", "no",
+     "full text"),
+    ("Bhuria et al. 2026", "Pumpkin, leaf", "2,000, public + field", "DenseNet121 + EfficientNet-B3", "96%", "stratified 80/10/10", "no",
+     "full text"),
 ]
 
 
@@ -82,13 +83,14 @@ TRANSFER = [
     ("Fenu and Malloci 2022", "2 species, 5 stresses", "laboratory vs field images", "92.67%", "54.41% (worst case)",
      "features used were not always on the lesion", "abstract"),
     ("Ahmad et al. 2023", "Corn", "five public sets, crossed", "–", "81.60% (best)", "removing the background helped", "abstract"),
-    ("Salman et al. 2025", "several", "PlantVillage → PlantDoc", "–", "68%", "a mixture of experts gained 20% over a plain ViT", "abstract"),
+    ("Salman et al. 2025", "several", "PlantVillage → PlantDoc (unsuitable images removed)", "99.96% (trained on the full set)",
+     "68% (trained on 200 images per class)", "ViT with a mixture of experts; a plain ViT reached 48%", "full text"),
     ("Mahapatra et al. 2026", "Corn", "PlantVillage → other sets; CD&S without background → other sets", "–", "47.16%; 82.93% (averages)",
      "same network, very different accuracy by training set", "full text"),
     ("Nguyen et al. 2026", "several", "PlantVillage → PlantDoc", "> 99%", "51.1% (frozen DINOv2); 23.4 points less (EfficientNet-B0)",
      "frozen foundation features transferred best; fine-tuning them hurt", "abstract"),
-    ("Xiang et al. 2026", "several", "PlantVillage → PlantDoc", "67.7 points higher", "32.1% (ResNet-50)",
-     "mean confidence stayed at 79.8%", "abstract"),
+    ("Xiang et al. 2026", "several", "PlantVillage → PlantDoc", "99.73%", "32.05% (ResNet-50)",
+     "mean confidence stayed at 79.8%; best frozen network (DINOv2-S) 43.2%", "full text"),
     ("Shrivastava et al. 2026", "several", "New Plant Diseases ↔ PlantDoc", "97.8%; 93.6%", "90.1%; 92.4%",
      "small loss, but calibration error rose from 0.032 to 0.067", "full text"),
     ("Ergün et al. 2026", "Grape", "public vineyard set → own vineyard", "99.6% (cross-validation)", "72.4% (73.8% with ensemble)",
@@ -147,7 +149,7 @@ def gap_table() -> pd.DataFrame:
          f"metadata predicts the source 100% → 64% after standardisation; background only gives {rng(bg)} (chance 10%), "
          "about 18–20% after background-free retraining"),
         ("G2 Leakage-aware split", "Images are mostly split at random, in some studies after augmentation. Partial controls: a duplicate audit "
-         "(Kumar K. and Balaji 2026) and synthetic images kept with their source leaf (Liu et al. 2026). None groups bursts or repeat "
+         "(Kumar K. and Balaji 2026), nine duplicate files removed (Raufer et al. 2025) and synthetic images kept with their source leaf (Liu et al. 2026). None groups bursts or repeat "
          "photographs of one object", "Correcting leakage cut 98.70% to 32.77% mAP50 (Gerz et al. 2026); "
          "Kapoor and Narayanan 2023", "near-duplicate and burst groups; flip- and rotation-invariant same-object audit; "
          "leak-free and strict subsets",
@@ -159,13 +161,15 @@ def gap_table() -> pd.DataFrame:
          f"bottle gourd: Hasan {rng(e.xs('hasan2024'))}, BG-8 {rng(e.xs('bg8'))}; hyacinth bean: EWU "
          f"{rng(b.xs('ewu2024'))}, Sirajganj {rng(b.xs('sirajganj2025'))}; 20 BG-8 photos per class raise BG-8 to 93–96%"),
         ("G4 Foundation-model baseline", "No study in Table 1 compares a self-supervised foundation model (e.g. DINOv2)",
-         "A frozen DINOv2 probe transferred better than a fine-tuned EfficientNet-B0 (Nguyen et al. 2026)",
+         "A frozen DINOv2 probe transferred better than a fine-tuned EfficientNet-B0 (Nguyen et al. 2026) and a frozen ResNet-50 "
+         "(43% vs 28%, Xiang et al. 2026)",
          "DINOv2 ViT-S/14 linear probe under the same protocol",
          f"test {m.set_index('model').loc['dinov2_small', 'test_accuracy_mean'] * 100:.2f}%; external: Hasan "
          f"{e.xs('hasan2024')['dinov2_small']:.0f}%, BG-8 {e.xs('bg8')['dinov2_small']:.0f}%, EWU "
          f"{b.xs('ewu2024')['dinov2_small']:.0f}%, Sirajganj {b.xs('sirajganj2025')['dinov2_small']:.0f}%"),
         ("G5 Statistical reporting", "Mostly one run without intervals. Repeated seeds with intervals and corrected tests only in "
-         "Kumar K. and Balaji 2026; cross-validation with tests in Ince et al. 2025 and Shivaraj et al. 2026",
+         "Kumar K. and Balaji 2026; cross-validation with tests in Ince et al. 2025 and Shivaraj et al. 2026; five repeats with a "
+         "paired t-test in Bhuria et al. 2026",
          "Paired tests are standard for comparing classifiers (Dietterich 1998)",
          "3 seeds; bootstrap 95% CI, also by object and capture group; exact McNemar with Holm; grouped 5-fold CV",
          f"no pair of models differs (Holm-adjusted p ≥ {mc.p_holm.min():.2f}, 45 pairs)"),
