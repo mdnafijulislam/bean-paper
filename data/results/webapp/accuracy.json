@@ -3,12 +3,13 @@
  "app_correct": 590,
  "notebook_correct": 590,
  "same_class_as_notebook": 590,
- "confidence_difference_median": 0.0008624540223508004,
- "confidence_difference_max": 0.028513559462004512,
- "shown": 589,
- "shown_correct": 589,
+ "confidence_difference_median": 0.000935543129828964,
+ "confidence_difference_max": 0.018959676602190223,
+ "shown": 586,
+ "shown_correct": 586,
  "states": {
-  "ok": 589,
+  "ok": 586,
+  "unknown": 3,
   "other": 1
  }
 }

@@ -440,8 +440,8 @@ def fig_webapp():
     height of the screenshots."""
     C = STAGE["app"]
     screens = [("a", "Add a photo", "upload", "Take a photo or choose one."),
-               ("b", "Result", "result", "One class, and a map of where the model looked."),
-               ("c", "Advice", "advice", "Symptoms, what to do now, and prevention; also as a PDF report."),
+               ("b", "Result", "result", "One class, how sure the app is, and a map of where the model looked."),
+               ("c", "Advice", "advice", "Symptoms, what to do now, and prevention; also as a PDF report with preview."),
                ("d", "Not recognised", "unknown", "No disease and no remedy; the app asks for the plant.")]
     shots = [Image.open(PHOTOS / "webapp" / f"{f}.png") for _, _, f, _ in screens]
     pw, sw = 251, 237
@@ -462,10 +462,10 @@ def fig_webapp():
     d.text(10, 6, 1016, 28, "Every step runs on the phone, in the web browser. The photo is never uploaded.", g, color=MUTED, align="center")
     y, h, dh = 54, 134, 150
     a = node(d, 8, y, 98, h, two("Photo", "camera<br>or gallery"), C, g)
-    b = node(d, 130, y, 150, h, two("Preparation", "upright, resize,<br>centre crop<br>to 224 px"), C, g)
+    b = node(d, 130, y, 150, h, two("Preparation", "close-up of a<br>small plant,<br>centre crop<br>to 224 px"), C, g)
     c = node(d, 304, y, 176, h, two("ConvNeXt-T", "plant score,<br>10 class proba-<br>bilities, map"), C, g, f=0.25)
     ask = lambda x, w, t: d.cell(x, y + h / 2 - dh / 2, w, dh, t, g, base="rhombus;", whiteSpace="wrap", fillColor="#FFF6E0", strokeColor=C, strokeWidth=1.5)  # noqa: E731
-    q1, q2 = ask(504, 156, "Bean or<br>gourd?"), ask(700, 156, "One class<br>at least<br>70%?")
+    q1, q2 = ask(504, 156, "Bean or<br>gourd?"), ask(700, 156, "One class<br>at least<br>81%?")
     ok = node(d, 896, y, 132, h, two("Result", "class, map,<br>advice, PDF"), STAGE["eval"], g, f=0.18)
     no1 = node(d, 452, 230, 250, 82, two("No bean or gourd found", "asks for another photo"), "#C0392B", g, f=0.12)
     no2 = node(d, 718, 230, 310, 82, two("Not recognised", "asks for the plant or a new photo"), "#C0392B", g, f=0.12)

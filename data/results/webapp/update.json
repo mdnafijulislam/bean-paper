@@ -1,0 +1,34 @@
+{
+ "open again": {
+  "new_version": true,
+  "answer": "\u09b6\u09bf\u09ae\u09c7\u09b0 \u09b9\u09cd\u09af\u09be\u09b2\u09cb \u09ac\u09cd\u09b2\u09be\u0987\u099f",
+  "caches": [
+   "agrovision-model",
+   "agrovision-app-289d780cdd3b"
+  ]
+ },
+ "reload": {
+  "new_version": true,
+  "answer": "\u09b6\u09bf\u09ae\u09c7\u09b0 \u09b9\u09cd\u09af\u09be\u09b2\u09cb \u09ac\u09cd\u09b2\u09be\u0987\u099f",
+  "caches": [
+   "agrovision-model",
+   "agrovision-app-289d780cdd3b"
+  ]
+ },
+ "reload without cache": {
+  "new_version": true,
+  "answer": "\u09b6\u09bf\u09ae\u09c7\u09b0 \u09b9\u09cd\u09af\u09be\u09b2\u09cb \u09ac\u09cd\u09b2\u09be\u0987\u099f",
+  "caches": [
+   "agrovision-model",
+   "agrovision-app-289d780cdd3b"
+  ]
+ },
+ "reload without cache, server still sends an old file": {
+  "new_version": true,
+  "answer": "\u09b6\u09bf\u09ae\u09c7\u09b0 \u09b9\u09cd\u09af\u09be\u09b2\u09cb \u09ac\u09cd\u09b2\u09be\u0987\u099f",
+  "caches": [
+   "agrovision-model",
+   "agrovision-app-289d780cdd3b"
+  ]
+ }
+}

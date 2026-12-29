@@ -1,7 +1,9 @@
 {
  "animals": {
   "photos": 120,
-  "other": 120
+  "other": 117,
+  "unknown": 2,
+  "ok": 1
  },
  "art": {
   "photos": 120,
@@ -10,13 +12,12 @@
  },
  "bean or gourd, other teams": {
   "photos": 48,
-  "ok": 44,
-  "other": 3,
-  "unknown": 1
+  "ok": 48
  },
  "cassava leaves in the field": {
   "photos": 150,
-  "other": 149,
+  "other": 148,
+  "unknown": 1,
   "ok": 1
  },
  "everyday photos (COCO val2017)": {
@@ -39,9 +40,9 @@
  },
  "single leaf of another plant on white (Flavia)": {
   "photos": 238,
-  "other": 216,
-  "ok": 19,
-  "unknown": 3
+  "other": 231,
+  "ok": 5,
+  "unknown": 2
  },
  "text": {
   "photos": 120,
@@ -50,12 +51,12 @@
  "vegetables": {
   "photos": 120,
   "other": 111,
-  "unknown": 9
+  "ok": 5,
+  "unknown": 4
  },
  "wild plants (iNaturalist 2021)": {
   "photos": 600,
-  "other": 597,
-  "unknown": 2,
-  "ok": 1
+  "other": 598,
+  "ok": 2
  }
 }

@@ -1,0 +1,17 @@
+{
+ "run": "loso__convnext_tiny__ewu2024__swap0.4__seed123",
+ "model": "convnext_tiny",
+ "seed": 123,
+ "held_out": "ewu2024",
+ "final": false,
+ "swap": 0.4,
+ "best_epoch": 6,
+ "val_score": 0.9903846153846154,
+ "minutes": 9.068150420983633,
+ "held_out_accuracy": 0.6886281588447654,
+ "held_out_accuracy_groups": 0.7250052772305093,
+ "held_out_recall_Bean_Healthy": 0.8779599271402551,
+ "held_out_recall_Bean_Yellow_Mosaic": 0.5026833631484794,
+ "swapped_accuracy": 0.9950413223140496,
+ "val_accuracy": 0.9965357967667436
+}

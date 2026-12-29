@@ -284,7 +284,7 @@ def t_webapp():
     """Values come from the result files of the app repository (webapp_tools/results), copied to data/results/webapp, and from
     the app's own speed test on two phones and an author's PC (speed_devices.json)."""
     acc, sc, sp, off, dev = (json.loads((R / "webapp" / f"{k}.json").read_text()) for k in ("accuracy", "scope", "speed", "offline", "speed_devices"))
-    assert dev["model"] == "ConvNeXt-T", "speed_devices.json holds the times of another app model"
+    assert dev["model"] == "ConvNeXt-T, notebook 15", "speed_devices.json holds the times of another app model"
     extra = sp["model_ms_with_map"] - sp["model_ms_without_map"]
     share = lambda k, n: f"{k}/{n} ({100 * k / n:.1f}%)"  # noqa: E731
     every = lambda name, how, v: [name, how, v, v, v, v]  # noqa: E731
@@ -294,13 +294,16 @@ def t_webapp():
     kinds = {k.split()[0]: v for k, v in sc.items()}
     own, leaf, rest = kinds.pop("bean"), kinds.pop("single"), list(kinds.values())
     n, ok = lambda k: k["photos"], lambda k: k.get("ok", 0)  # noqa: E731
+    ans = pd.read_csv(R / "webapp" / "scope_predictions.csv"); ans = ans[ans["kind"].str.startswith("bean or")]
+    right = sum(p in f for f, p in zip(ans["file"], ans["app_pred"].where(ans["state"] == "ok", "none")))
+    small = json.loads((R / "webapp" / "labelled.json").read_text())["small plant on dark cloth, test"]
     rows = [
         every("Model file (MB)", "ONNX file with the LayerCAM step", f"{sp['model_file_MB']:.1f}"),
         every("First download (MB)", "all files of the app, compressed", f"{sp['all_files_gzip_MB']:.1f}"),
         ["Model start (s)", "after the download", *(f"{t / 1000:.1f}" for t in (dev["android"]["startMs"], dev["iphone"]["startMs"], dev["pc"]["startMs"], sp["model_start_ms_first_visit"]))],
         ms("Whole check of one photo (ms)", f"repeated runs on one {sp['photo'].replace('x', '×')} photo", "total"),
         ms("Opening the photo (ms)", "part of the whole check: JPEG decoding", "decode"),
-        ms("Preprocessing (ms)", "part of the whole check: resize and centre crop", "prepare"),
+        ms("Preprocessing (ms)", "part of the whole check: finding the plant, resize and centre crop", "prepare"),
         ms("Model and map (ms)", "part of the whole check: ConvNeXt-T with LayerCAM", "model"),
         comp("Extra time for the map (ms)", "model with and without LayerCAM, difference of medians", f"{extra:.1f}" if extra >= 1 else "not measurable"),
         comp("App ready, later visit (s)", "page opened from the browser cache", f"{sp['ready_ms_later_visit'] / 1000:.2f}"),
@@ -308,7 +311,8 @@ def t_webapp():
         comp("Correct class", "590 test photos sent through the app", share(acc["app_correct"], acc["photos"])),
         comp("Same class as in the notebook", "590 test photos, saved test predictions", share(acc["same_class_as_notebook"], acc["photos"])),
         comp("Class shown", "590 test photos; every class shown is right", share(acc["shown"], acc["photos"])),
-        comp("Class shown, other groups", "48 photos of the four external sets (three used in training)", share(ok(own), n(own))),
+        comp("Correct class shown, small plants", f"{small['photos']} test photos, plant made small on dark cloth; {small['wrong name']} got a wrong class", share(small["right"], small["photos"])),
+        comp("Correct class shown, other groups", f"48 photos of the four external sets (three used in training); {ok(own) - right} got a wrong class", share(right, n(own))),
         comp("Class shown, leaves of other plants", "238 single leaves on white (Flavia)", share(ok(leaf), n(leaf))),
         comp("Class shown, other photos", f"{sum(map(n, rest)):,} photos: other plants, vegetables, scenes, drawings, people, animals, objects", share(sum(map(ok, rest)), sum(map(n, rest)))),
         comp("Works without internet", "second visit with the server switched off", "yes" if off["works_without_network"] else "no"),

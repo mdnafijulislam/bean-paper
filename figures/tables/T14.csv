@@ -1,16 +1,19 @@
 Measurement,How it was measured,Redmi Note 11,iPhone 14 Plus,Windows PC,Test computer
-Model file (MB),ONNX file with the LayerCAM step,9.6,9.6,9.6,9.6
-First download (MB),"all files of the app, compressed",14.2,14.2,14.2,14.2
-Model start (s),after the download,2.6,0.4,0.9,0.4
-Whole check of one photo (ms),repeated runs on one 3000 × 4000 JPEG photo,1283 (1373),206 (237),773 (841),471 (680)
-Opening the photo (ms),part of the whole check: JPEG decoding,276 (310),85 (110),216 (259),127 (142)
-Preprocessing (ms),part of the whole check: resize and centre crop,791 (808),96 (105),479 (550),298 (479)
-Model and map (ms),part of the whole check: MobileNetV3-L with LayerCAM,200 (237),24 (27),67 (87),38 (64)
-Extra time for the map (ms),"model with and without LayerCAM, difference of medians",–,–,–,2.4
-"App ready, later visit (s)",page opened from the browser cache,–,–,–,0.75
-Peak memory (MB),"browser process that shows the app, after one photo",–,–,–,553
-Correct class,590 test photos sent through the app,–,–,–,588/590 (99.7%)
+Model file (MB),ONNX file with the LayerCAM step,29.6,29.6,29.6,29.6
+First download (MB),"all files of the app, compressed",34.3,34.3,34.3,34.3
+Model start (s),after the download,2.6,0.4,3.3,1.0
+Whole check of one photo (ms),repeated runs on one 3000 × 4000 JPEG photo,4420 (4727),584 (596),2599 (5168),1258 (1724)
+Opening the photo (ms),part of the whole check: JPEG decoding,246 (355),77 (83),223 (319),164 (185)
+Preprocessing (ms),"part of the whole check: finding the plant, resize and centre crop",1607 (1652),178 (185),1351 (3279),524 (781)
+Model and map (ms),part of the whole check: ConvNeXt-T with LayerCAM,2528 (2720),324 (330),972 (2225),548 (827)
+Extra time for the map (ms),"model with and without LayerCAM, difference of medians",–,–,–,not measurable
+"App ready, later visit (s)",page opened from the browser cache,–,–,–,1.15
+Peak memory (MB),"browser process that shows the app, after one photo",–,–,–,756
+Correct class,590 test photos sent through the app,–,–,–,590/590 (100.0%)
 Same class as in the notebook,"590 test photos, saved test predictions",–,–,–,590/590 (100.0%)
-Warning on test photos,"590 test photos, highest probability below the limit of the class",–,–,–,38/590 (6.4%)
-Warning on other photos,"200 COCO val2017 photos, highest probability below the limit of the class",–,–,–,197/200 (98.5%)
+Class shown,590 test photos; every class shown is right,–,–,–,586/590 (99.3%)
+"Correct class shown, small plants","562 test photos, plant made small on dark cloth; 10 got a wrong class",–,–,–,517/562 (92.0%)
+"Correct class shown, other groups",48 photos of the four external sets (three used in training); 3 got a wrong class,–,–,–,45/48 (93.8%)
+"Class shown, leaves of other plants",238 single leaves on white (Flavia),–,–,–,5/238 (2.1%)
+"Class shown, other photos","1,790 photos: other plants, vegetables, scenes, drawings, people, animals, objects",–,–,–,9/1790 (0.5%)
 Works without internet,second visit with the server switched off,–,–,–,yes
