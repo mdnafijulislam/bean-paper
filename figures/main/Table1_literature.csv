@@ -5,7 +5,7 @@ Kumar et al. 2026,"Hyacinth bean, leaf","Sirajganj 2025 (public), 1,200 (over 11
 Abed et al. 2021,"Common bean, leaf","iBean (public), 1,295",U-Net + DenseNet121 and four other CNNs,91.01% (3 classes),within one dataset,no,abstract
 Elfatimi et al. 2022,"Common bean, leaf","iBean (public), 1,296","MobileNet, MobileNetV2",more than 92% (test),iBean split,no,abstract
 Girmaw and Muluneh 2024,"Common bean, leaf","own, 1,766","12-layer CNN vs AlexNet, GoogLeNet, VGG16",96%,random 70/15/15,no,full text
-Katumba et al. 2024,"Common bean, leaf","own, 15,335 + 2,800 unknown",BeanWatchNet + OOD threshold,90% on unseen field images,held-out field images,partly (same project),abstract
+Katumba et al. 2024,"Common bean, leaf","Makerere set, 15,335 + 2,800 unrelated images","BeanWatchNet, EfficientNetV2-B0; OOD threshold",90–91%,70/15/15 within one dataset,no,full text
 Gomez et al. 2024,"Common bean, leaf and pod",own field images,"YOLOv7, YOLOv8, YOLO-NAS","97.9% mAP (leaf), > 95% (pod)",70/20/10,no,full text
 Karthik et al. 2025,"Common bean, leaf",iBean (public),PVT + GCADSN,97.66%,iBean split,no,abstract
 Ince et al. 2025,"Common bean, leaf","iBean (public), 1,295",ViT-B/16 after a cosine-transform filter,99.56% (cross-validation),"5-fold, grouping not reported",no,full text
