@@ -1,6 +1,6 @@
 """Manuscript as Word and PDF: MANUSCRIPT_DIR (manuscript.md, legends.md, references.json, CSL) + figures + tables.
 
-    python tools/build_manuscript.py OUTDIR [--supplement] [--methods-last] [--plain-tables]
+    python tools/build_manuscript.py OUTDIR [--supplement] [--methods-last] [--plain-tables] [--clean]
     # manuscript.docx, manuscript.pdf, supplementary_information.pdf
 
 Section order: Introduction, Methods, Results, Discussion; --methods-last gives the order that Scientific Reports
@@ -13,7 +13,8 @@ Scientific Reports asks for in the final files.
 Text, legends and references are edited in MANUSCRIPT_DIR and stay out of this public repository until the paper is
 published; every table is read from the committed result files. Figures come
 from figures/main; those that contain photos are not versioned and are taken from FIG_PHOTO_DIR. ``[[...]]`` marks a
-placeholder and is printed in red. Needs pandoc and LibreOffice.
+placeholder and is printed in red; ``--clean`` leaves it out (with a section that is then empty), or prints only the sentence
+after ``=>`` in ``[[TO CONFIRM => sentence]]``. Needs pandoc and LibreOffice.
 """
 from __future__ import annotations
 
@@ -48,7 +49,7 @@ PHOTO = Path(os.environ.get("FIG_PHOTO_DIR", "/mnt/project-files/figures/drawio"
 PHOTO_FIGS = {1: "Fig1_workflow.png", 2: "Fig2_dataset_split.png", 3: "Fig3_preprocessing_augmentation.png",
               14: "Fig14_webapp.png"}
 SI_IMG = Path(os.environ.get("SI_IMAGE_DIR", "/mnt/project-files/figures/supplement_images"))   # photo panels, not versioned
-FIG_WIDTH_CM = {3: 16.2, 4: 16.2, 8: 15.5}                                 # 3 and 4: the legend stays on the same page
+FIG_WIDTH_CM = {3: 16.2, 4: 16.2, 8: 15.5, 11: 14.6, 14: 16.2}             # 3, 4, 11, 14: the legend stays on the same page
 TEXT_W, MAX_H = 17.0, 20.5
 CELL_PAD = 0.1                                                      # left and right margin of a table cell, cm
 RED = RGBColor(0xB0, 0x2A, 0x1E)
@@ -234,6 +235,9 @@ def markdown(tmp: Path, methods_last: bool = False) -> str:
     left = re.findall(r"\{\{\w+\}\}", text)
     if left:
         raise ValueError(f"unfilled: {left}")
+    if "--clean" in sys.argv:
+        text = re.sub(r" ?\[\[(.+?)\]\]", lambda m: m[0].split("[[")[0] + m[1].split("=> ", 1)[1] if "=> " in m[1] else "", text)
+        return re.sub(r"(?m)^## [^\n]+\n\s*(?=^## )", lambda m: m[0] if "References" in m[0] else "", text)
     return re.sub(r"\[\[(.+?)\]\]", r'[[\1]]{custom-style="Placeholder"}', text)
 
 
@@ -320,10 +324,10 @@ def layout(path: Path):
     _font(st["Legend"], PT); _para(st["Legend"], after=12, line=1.05, align=JUSTIFY)
     _font(st["TableTitle"], PT); _para(st["TableTitle"], before=8, after=3, line=1.05, keep=True, align=JUSTIFY)
     _font(st["Bibliography"], PT); _para(st["Bibliography"], after=2, line=1.05, align=JUSTIFY)
-    st["Placeholder"].font.color.rgb = RED
+    if "Placeholder" in st:
+        st["Placeholder"].font.color.rgb = RED
     st["Hyperlink"].font.color.rgb = RGBColor(0, 0, 0)
-    left = [p for p in d.paragraphs if p.style.name in ("Body Text", "First Paragraph")][:3]
-    for p in left:                                                   # authors, affiliation, e-mail
+    for p in d.paragraphs[:next(i for i, p in enumerate(d.paragraphs) if p.text == "Abstract")]:   # authors, affiliation, e-mail
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     for p in d.paragraphs:                                           # a long link cannot be divided and would leave wide gaps
         if "http" in p.text or "doi:" in p.text:
@@ -362,7 +366,7 @@ def layout(path: Path):
                     _border(c, bottom=10)
                 for p in c.paragraphs:
                     f = p.paragraph_format
-                    f.space_before, f.space_after = Pt(1 if k != 6 else 0.2), Pt(1.5 if k in (1, 2, 3) else 1 if k != 6 else 0.2)
+                    f.space_before, f.space_after = Pt(1 if k != 6 else 0.2), Pt((3.5 if PLAIN else 1.5) if k in (1, 2, 3) else 1 if k != 6 else 0.2)
                     f.line_spacing_rule = WD_LINE_SPACING.SINGLE
                     f.keep_with_next = i < n - 1 and k not in (1, 2, 3, 10)                      # these may run over a page break
                     for r in p.runs:
