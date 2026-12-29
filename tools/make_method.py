@@ -438,7 +438,7 @@ def fig_webapp():
     To exchange a screen, replace the PNG and run this function again, or use Edit Image in draw.io; the phones take the
     height of the screenshots."""
     C = STAGE["app"]
-    screens = [("a", "Add a photo", "upload", "Take a photo or choose one."),
+    screens = [("a", "Add a photo", "upload", "Take a photo or choose one. “Install” puts the app on the phone."),
                ("b", "Result", "result", "One class, how sure the app is, and a map of where the model looked."),
                ("c", "Advice", "advice", "Symptoms, what to do now, and prevention; also as a PDF report with preview."),
                ("d", "Not recognised", "unknown", "No disease and no remedy; the app asks for the plant.")]

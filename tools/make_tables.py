@@ -299,7 +299,7 @@ def t_webapp():
     small = json.loads((R / "webapp" / "labelled.json").read_text())["small plant on dark cloth, test"]
     rows = [
         every("Model file (MB)", "ONNX file with the LayerCAM step", f"{sp['model_file_MB']:.1f}"),
-        every("First download (MB)", "all files of the app, compressed", f"{sp['all_files_gzip_MB']:.1f}"),
+        every("First download (MB)", "all files of the app, as sent by the web server", f"{json.loads((R / 'webapp' / 'download.json').read_text())['sent_MB']:.1f}"),
         ["Model start (s)", "after the download", *(f"{t / 1000:.1f}" for t in (dev["android"]["startMs"], dev["iphone"]["startMs"], dev["pc"]["startMs"], sp["model_start_ms_first_visit"]))],
         ms("Whole check of one photo (ms)", f"repeated runs on one {sp['photo'].replace('x', '×')} photo", "total"),
         ms("Opening the photo (ms)", "part of the whole check: JPEG decoding", "decode"),
