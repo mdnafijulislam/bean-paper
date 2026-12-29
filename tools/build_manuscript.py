@@ -1,11 +1,14 @@
 """Manuscript as Word and PDF: MANUSCRIPT_DIR (manuscript.md, legends.md, references.json, CSL) + figures + tables.
 
-    python tools/build_manuscript.py OUTDIR [--supplement] [--methods-last]
+    python tools/build_manuscript.py OUTDIR [--supplement] [--methods-last] [--plain-tables]
     # manuscript.docx, manuscript.pdf, supplementary_information.pdf
 
 Section order: Introduction, Methods, Results, Discussion; --methods-last gives the order that Scientific Reports
 recommends (Methods after the Discussion). ``{{FIG2|methods-first}}`` places a figure or table only in that order, so
 numbers follow the first citation in both; references are numbered by pandoc.
+
+Tables are coloured with a full grid for reading; --plain-tables gives black rules without shading, which the checklist of
+Scientific Reports asks for in the final files.
 
 Text, legends and references are edited in MANUSCRIPT_DIR and stay out of this public repository until the paper is
 published; every table is read from the committed result files. Figures come
@@ -14,6 +17,8 @@ placeholder and is printed in red. Needs pandoc and LibreOffice.
 """
 from __future__ import annotations
 
+import html
+import math
 import os
 import re
 import shutil
@@ -29,7 +34,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
-from PIL import Image
+from PIL import Image, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -43,9 +48,12 @@ PHOTO = Path(os.environ.get("FIG_PHOTO_DIR", "/mnt/project-files/figures/drawio"
 PHOTO_FIGS = {1: "Fig1_workflow.png", 2: "Fig2_dataset_split.png", 3: "Fig3_preprocessing_augmentation.png",
               14: "Fig14_webapp.png"}
 SI_IMG = Path(os.environ.get("SI_IMAGE_DIR", "/mnt/project-files/figures/supplement_images"))   # photo panels, not versioned
-FIG_WIDTH_CM = {3: 16.2, 4: 16.2, 8: 17.0}                                 # 3 and 4: the legend stays on the same page
+FIG_WIDTH_CM = {3: 16.2, 4: 16.2, 8: 15.5}                                 # 3 and 4: the legend stays on the same page
 TEXT_W, MAX_H = 17.0, 20.5
+CELL_PAD = 0.1                                                      # left and right margin of a table cell, cm
 RED = RGBColor(0xB0, 0x2A, 0x1E)
+
+JUSTIFY = WD_ALIGN_PARAGRAPH.JUSTIFY
 
 CITE = {"Seethapathy et al. 2025": "seethapathy2025", "Alahi et al. 2025": "alahi2025", "Kumar et al. 2026": "kumar2026",
         "Abed et al. 2021": "abed2021", "Elfatimi et al. 2022": "elfatimi2022", "Girmaw and Muluneh 2024": "girmaw2024",
@@ -71,7 +79,67 @@ def cite(text: str) -> str:
     return text
 
 
-def pipe(df: pd.DataFrame, widths: list[int], align: str) -> str:
+TABLE_PT = (12, 11)                                                  # tables use 12 pt where they fit, otherwise 11 pt, never less (user, 30 Dec)
+_SERIF = {b: ImageFont.truetype(f"LiberationSerif-{b}.ttf", 110) for b in ("Regular", "Bold")}   # same widths as Times New Roman
+
+
+def text_cm(s: str, bold: bool = False, pt: float = 12) -> float:
+    """Printed width of a text in cm (the font is loaded at 110 px, so 1 px = pt / 110 points)."""
+    s = re.sub(r"\[@\w+\]", "[100]", str(s)).replace("*", "")
+    return _SERIF["Bold" if bold else "Regular"].getlength(s) * pt / 110 * 2.54 / 72
+
+
+STYLE = {"head": "0B5C8A", "grid": "9DBBD0", "band": "EDF4F9", "ours": "FFF1CC", "bean": "E8F3FA", "gourd": "FBEFE3"}   # hex colours
+PLAIN = "--plain-tables" in sys.argv
+SIZES: list[int] = []                                                # size of each table in the order of the paper, for layout()
+
+
+def words(s: str) -> list[str]:
+    """Pieces between which a line can break (not at a no-break space)."""
+    return [w for w in re.split(r"[ \n]|(?<=[a-z]-)(?=[a-z])", str(s)) if w] or [""]
+
+
+def fit(df: pd.DataFrame, total: float, pad: float, pt: float) -> list[float]:
+    """Column widths in cm: every word fits on one line, and the rest of the width goes where it shortens the table most."""
+    cols = [[str(c), *map(str, df[c])] for c in df.columns]
+    bold = [True] + [str(v).startswith(("This study", "Total")) for v in df.iloc[:, 0]]
+    size = [[text_cm(v, b, pt) * 1.03 for v, b in zip(c, bold)] for c in cols]
+    low = [max(max(text_cm(w, b, pt) for w in words(v)) for v, b in zip(c, bold)) + pad + 0.06 for c in cols]
+    if sum(low) > total + 1e-6:
+        raise ValueError(f"table does not fit: {sum(low):.1f} of {total} cm, {dict(zip(df.columns, [round(x, 1) for x in low]))}")
+
+    def lines(w: list[float]) -> float:                              # table height; the soft maximum has no plateau between equal columns
+        return sum(sum(max(1.0, s[i] / (x - pad) + 0.3 * (s[i] > x - pad)) ** 8 for s, x in zip(size, w)) ** (1 / 8) for i in range(len(df) + 1))
+
+    def grow(w: list[float]) -> list[float]:
+        while total - sum(w) > 0.1:
+            now = lines(w)
+            gain = [now - lines([x + 0.1 * (i == k) for i, x in enumerate(w)]) for k in range(len(w))]
+            k = max(range(len(w)), key=gain.__getitem__)
+            if gain[k] < 1e-9:                                       # everything is on one line: share the rest
+                return [x + (total - sum(w)) / len(w) for x in w]
+            w[k] += 0.1
+        return w
+
+    height = lambda w: sum(max(math.ceil(s[i] / (x - pad + 0.05)) for s, x in zip(size, w)) for i in range(len(df) + 1))  # noqa: E731
+    full = [max(s) + pad + 0.05 for s in size]
+    tries, w = [grow(list(low))], list(low)
+    for k in sorted(range(len(low)), key=lambda k: full[k] - low[k]):   # also try with the cheapest columns kept on one line
+        w[k] = max(low[k], full[k])
+        if sum(w) <= total:
+            tries.append(grow(list(w)))
+    return min(tries, key=height)
+
+
+def pipe(df: pd.DataFrame, align: str) -> str:
+    nb = lambda v: str(v) if re.search("[A-Za-z]", str(v)) else str(v).replace(" ", "\u00a0")  # noqa: E731
+    df = df.map(nb)
+    for pt in TABLE_PT:
+        try:
+            widths = [round(100 * w) for w in fit(df, TEXT_W, 2 * CELL_PAD, pt)]; break
+        except ValueError as e:
+            print("wrote at", TABLE_PT[1], "pt:", e)
+    SIZES.append(pt)
     esc = lambda v: str(v).replace("|", "\\|").replace("<", "\\<").replace(">", "\\>").replace("~", "\\~")  # noqa: E731
     rule = {"l": lambda w: ":" + "-" * w, "c": lambda w: ":" + "-" * w + ":"}
     rows = ["| " + " | ".join(esc(c) for c in df.columns) + " |",
@@ -103,11 +171,25 @@ def tables() -> dict[int, str]:
                        "Grouped split, accuracy": w[("Accuracy (%)", "grouped")].values,
                        "Grouped split, macro-F1": w[("Macro-F1 (%)", "grouped")].map("{:.2f}".format).values})
     t8 = pd.read_csv(FT / "T14.csv")
-    return {1: pipe(lit, [15, 17, 17, 16, 14, 14, 10, 9], "l" * 8), 2: pipe(transfer, [15, 12, 20, 12, 18, 21, 10], "l" * 7),
-            3: pipe(gap, [12, 23, 24, 23, 26], "l" * 5), 4: pipe(t3, [22, 13, 9, 20, 7, 7, 6, 6, 9], "llll" + "c" * 5),
-            5: pipe(t4, [18, 14, 10, 8, 7, 10, 9, 14], "l" + "c" * 7), 6: pipe(t5, [22, 22, 10, 10, 10, 12], "ll" + "c" * 4),
-            7: pipe(t6, [18, 10, 12, 10, 10, 10, 10, 12], "l" + "c" * 7), 8: pipe(t7, [20, 20, 20, 20, 20], "l" + "c" * 4),
-            9: pipe(t8, [24, 32, 13, 12, 12, 17], "ll" + "c" * 4)}
+    own = (t8.iloc[:, 2:5] == "–").all(axis=1)                       # measured on the test computer only: part b
+    t8a, t8b = t8[~own], t8[own].iloc[:, [0, 1, 5]]
+    mark = {"full text": "", "abstract": "\u00a0†", "full text, in part": "\u00a0‡", "–": ""}
+    col = lit.columns[6]                                             # 'no' for every published study: said in the title
+    assert (lit[col][:-1] == "no").all() and lit[col].iloc[-1] == "yes, 4 public sets"
+    for d in (lit, transfer):
+        d["Study"] += d["Read as"].map(mark)
+    lit, transfer = lit.drop(columns=[col, "Read as"]), transfer.drop(columns="Read as")
+    crop = t3.columns[1:3]
+    t3.insert(1, "Crop, plant part", [f"{a}, {b.lower()}" if a else "" for a, b in zip(t3[crop[0]], t3[crop[1]])])
+    t3 = t3.drop(columns=crop)
+    return {1: pipe(lit, "l" * 6), 2: pipe(transfer, "l" * 6), 3: pipe(gap, "l" * 5), 4: pipe(t3, "lll" + "c" * 5),
+            5: pipe(t4, "l" + "c" * 7), 6: pipe(t5, "ll" + "c" * 4), 7: pipe(t6, "l" + "c" * 7), 8: pipe(t7, "l" + "c" * 4),
+            9: f"{part('a', 'Size and time on four devices')}\n\n{pipe(t8a, 'll' + 'c' * 4)}\n\n"
+               f"{part('b', 'Measured on the test computer only')}\n\n{pipe(t8b, 'llc')}"}
+
+
+def part(letter: str, text: str) -> str:
+    return f'::: {{custom-style="TableTitle"}}\n(**{letter}**) {text}.\n:::'
 
 
 def fig_file(k: int) -> Path:
@@ -185,22 +267,38 @@ def _para(style, before=0, after=6, line=1.15, keep=False, align=None):
         p.alignment = align
 
 
-def _border(cell, **edges):
+def _border(cell, color="000000", **edges):
     tc = cell._tc.get_or_add_tcPr()
     b = tc.find(qn("w:tcBorders"))
     if b is None:
         b = OxmlElement("w:tcBorders"); tc.append(b)
     for e, sz in edges.items():
         x = OxmlElement(f"w:{e}")
-        for k, v in (("val", "single"), ("sz", str(sz)), ("space", "0"), ("color", "000000")):
+        for k, v in (("val", "single"), ("sz", str(sz)), ("space", "0"), ("color", color)):
             x.set(qn(f"w:{k}"), v)
         b.append(x)
+
+
+def _fill(cell, color: str):
+    s = OxmlElement("w:shd")
+    for k, v in (("val", "clear"), ("color", "auto"), ("fill", color)):
+        s.set(qn(f"w:{k}"), v)
+    cell._tc.get_or_add_tcPr().append(s)
+
+
+def row_colour(i: int, texts: list[str]) -> str | None:
+    """Background of a table body row: our own study, the two crops of the dataset table, otherwise every second row."""
+    if texts[0].startswith(("This study", "Total")):
+        return STYLE["ours"]
+    if len(texts) > 1 and texts[1].startswith(("Hyacinth bean, ", "Bottle gourd, ")) and texts[0].startswith(("Bean ", "Gourd ")):
+        return STYLE["bean" if texts[0].startswith("Bean") else "gourd"]
+    return STYLE["band"] if i % 2 == 0 else None
 
 
 def _page_number(section):
     p = section.footer.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for typ, txt in (("begin", None), (None, "PAGE"), ("end", None)):
-        r = p.add_run(); r.font.size = Pt(10)
+        r = p.add_run(); r.font.size = Pt(12)
         if typ:
             e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), typ)
         else:
@@ -213,23 +311,29 @@ def layout(path: Path):
     s = d.sections[0]
     s.page_width, s.page_height = Cm(21), Cm(29.7)
     s.left_margin = s.right_margin = Cm(2); s.top_margin = s.bottom_margin = Cm(2)
+    s.footer_distance = Cm(0.9)
     _page_number(s)
     for n, sh in enumerate(d.inline_shapes, 1):                      # pandoc limits images to the text width of its own template
         k = min(Cm(FIG_WIDTH_CM.get(n, TEXT_W)) / sh.width, Cm(MAX_H) / sh.height) if sh.width > Cm(14) else 1
         sh.width, sh.height = int(sh.width * k), int(sh.height * k)
     st = {x.name: x for x in d.styles}                               # pandoc's 'Heading 1' is not found by python-docx's alias
     for n in ("Normal", "Body Text", "First Paragraph", "Compact"):
-        _font(st[n], 12); _para(st[n], after=6, line=1.2)
-    _font(st["Heading 1"], 17, bold=True); _para(st["Heading 1"], after=8, line=1.05)
+        _font(st[n], 12); _para(st[n], after=6, line=1.2, align=JUSTIFY if n != "Compact" else None)
+    _font(st["Heading 1"], 17, bold=True); _para(st["Heading 1"], after=8, line=1.05, align=WD_ALIGN_PARAGRAPH.LEFT)
     _font(st["Heading 2"], 14, bold=True); _para(st["Heading 2"], before=12, after=4, keep=True)
     _font(st["Heading 3"], 12, bold=True); _para(st["Heading 3"], before=8, after=3, keep=True)
     _font(st["Figure"], 12); _para(st["Figure"], before=6, after=3, line=1.0, keep=True, align=WD_ALIGN_PARAGRAPH.CENTER)
-    _font(st["Legend"], 10); _para(st["Legend"], after=12, line=1.05)
-    _font(st["TableTitle"], 10); _para(st["TableTitle"], before=8, after=3, line=1.05, keep=True)
-    _font(st["Bibliography"], 10); _para(st["Bibliography"], after=2, line=1.05)
+    _font(st["Legend"], 12); _para(st["Legend"], after=12, line=1.05, align=JUSTIFY)
+    _font(st["TableTitle"], 12); _para(st["TableTitle"], before=8, after=3, line=1.05, keep=True, align=JUSTIFY)
+    _font(st["Bibliography"], 12); _para(st["Bibliography"], after=2, line=1.05, align=JUSTIFY)
     st["Placeholder"].font.color.rgb = RED
     st["Hyperlink"].font.color.rgb = RGBColor(0, 0, 0)
-    small = {1: 8, 2: 8, 3: 8, 4: 8.5, 6: 8.5}                    # wide tables; the others use 9 pt
+    left = [p for p in d.paragraphs if p.style.name in ("Body Text", "First Paragraph")][:3]
+    for p in left:                                                   # authors, affiliation, e-mail
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    for p in d.paragraphs:                                           # a long link cannot be divided and would leave wide gaps
+        if "http" in p.text or "doi:" in p.text:
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     for k, t in enumerate(d.tables, start=1):
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         pr = t._tbl.tblPr
@@ -237,26 +341,42 @@ def layout(path: Path):
             e = pr.find(qn(tag))
             if e is not None:
                 pr.remove(e)
+        mar = OxmlElement("w:tblCellMar")
+        for side in ("left", "right"):
+            e = OxmlElement(f"w:{side}"); e.set(qn("w:w"), str(round(CELL_PAD * 567))); e.set(qn("w:type"), "dxa"); mar.append(e)
+        old = pr.find(qn("w:tblCellMar"))
+        if old is not None:
+            pr.remove(old)
+        look = pr.find(qn("w:tblLook"))
+        look.addprevious(mar) if look is not None else pr.append(mar)
         n = len(t.rows)
         for i, row in enumerate(t.rows):
             trp = row._tr.get_or_add_trPr()
             e = OxmlElement("w:cantSplit"); trp.append(e)
             if i == 0 and trp.find(qn("w:tblHeader")) is None:
                 trp.append(OxmlElement("w:tblHeader"))
+            texts = [c.text for c in row.cells]
+            fill = STYLE["head"] if i == 0 else row_colour(i, texts)
             for c in row.cells:
-                if i == 0:
+                if not PLAIN:
+                    _border(c, STYLE["grid"], top=4, left=4, bottom=4, right=4)
+                    if fill:
+                        _fill(c, fill)
+                elif i == 0:
                     _border(c, top=10, bottom=6)
                 elif i == n - 1:
                     _border(c, bottom=10)
                 for p in c.paragraphs:
                     f = p.paragraph_format
-                    f.space_before, f.space_after = Pt(1), Pt(1 if k != 6 else 0.4)
+                    f.space_before, f.space_after = Pt(1 if k != 6 else 0.2), Pt(1.5 if k in (1, 2, 3) else 1 if k != 6 else 0.2)
                     f.line_spacing_rule = WD_LINE_SPACING.SINGLE
-                    f.keep_with_next = i < n - 1 and k not in (1, 2, 3)
+                    f.keep_with_next = i < n - 1 and k not in (1, 2, 3, 10)                      # these may run over a page break
                     for r in p.runs:
-                        r.font.size = Pt(small.get(k, 9))
-                        if i == 0:
+                        r.font.size = Pt(SIZES[k - 1])
+                        if i == 0 or (not PLAIN and fill == STYLE["ours"]):
                             r.font.bold = True
+                        if i == 0 and not PLAIN:
+                            r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
         nxt = t._tbl.getnext()
         if nxt is not None and nxt.tag == qn("w:p"):
             ppr = nxt.get_or_add_pPr(); sp = ppr.find(qn("w:spacing"))
@@ -314,9 +434,58 @@ def si_table(tid: str) -> pd.DataFrame:
         if pd.api.types.is_numeric_dtype(d[c]):
             v = d[c].dropna(); n = next(k for k in range(4) if k == 3 or (v - v.round(k)).abs().max() < 1e-9)
             d[c] = [f"{x:.{n}f}" if pd.notna(x) else "–" for x in d[c]]
+    n = next(k for k in range(1, len(d.columns) + 1) if not d.duplicated(list(d.columns[:k])).any())   # columns that identify a row
+    if tid == "T11":
+        d["Set"] = d["Set"].str.replace(" 2024", "").str.replace(" 2025", "").str.replace("bottle ", "").str.replace("hyacinth ", "")
+    if tid == "T3":
+        d = d.map(lambda s: s.replace("3e-05", "0.00003") if isinstance(s, str) else s)
+    d.attrs["lead"] = [COLS.get(c, c) for c in d.columns[:n]]
     d = d.rename(columns=COLS)
-    d.attrs["lead"] = [COLS.get(c, c) for c in lead]
     return d
+
+
+def si_html(d: pd.DataFrame, total: float = 17.8, pad: float = 0.2) -> str:
+    """HTML table at TABLE_PT. Columns that do not fit side by side go into stacked parts that repeat the key columns."""
+    import make_supplement as S
+    lead = d.attrs["lead"]
+    v = pd.DataFrame({S.nice_col(c): d[c].map(S.nice_val) for c in d.columns})
+    v = v.map(lambda s: s.replace("\u2011 ", "_") if re.search("[A-Za-z]", s) else re.sub(r"(?<=\d)-(?=\d)", "–" if "[" in s else "-", s).replace(" ", "\u00a0"))
+    number = {c: bool(v[c].str.match(r"[\d–(]").all()) for c in v}
+    lead, rest = [S.nice_col(c) for c in lead], [S.nice_col(c) for c in d.columns if c not in lead]
+    need = {}
+
+    def split(limit: float) -> list[list[str]]:
+        out = [[]]
+        for c in rest:
+            if out[-1] and sum(need[x] for x in lead + out[-1] + [c]) > limit:
+                out.append([])
+            out[-1].append(c)
+        return out
+
+    options = []
+    for pt in TABLE_PT:
+        need.update({c: max([text_cm(w, True, pt) for w in words(c)] + [text_cm(w, pt=pt) for s in v[c] for w in words(s)]) + pad + 0.05
+                     for c in v})
+        parts, limit = split(total), total
+        while limit > 4 and len(split(limit - 0.2)) == len(parts):   # same number of parts, but of similar width
+            limit -= 0.2
+            parts = split(limit)
+        options.append((len(parts), -pt, parts))
+    n, pt, parts = min(options, key=lambda o: o[:2])                 # fewest parts, then the larger text
+    pt, out = -pt, ""
+    for k, p in enumerate(parts, 1):
+        b = v[lead + p]; w = fit(b, total, pad, pt)
+        if n > 1:
+            out += f"<p class=blk>part {k} of {n}</p>"
+        cols = "".join(f"<col style='width:{100 * x / sum(w):.2f}%'>" for x in w)
+        out += (f"<table style='font-size:{pt}pt'><colgroup>{cols}</colgroup><thead><tr>"
+                + "".join(f"<th class='{'c' * number[c]}'>{html.escape(c)}</th>" for c in b) + "</tr></thead><tbody>"
+                + "".join(("<tr class=all>" if r[0] == "all" else "<tr>") + "".join(f"<td class='{'c' * number[c]}{' o' * (len(words(s)) == 1)}'>{html.escape(s)}</td>" for c, s in zip(b, r)) + "</tr>"
+                          for r in b.itertuples(index=False, name=None))
+                + "</tbody></table>")
+    if any(c in S.ABBR for c in d.columns):
+        out += "<p class=note>" + ", ".join(f"{S.ABBR[c]} = {S.CLS[c][0].lower() + S.CLS[c][1:]}" for c in S.CLASSES) + ".</p>"
+    return out
 
 
 def supplement(out: Path):
@@ -328,15 +497,18 @@ def supplement(out: Path):
     title = (P / "manuscript.md").read_text().splitlines()[0].lstrip("# ")
     by, aff = [s for s in (P / "manuscript.md").read_text().split("## Abstract")[0].splitlines()[1:] if s.strip() and "[[" not in s][:2]
     esc = lambda s: re.sub(r"\(([a-f])\)", r"(<b>\1</b>)", s.replace("&", "&amp;").replace("<", "&lt;"))  # noqa: E731
-    css = """@page{size:A4;margin:16mm 16mm 18mm}body{font-family:'Times New Roman','Liberation Serif',serif;font-size:11pt;color:#000}
+    css = """@page{size:A4;margin:16mm 16mm 18mm}body{font-family:'Times New Roman','Liberation Serif',serif;font-size:12pt;color:#000;text-align:justify}h1,h2,.au{text-align:left}
 h1{font-size:16pt;margin:0 0 8pt}h2{font-size:13pt;margin:0 0 8pt}.pb{page-break-before:always}
 .fig{display:inline-block;width:100%;page-break-inside:avoid;break-inside:avoid;margin:0 0 18pt}.fig img{max-width:176mm;max-height:215mm;display:block;margin:auto}
-.leg{font-size:10pt;line-height:1.3;margin:4pt 0;page-break-after:avoid}.keep{page-break-inside:avoid}.tab{margin:0 0 18pt}thead{display:table-header-group}tr{page-break-inside:avoid}
-table{border-collapse:collapse;font-size:8pt;width:100%;margin-bottom:4pt}
-th{border-top:1.1pt solid #000;border-bottom:0.6pt solid #000;padding:2pt 3pt;text-align:left}td{padding:1.4pt 3pt}
-tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:9pt}.blk{font-size:9pt;margin:4pt 0 1pt}.ph{color:#b02a1e}"""
+.leg{font-size:12pt;line-height:1.3;margin:4pt 0;page-break-after:avoid;page-break-inside:avoid}.c{text-align:center}.o{white-space:nowrap}.keep{page-break-inside:avoid}.tab{margin:0 0 18pt}thead{display:table-header-group}tr{page-break-inside:avoid}
+table{border-collapse:collapse;table-layout:fixed;width:100%;margin-bottom:4pt;text-align:left}
+th{border-top:1.1pt solid #000;border-bottom:0.6pt solid #000;padding:2pt 1mm;text-align:left;vertical-align:bottom}td{padding:1.2pt 1mm;vertical-align:top}
+tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:12pt}.blk{font-size:12pt;margin:4pt 0 1pt;page-break-after:avoid}.ph{color:#b02a1e}"""
+    if not PLAIN:
+        css += """th,td,tbody tr:last-child td{border:0.6pt solid #%(grid)s}th{background:#%(head)s;color:#fff}
+tbody tr:nth-child(even) td{background:#%(band)s}tbody tr.all td{background:#%(ours)s;font-weight:bold}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}""" % STYLE
     parts = [f"<h1>Supplementary Information</h1><p><b>{title}</b></p>"
-             f"<p>{by}<br>{aff}</p>"
+             f"<p class=au>{by}<br>{aff}</p>"
              f"<p>This file contains Supplementary Figures S1–S{len(S.FIGS)} and Supplementary Tables S1–S{len(S.TABLES)}. "
              "Class abbreviations: " + ", ".join(f"{S.ABBR[c]}, {S.CLS[c][0].lower() + S.CLS[c][1:]}" for c in S.CLASSES) + ".</p>"]
     tmp = out / "_si"; tmp.mkdir(exist_ok=True)
@@ -351,7 +523,7 @@ tbody tr:last-child td{border-bottom:1.1pt solid #000}.note{font-size:9pt}.blk{f
     for sid, tid in S.TABLES:
         head, _, note = leg[tid].partition("||")
         d = si_table(tid)
-        tab = S.table_html(d, {"T8": 230, "T10": 230, "TS3": 185}.get(tid, 150)).replace("\u2011 ", "_")
+        tab = si_html(d)
         parts.append(f"<div class='tab{' keep' if len(d) < 16 else ''}'><p class=leg><b>Supplementary Table {sid}. {esc(head.strip())}</b></p>"
                      f"{tab}<p class=note>{esc(note.strip())}</p></div>")
     page = tmp / "si.html"
