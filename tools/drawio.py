@@ -1,6 +1,6 @@
 """Small writer for draw.io files, and their export with draw.io's own rendering engine.
 
-The method figures (Figs. 1-3, 14 and Fig. S27) are draw.io diagrams: ``Diagram`` writes an ordinary ``.drawio`` file in
+The method figures (Figs. 1-4 and 15) are draw.io diagrams: ``Diagram`` writes an ordinary ``.drawio`` file in
 which every box, arrow, label and photo is a normal draw.io object, so the file can be opened and changed in draw.io.
 1 mm of the printed figure is 6 px, so a figure of 174 mm (Springer double column) is 1044 px wide. No text may be smaller than
 MIN_FONT (20 px, about 9 pt in print); ``save`` stops with an error if a label is.

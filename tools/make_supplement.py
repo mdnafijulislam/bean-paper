@@ -25,7 +25,7 @@ from make_main import ABBR, SHORT  # noqa: E402
 from make_review import SUPP  # noqa: E402
 
 F, T = ROOT / "figures", ROOT / "figures" / "tables"
-FIGS = SUPP + [("S30", "figS_layercam_all", "LayerCAM maps of all 10 models on one test photo of every class (Fig. 12a shows 6 classes).", "07", True),
+FIGS = SUPP + [("S30", "figS_layercam_all", "LayerCAM maps of all 10 models on one test photo of every class (Fig. 13a shows 6 classes).", "07", True),
                ("S31", "fig_webapp", "Web app (placeholder until the app is built): upload, result and explanation screens and processing flow.", "web app", True),
                ("S32", "figS_copy_examples", "One same-object group per class (halo blight, healthy, no disease) at full resolution; frame colour shows the split of each image (train blue, validation orange, test green). The leaf groups are one leaf photographed in several positions. The pod group joins several look-alike pods: smooth pods are hard to tell apart with the hash, so pod groups can merge different pods. This only makes the leak-free subset stricter.", "13", True),
                ("S33", "figS_external_examples", "Example photos of the four external test sets (Hasan 2024 and BG-8: bottle gourd; EWU 2024 and Sirajganj 2025: hyacinth bean).", "13", True),
@@ -34,7 +34,7 @@ OLD_MAIN = ["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12",
 TABLES = [(f"S{i}", f"TS{i}") for i in range(1, 18)] + [(f"S{17 + k}", t) for k, t in enumerate(OLD_MAIN, start=1)]
 
 # Items moved to the main paper (user, 24 Dec): old supplementary number -> main item
-FIG_TO_MAIN = {"S9": "Fig. 6", "S10": "Fig. 7", "S11": "Fig. 8", "S12": "Fig. 9", "S15": "Fig. 10", "S17": "Fig. 5", "S31": "Fig. 14"}
+FIG_TO_MAIN = {"S9": "Fig. 7", "S10": "Fig. 8", "S11": "Fig. 9", "S12": "Fig. 10", "S15": "Fig. 11", "S17": "Fig. 6", "S31": "Fig. 15", "S34": "Fig. 4"}
 TAB_TO_MAIN = {"S14": "Table 6", "S18": "Table 1", "S29": "Table 8", "S30": "Table 9"}
 FIG_NEW = {old: f"S{k}" for k, old in enumerate([i for i, *_ in FIGS if i not in FIG_TO_MAIN], start=1)}
 TAB_NEW = {old: f"S{k}" for k, old in enumerate([i for i, _ in TABLES if i not in TAB_TO_MAIN], start=1)}
@@ -129,20 +129,20 @@ def table_html(df, max_chars=150):
 MAP = [  # what the user asked for -> where it is now (24 Dec layout: 14 figures + 8 tables in main)
     ("Literature review and gap analysis", "Table 1 (published studies, incl. old Table S18), Table 3 (gaps G1–G8)", "–"),
     ("Dataset table", "Table 4; Fig. 2a", "–"),
-    ("Preprocessing, workflow, system design", "Fig. 1 (workflow), Fig. 2 (dataset and split), Fig. 3 (preprocessing and augmentation)", "Fig. " + FIG_NEW["S34"] + " (model and training schematic)"),
-    ("Old Fig. S9 training curves", "Fig. 6 (all models, 3 seeds)", "–"),
-    ("Old Fig. S10 loss curves", "Fig. 7 (all models, 3 seeds)", "–"),
-    ("Old Fig. S11 fine-tuning gain", "Fig. 8", "Table " + TAB_NEW["S15"]),
-    ("Old Fig. S12 confusion matrices", "Fig. 9 (all 10 models)", "–"),
-    ("Old Fig. S15 t-SNE", "Fig. 10 (all 10 models)", "–"),
-    ("Old Fig. S17 cross-validation", "Fig. 5", "Tables " + TAB_NEW["S2"] + ", " + TAB_NEW["S23"]),
+    ("Preprocessing, workflow, system design", "Fig. 1 (workflow), Fig. 2 (dataset and split), Fig. 3 (preprocessing and augmentation), Fig. 4 (models and training)", "–"),
+    ("Old Fig. S9 training curves", "Fig. 7 (all models, 3 seeds)", "–"),
+    ("Old Fig. S10 loss curves", "Fig. 8 (all models, 3 seeds)", "–"),
+    ("Old Fig. S11 fine-tuning gain", "Fig. 9", "Table " + TAB_NEW["S15"]),
+    ("Old Fig. S12 confusion matrices", "Fig. 10 (all 10 models)", "–"),
+    ("Old Fig. S15 t-SNE", "Fig. 11 (all 10 models)", "–"),
+    ("Old Fig. S17 cross-validation", "Fig. 6", "Tables " + TAB_NEW["S2"] + ", " + TAB_NEW["S23"]),
     ("Old Table S14 McNemar", "Table 6 (all 45 pairs)", "Fig. " + FIG_NEW["S16"]),
     ("Old Table S18 published studies", "Table 1", "–"),
     ("Old Table S29 iBean benchmark", "Table 8", "–"),
     ("Old Table S30 web-app measurements", "Table 9 (placeholder)", "–"),
-    ("ROC and per-class F1", "Fig. 4c, d", "Fig. " + FIG_NEW["S13"] + ", Table " + TAB_NEW["S9"]),
-    ("Grad-CAM images of all models", "Fig. 12a (LayerCAM, all 10 models, 6 classes)", "Figs. " + ", ".join(FIG_NEW[k] for k in ("S23", "S24", "S25", "S26", "S30"))),
-    ("Web app figure and measurements", "Fig. 14 and Table 9 (placeholders)", "–"),
+    ("ROC and per-class F1", "Fig. 5c, d", "Fig. " + FIG_NEW["S13"] + ", Table " + TAB_NEW["S9"]),
+    ("Grad-CAM images of all models", "Fig. 13a (LayerCAM, all 10 models, 6 classes)", "Figs. " + ", ".join(FIG_NEW[k] for k in ("S23", "S24", "S25", "S26", "S30"))),
+    ("Web app figure and measurements", "Fig. 15 and Table 9 (placeholders)", "–"),
     ("Class photos (notebook 13)", "Figs. 1, 2a, 3", "Figs. " + FIG_NEW["S32"] + " (same-object groups), " + FIG_NEW["S33"] + " (external sets)"),
 ]
 
@@ -164,7 +164,7 @@ td{padding:1.5pt 3pt;border-bottom:0.3pt solid #e3e3e3}tbody tr:last-child td{bo
 Every item is cited in the main text.</p>
 <h2>Where each requested item is</h2><table class=map><thead><tr><th>Item asked for</th><th>Main paper</th><th>Supplement (full version)</th></tr></thead>
 <tbody>{rows}</tbody></table>
-<p class=ph>The web-app figure and measurements are main Fig. 14 and Table 9 (placeholders).</p>"""]
+<p class=ph>The web-app figure and measurements are main Fig. 15 and Table 9 (placeholders).</p>"""]
     parts.append("<h2 class=pb>Supplementary figures</h2>")
     tmp = Path("/tmp/supp_img"); tmp.mkdir(exist_ok=True)
     for i, stem, cap, nb, _ in FIGS:

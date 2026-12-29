@@ -3,7 +3,7 @@
     python tools/make_main.py           # figures/main/Fig{1..14}.{pdf,png} and the table CSVs
     python tools/make_main.py --pdf OUT # also a review PDF with legends
 
-Figs. 1-3 and 14: make_method.py (draw.io files); Figs. 5-10: make_main_extra.py; Tables 1-3: lit_tables.py. Everything else is drawn here
+Figs. 1-4 and 15: make_method.py (draw.io files); Figs. 6-11: make_main_extra.py; Tables 1-3: lit_tables.py. Everything else is drawn here
 from committed results. Photo panels read the notebook 13 export (FIG_PHOTOS).
 """
 from __future__ import annotations
@@ -245,7 +245,7 @@ def fig_compare():
         fig.text(x0 + 0.065, y0 - 0.017, "\n".join(f"{SHORT[c].lower()} ({PLANT_PART[c].lower()})" for c in cs), va="top",
                  fontsize=F_NOTE, linespacing=1.3, color=INK)
     fam_legend(fig, 1.0)
-    S.save(fig, OUT / "Fig4"); plt.close(fig)
+    S.save(fig, OUT / "Fig5"); plt.close(fig)
 
 
 # ============================================================================ Fig 5 background + robustness
@@ -339,7 +339,7 @@ def fig_shortcuts():
     fig.legend(handles=[Line2D([], [], color=MCOL[m], marker="o", ms=2.2, lw=1.2, label=NAME[m]) for m in ("dinov2_small", "mobilenetv3_large", "custom_cnn")]
                + [Line2D([], [], color="#999999", lw=0.7, label="other seven models")],
                ncol=2, frameon=False, fontsize=F_NOTE, loc="lower center", bbox_to_anchor=(0.71, 0.0), labelspacing=0.25)
-    S.save(fig, OUT / "Fig11"); plt.close(fig)
+    S.save(fig, OUT / "Fig12"); plt.close(fig)
 
 
 # ============================================================================ Fig 6 explanations
@@ -399,7 +399,7 @@ def fig_xai():
         if letter == "c":
             fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=F_LAB, loc="lower center", bbox_to_anchor=(0.58, 0.0), ncol=4)
         lab(ax, letter, title)
-    S.save(fig, OUT / "Fig12"); plt.close(fig)
+    S.save(fig, OUT / "Fig13"); plt.close(fig)
 
 
 # ============================================================================ Fig 7 external + few-shot
@@ -471,7 +471,7 @@ def fig_external():
             ax.set_yticklabels([])
             ax.text(0.1, 8, "× = control: same steps,\n    our data only", fontsize=8.5, color=MUTED)
         lab(ax, "cd"[k], title)
-    S.save(fig, OUT / "Fig13"); plt.close(fig)
+    S.save(fig, OUT / "Fig14"); plt.close(fig)
 
 
 # ============================================================================ Tables
@@ -506,20 +506,21 @@ def tables():
 
 
 LEG = {
-    'Fig1': "<b>Figure 1. Workflow of the study.</b> (<b>1</b>) Images come from two sources: the public dataset of Mojumdar et al. (three hyacinth bean classes and most of the healthy bean class) and the authors' own phone photos. (<b>2</b>) The audit removes exact duplicates and joins near-duplicates and phone bursts into groups, and the 70/15/15 split keeps each group in one part. A later same-object audit finds repeat photos of the same leaf or pod and gives the leak-free test subset (Fig. 2). (<b>3</b>) All images are standardised; random augmentation is used only for training (Fig. 3). (<b>4</b>) Ten architectures are trained with three seeds: seven CNNs and Swin-T are fine-tuned in two stages, DINOv2 is kept frozen with a trained linear head, and the Custom CNN is trained from scratch (Supplementary Fig. S34). (<b>5–8</b>) Every model is evaluated on the same held-out images and subsets, tested for shortcuts and corruptions, explained with three attribution methods, and tested on four datasets of other groups without retraining. (<b>9</b>) For the web app, ConvNeXt-T is trained again with photos of three other groups added; it runs in the browser of the phone (Fig. 14, Table 9).",
+    'Fig1': "<b>Figure 1. Workflow of the study.</b> (<b>1</b>) Images come from two sources: the public dataset of Mojumdar et al. (three hyacinth bean classes and most of the healthy bean class) and the authors' own phone photos. (<b>2</b>) The audit removes exact duplicates and joins near-duplicates and phone bursts into groups, and the 70/15/15 split keeps each group in one part. A later same-object audit finds repeat photos of the same leaf or pod and gives the leak-free test subset (Fig. 2). (<b>3</b>) All images are standardised; random augmentation is used only for training (Fig. 3). (<b>4</b>) Ten architectures are trained with three seeds: seven CNNs and Swin-T are fine-tuned in two stages, DINOv2 is kept frozen with a trained linear head, and the Custom CNN is trained from scratch (Supplementary Fig. S34). (<b>5–8</b>) Every model is evaluated on the same held-out images and subsets, tested for shortcuts and corruptions, explained with three attribution methods, and tested on four datasets of other groups without retraining. (<b>9</b>) For the web app, ConvNeXt-T is trained again with photos of three other groups added; it runs in the browser of the phone (Fig. 15, Table 9).",
     'Fig2': '<b>Figure 2. Dataset, audit and grouped split.</b> (<b>a</b>) One photo of each class with plant part, number of images, source, number of distinct objects and the split. (<b>b</b>) Audit and split: exact duplicates are removed, near-duplicates and phone bursts are joined into groups, and no group is in two splits. (<b>c</b>) Same-object audit, made after the split. Top: eight photos of one halo blight leaf in the source data, taken in slightly different positions; the frame shows the split of each photo. Bottom: test images with a photo of the same object in training or validation are left out of the leak-free subset; the DINOv2-strict subset is smaller still. pHash and dHash, perceptual and difference hash.',
-    'Fig3': '<b>Figure 3. Preprocessing and augmentation.</b> (<b>a</b>) Standardisation gives every image the same orientation, size, shape and file format. (<b>b</b>) Training images pass four random steps in every epoch: the top row shows one photo after each step, the row below eight random versions of the same photo, all made with the training code. Validation and test images are only resized and cropped. (<b>c</b>) Balanced accuracy of a classifier that sees only file metadata, before and after standardisation (5-fold grouped cross-validation). (<b>d</b>) IS-Net plant mask, and the plant-on-white and background-only images used in the shortcut tests (Fig. 11).',
-    'Fig4': '<b>Figure 4. All ten models reach 99.4–100% on the held-out test set.</b> (<b>a</b>) Test accuracy with 95% bootstrap confidence interval (590 images, three seeds), and accuracy on the 499 leak-free and 344 DINOv2-strict images. (<b>b</b>) Accuracy against CPU latency per image; bubble area is proportional to the number of parameters. (<b>c</b>) Micro-averaged ROC curves of all models on a logarithmic false-positive axis. (<b>d</b>) F1 per class and model, mean of three seeds. Pairwise McNemar tests are in Table 6. Colours mark the model family; class abbreviations are given under the figure.',
-    'Fig5': '<b>Figure 5. Grouped five-fold cross-validation.</b> (<b>a</b>) Test accuracy of each fold for every model; folds are built from the same near-duplicate and burst groups as the main split, so no group is in two folds. Mean ± SD over folds is in Table 5. (<b>b</b>) Confusion matrix of the model with the lowest cross-validation accuracy (Custom CNN), five folds pooled; colour is the row percentage, numbers are images, off-diagonal counts in red.',
-    'Fig6': '<b>Figure 6. Training and validation accuracy of all models.</b> Three seeds per model (seed 42 bold). The grey band is stage 1, in which the pretrained backbone is frozen and only the new head is trained; the dip at the start of stage 2 is the warm-up after the backbone is unfrozen. DINOv2 is trained as a linear probe only, and the Custom CNN from scratch in one stage of up to 60 epochs. Each run stops when validation macro-F1 has not improved for 7 epochs (12 for the Custom CNN).',
-    'Fig7': '<b>Figure 7. Training and validation loss of all models.</b> Same runs and layout as Fig. 6. The training loss is class-weighted cross-entropy with label smoothing 0.1, so it stays above zero even when every image is classified correctly; the validation loss is plain cross-entropy. Validation loss follows training loss in every model, with no late rise.',
-    'Fig8': '<b>Figure 8. Gain from fine-tuning.</b> Test macro-F1 after stage 1 (pretrained backbone frozen, open circle) and after stage 2 (all layers fine-tuned, arrow head), mean of three seeds, with the gain in percentage points. DINOv2 (linear probe) and the Custom CNN (from scratch) have no second stage. Per-seed values are in Supplementary Table S15.',
-    'Fig9': '<b>Figure 9. Test confusion matrices of all ten models.</b> Three seeds pooled (1,770 predictions per model); rows are the true class and columns the predicted class, colour is the row percentage. The number of errors is given with each model.',
-    'Fig10': '<b>Figure 10. t-SNE of the penultimate-layer features of the test images, all ten models (seed 42).</b> Each point is one test image, coloured by class. Bean classes are in blue, green and purple, gourd classes in red, orange and yellow.',
-    'Fig11': '<b>Figure 11. Background shortcuts and robustness.</b> (<b>a</b>) Test accuracy when only the plant is kept (on white or grey), or only the image border or background is kept; chance is 10%. The bottom three rows are models retrained on plant-on-white images. (<b>b</b>) Accuracy from background only, per class, for the original models (filled) and the background-free models (open). (<b>c</b>) Effect of background-free retraining on original photos, plant-on-white photos and background-only images. (<b>d</b>) Test accuracy under increasing noise, blur, JPEG compression, brightness and contrast change (mean of three seeds); all 25 levels are in Supplementary Table S3.',
-    'Fig12': "<b>Figure 12. What the models look at.</b> (<b>a</b>) LayerCAM maps of all ten models on one test photo of six classes; the other classes and Grad-CAM and Score-CAM maps are in Supplementary Figs. S23–S25. (<b>b</b>) Share of map energy on the plant divided by the plant's share of the image (median over test images); values above 1 mean the map concentrates on the plant. (<b>c</b>) Deletion AUC when pixels are removed in the order of the map, compared with a random map; lower is more faithful.",
-    'Fig13': '<b>Figure 13. Out-of-dataset test and few-shot adaptation.</b> (<b>a</b>) Accuracy on four public datasets from other groups without retraining, weighted by capture group (mean and range of three seeds). Bottle gourd: Hasan 2024 and BG-8 (downy mildew and healthy leaf); hyacinth bean: EWU 2024 and Sirajganj 2025 (healthy and yellow mosaic), raw and with the plant placed on white. Vertical marks give gourd accuracy when the crop is known. (<b>b</b>) Classes predicted for the external gourd photos (all models and seeds). (<b>c,d</b>) Accuracy after fine-tuning on k labelled BG-8 photos per class, on unseen BG-8 groups and on the Hasan set; crosses are the control that repeats the same steps on our data only. Error bars: SD over three draws.',
-    'Fig14': '<b>Figure 14. Web app.</b> Screenshots of the finished app (English version; Bangla is the default). (<b>a</b>) The user takes or chooses a photo. (<b>b</b>) Result for one of our test photos: one class with its crop and plant part, and the probability of the class (“sure”). The slider uncovers the LayerCAM map, here over the left half. The map has only 7 × 7 cells and can also light up background, so the app presents it as a hint. (<b>c</b>) Symptoms, remedy and prevention for the class, with their sources; the report can be previewed and saved as a PDF file. (<b>d</b>) Answer for one of our test photos, a pod without disease that has brown marks: no class reaches a probability of 0.81, so the app shows no class and no advice and asks for the plant. (<b>e</b>) Processing steps. The plant score tells bean and gourd from other plants and objects. Measurements are in Table 9.',
+    'Fig3': '<b>Figure 3. Preprocessing and augmentation.</b> (<b>a</b>) Standardisation gives every image the same orientation, size, shape and file format. (<b>b</b>) Training images pass four random steps in every epoch: the top row shows one photo after each step, the row below eight random versions of the same photo, all made with the training code. Validation and test images are only resized and cropped. (<b>c</b>) Balanced accuracy of a classifier that sees only file metadata, before and after standardisation (5-fold grouped cross-validation). (<b>d</b>) IS-Net plant mask, and the plant-on-white and background-only images used in the shortcut tests (Fig. 12).',
+    'Fig4': '<b>Figure 4. Models and training.</b> (<b>a</b>) Custom CNN. (<b>b</b>) Shared head of the pretrained models. (<b>c</b>) Training stages. (<b>d</b>) Learning-rate schedule, and best and last epoch of every run.',
+    'Fig5': '<b>Figure 5. All ten models reach 99.4–100% on the held-out test set.</b> (<b>a</b>) Test accuracy with 95% bootstrap confidence interval (590 images, three seeds), and accuracy on the 499 leak-free and 344 DINOv2-strict images. (<b>b</b>) Accuracy against CPU latency per image; bubble area is proportional to the number of parameters. (<b>c</b>) Micro-averaged ROC curves of all models on a logarithmic false-positive axis. (<b>d</b>) F1 per class and model, mean of three seeds. Pairwise McNemar tests are in Table 6. Colours mark the model family; class abbreviations are given under the figure.',
+    'Fig6': '<b>Figure 6. Grouped five-fold cross-validation.</b> (<b>a</b>) Test accuracy of each fold for every model; folds are built from the same near-duplicate and burst groups as the main split, so no group is in two folds. Mean ± SD over folds is in Table 5. (<b>b</b>) Confusion matrix of the model with the lowest cross-validation accuracy (Custom CNN), five folds pooled; colour is the row percentage, numbers are images, off-diagonal counts in red.',
+    'Fig7': '<b>Figure 7. Training and validation accuracy of all models.</b> Three seeds per model (seed 42 bold). The grey band is stage 1, in which the pretrained backbone is frozen and only the new head is trained; the dip at the start of stage 2 is the warm-up after the backbone is unfrozen. DINOv2 is trained as a linear probe only, and the Custom CNN from scratch in one stage of up to 60 epochs. Each run stops when validation macro-F1 has not improved for 7 epochs (12 for the Custom CNN).',
+    'Fig8': '<b>Figure 8. Training and validation loss of all models.</b> Same runs and layout as Fig. 7. The training loss is class-weighted cross-entropy with label smoothing 0.1, so it stays above zero even when every image is classified correctly; the validation loss is plain cross-entropy. Validation loss follows training loss in every model, with no late rise.',
+    'Fig9': '<b>Figure 9. Gain from fine-tuning.</b> Test macro-F1 after stage 1 (pretrained backbone frozen, open circle) and after stage 2 (all layers fine-tuned, arrow head), mean of three seeds, with the gain in percentage points. DINOv2 (linear probe) and the Custom CNN (from scratch) have no second stage. Per-seed values are in Supplementary Table S15.',
+    'Fig10': '<b>Figure 10. Test confusion matrices of all ten models.</b> Three seeds pooled (1,770 predictions per model); rows are the true class and columns the predicted class, colour is the row percentage. The number of errors is given with each model.',
+    'Fig11': '<b>Figure 11. t-SNE of the penultimate-layer features of the test images, all ten models (seed 42).</b> Each point is one test image, coloured by class. Bean classes are in blue, green and purple, gourd classes in red, orange and yellow.',
+    'Fig12': '<b>Figure 12. Background shortcuts and robustness.</b> (<b>a</b>) Test accuracy when only the plant is kept (on white or grey), or only the image border or background is kept; chance is 10%. The bottom three rows are models retrained on plant-on-white images. (<b>b</b>) Accuracy from background only, per class, for the original models (filled) and the background-free models (open). (<b>c</b>) Effect of background-free retraining on original photos, plant-on-white photos and background-only images. (<b>d</b>) Test accuracy under increasing noise, blur, JPEG compression, brightness and contrast change (mean of three seeds); all 25 levels are in Supplementary Table S3.',
+    'Fig13': "<b>Figure 13. What the models look at.</b> (<b>a</b>) LayerCAM maps of all ten models on one test photo of six classes; the other classes and Grad-CAM and Score-CAM maps are in Supplementary Figs. S23–S25. (<b>b</b>) Share of map energy on the plant divided by the plant's share of the image (median over test images); values above 1 mean the map concentrates on the plant. (<b>c</b>) Deletion AUC when pixels are removed in the order of the map, compared with a random map; lower is more faithful.",
+    'Fig14': '<b>Figure 14. Out-of-dataset test and few-shot adaptation.</b> (<b>a</b>) Accuracy on four public datasets from other groups without retraining, weighted by capture group (mean and range of three seeds). Bottle gourd: Hasan 2024 and BG-8 (downy mildew and healthy leaf); hyacinth bean: EWU 2024 and Sirajganj 2025 (healthy and yellow mosaic), raw and with the plant placed on white. Vertical marks give gourd accuracy when the crop is known. (<b>b</b>) Classes predicted for the external gourd photos (all models and seeds). (<b>c,d</b>) Accuracy after fine-tuning on k labelled BG-8 photos per class, on unseen BG-8 groups and on the Hasan set; crosses are the control that repeats the same steps on our data only. Error bars: SD over three draws.',
+    'Fig15': '<b>Figure 15. Web app.</b> Screenshots of the finished app (English version; Bangla is the default). (<b>a</b>) The user takes or chooses a photo. (<b>b</b>) Result for one of our test photos: one class with its crop and plant part, and the probability of the class (“sure”). The slider uncovers the LayerCAM map, here over the left half. The map has only 7 × 7 cells and can also light up background, so the app presents it as a hint. (<b>c</b>) Symptoms, remedy and prevention for the class, with their sources; the report can be previewed and saved as a PDF file. (<b>d</b>) Answer for one of our test photos, a pod without disease that has brown marks: no class reaches a probability of 0.81, so the app shows no class and no advice and asks for the plant. (<b>e</b>) Processing steps. The plant score tells bean and gourd from other plants and objects. Measurements are in Table 9.',
 }
 
 
@@ -558,7 +559,7 @@ TLEG = {
        "lower bound, because look-alike pods can be joined).",
     4: "<b>Table 5. All models on the held-out test, leak-free subsets and grouped cross-validation.</b> Held-out test: 590 "
        "images, mean ± SD of three seeds; leak-free (499) and DINOv2-strict (344) subsets; grouped five-fold CV, mean ± SD over "
-       "folds. All values in %, except MCC. Size and CPU latency: Fig. 4b and Supplementary Table S21.",
+       "folds. All values in %, except MCC. Size and CPU latency: Fig. 5b and Supplementary Table S21.",
     5: "<b>Table 6. Pairwise comparison of all 45 model pairs.</b> Exact McNemar test on the 590 test images, majority vote of the "
        "three seeds. &ldquo;A only&rdquo; and &ldquo;B only&rdquo; are the images that only one of the two models classifies "
        "correctly. p-values are Holm-adjusted over the 45 pairs.",
@@ -599,11 +600,11 @@ border-bottom:0.3pt solid #e3e3e3;vertical-align:top}tr:last-child td{border-bot
 <p>14 figures and 8 tables, as decided for the first submission; they can be reduced later if the journal asks.
 Every table is one single part and plain (no shaded cells, no images), as the Scientific Reports revised-submission checklist
 asks. Every other result is in the supplement and is cited in the text with its number.</p></div>"""]
-    for k in range(1, 15):
+    for k in range(1, 16):
         img = OUT / f"Fig{k}.png"
         small = Path("/tmp") / f"_main_Fig{k}.jpg"
         im = Image.open(img).convert("RGB"); im.thumbnail((2600, 3400)); im.save(small, quality=92)
-        sty = " style='width:110mm'" if k == 8 else ""
+        sty = " style='width:110mm'" if k == 9 else ""
         parts.append(f"<div class=item><img{sty} src='{small.as_uri()}'><p class=leg>{SUPPL.renum(LEG[f'Fig{k}'])}</p></div>")
     ta, tb = grouped(t2)
     tabs = {1: html_table(tlit).replace("<table>", "<table class=small>"), 2: html_table(tgap).replace("<table>", "<table class=small>"),
@@ -622,12 +623,12 @@ asks. Every other result is in the supplement and is cited in the text with its 
 def build():
     import make_main_extra as X
     import make_method
-    make_method.fig_overview(); make_method.fig_data(); make_method.fig_prep()  # Figs 1-3
-    fig_compare()                                                     # Fig 4
-    X.cv(OUT / "Fig5"); X.curves("acc", OUT / "Fig6"); X.curves("loss", OUT / "Fig7"); X.finetune(OUT / "Fig8")
-    X.confusions(OUT / "Fig9"); X.tsne(OUT / "Fig10")
-    fig_shortcuts(); fig_xai(); fig_external()                        # Figs 11-13
-    make_method.fig_webapp()                                          # Fig 14
+    make_method.fig_overview(); make_method.fig_data(); make_method.fig_prep(); make_method.fig_models()  # Figs 1-4
+    fig_compare()                                                     # Fig 5
+    X.cv(OUT / "Fig6"); X.curves("acc", OUT / "Fig7"); X.curves("loss", OUT / "Fig8"); X.finetune(OUT / "Fig9")
+    X.confusions(OUT / "Fig10"); X.tsne(OUT / "Fig11")
+    fig_shortcuts(); fig_xai(); fig_external()                        # Figs 12-14
+    make_method.fig_webapp()                                          # Fig 15
     tables()
 
 

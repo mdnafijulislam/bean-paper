@@ -20,14 +20,14 @@ Data figures are rebuilt with `python tools/make_figures.py` from `data/results/
 
 ## Method figures (draw.io)
 
-Figs. 1-3, 14 and Supplementary Fig. S27 are draw.io diagrams. Open the `.drawio` file at [app.diagrams.net](https://app.diagrams.net) or in the desktop app to change boxes, text, arrows or photos.
+Figs. 1-4 and 15 are draw.io diagrams. Open the `.drawio` file at [app.diagrams.net](https://app.diagrams.net) or in the desktop app to change boxes, text, arrows or photos.
 
 | Figure | File | Content |
 |---|---|---|
 | 1 | `main/Fig1.drawio` | Workflow of the study |
 | 2 | `main/Fig2.drawio` | Dataset, audit and grouped split |
 | 3 | `main/Fig3.drawio` | Preprocessing and augmentation |
-| 14 | `main/Fig14.drawio` | Web app (planned) |
-| S27 | `figS_models.drawio` | Model architecture and training |
+| 4 | `main/Fig4.drawio` | Models and training |
+| 15 | `main/Fig15.drawio` | Web app |
 
 After a change by hand, export with File > Export as > PDF, or with `python tools/drawio.py FILE.drawio` (vector PDF and 600 dpi PNG at 174 mm width). `tools/make_method.py` wrote the files from the audit and result data; running it again overwrites changes made by hand.

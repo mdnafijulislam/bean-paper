@@ -47,9 +47,9 @@ P = Path(os.environ.get("MANUSCRIPT_DIR", "/mnt/project-files/paper/source"))   
 FT = ROOT / "figures" / "tables"
 PHOTO = Path(os.environ.get("FIG_PHOTO_DIR", "/mnt/project-files/figures/drawio"))
 PHOTO_FIGS = {1: "Fig1_workflow.png", 2: "Fig2_dataset_split.png", 3: "Fig3_preprocessing_augmentation.png",
-              14: "Fig14_webapp.png"}
+              4: "Fig4_models.png", 15: "Fig15_webapp.png"}
 SI_IMG = Path(os.environ.get("SI_IMAGE_DIR", "/mnt/project-files/figures/supplement_images"))   # photo panels, not versioned
-FIG_WIDTH_CM = {3: 16.2, 4: 16.2, 8: 15.5, 11: 14.6, 14: 16.2}             # 3, 4, 11, 14: the legend stays on the same page
+FIG_WIDTH_CM = {1: 15.8, 3: 16.2, 5: 16.2, 9: 15.5, 12: 14.6, 15: 16.2}             # 1, 3, 5, 12, 15: the legend stays on the same page
 TEXT_W, MAX_H = 17.0, 20.5
 CELL_PAD = 0.1                                                      # left and right margin of a table cell, cm
 RED = RGBColor(0xB0, 0x2A, 0x1E)
@@ -223,7 +223,7 @@ def markdown(tmp: Path, methods_last: bool = False) -> str:
     text = section_order((P / "manuscript.md").read_text(), methods_last)
     check_order(text)
     tabs = tables()
-    for k in range(1, 15):
+    for k in range(1, 16):
         im = Image.open(fig_file(k)); im = im.convert("RGB")
         w = FIG_WIDTH_CM.get(k, TEXT_W); w = min(w, MAX_H * im.width / im.height)
         im.thumbnail((2400, 3000)); f = tmp / f"fig{k}.jpg"; im.save(f, quality=92)
@@ -506,7 +506,7 @@ tbody tr:nth-child(even) td{background:#%(band)s}tbody tr.all td{background:#%(o
              "Class abbreviations: " + ", ".join(f"{S.ABBR[c]}, {S.CLS[c][0].lower() + S.CLS[c][1:]}" for c in S.CLASSES) + ".</p>"]
     tmp = out / "_si"; tmp.mkdir(exist_ok=True)
     for i, stem, *_ in S.FIGS:
-        f = PHOTO / "FigS27_models.png" if stem == "figS_models" else S.F / f"{stem}.png"
+        f = S.F / f"{stem}.png"
         f = f if f.exists() else SI_IMG / f"Fig{i}.jpg"
         im = Image.open(f).convert("RGB"); im.thumbnail((2200, 2600)); g = tmp / f"{i}.jpg"; im.save(g, quality=90)
         head, _, rest = esc(leg[i]).partition(". ")

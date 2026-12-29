@@ -1,5 +1,5 @@
 """Method figures as draw.io diagrams: workflow (Fig. 1), dataset and split (Fig. 2), preprocessing and augmentation
-(Fig. 3), web app (Fig. 14) and model schematic (Supplementary Fig. S27).
+(Fig. 3), models and training (Fig. 4) and web app (Fig. 15).
 
     python tools/make_method.py [workflow data prep webapp models]     # .drawio, .pdf and .png; needs DRAWIO_WEBAPP (drawio.py)
 
@@ -37,7 +37,6 @@ SPLIT_COL = dict(S.SPLIT_COLORS)  # same as every other split figure
 STAGE = {"data": "#3D4B5C", "prep": "#00797F", "models": "#0072B2", "eval": "#009E73", "shortcut": "#8E44AD",
          "xai": "#C51B7D", "ext": "#D55E00", "app": "#B87500"}
 MASKS = Path("/tmp/fig_masks")
-SUPP_OUT = MM.ROOT / "figures"
 AUG_SEED = 3  # a draw in which every step can be seen
 
 
@@ -447,7 +446,7 @@ def fig_webapp():
     pw, sw = 251, 237
     sh = round(sw * max(im.height / im.width for im in shots))
     y = 36 + sh + 34 + 86
-    d = Diagram("Fig14_webapp", 1044, y + 362)
+    d = Diagram("Fig15_webapp", 1044, y + 362)
     for k, ((l, t, _, s), im) in enumerate(zip(screens, shots)):
         x = 4 + k * 261.6
         d.label(l, t, 2, x=x)
@@ -474,10 +473,10 @@ def fig_webapp():
     d.edge(q1, no1, "", parent=g, out=(0.5, 1), into=((504 + 78 - 452) / 250, 0)); d.edge(q2, no2, "", parent=g, out=(0.5, 1), into=((700 + 78 - 718) / 310, 0))
     d.text(660, 90, 38, 24, "yes", g, color=MUTED, align="center"); d.text(856, 90, 38, 24, "yes", g, color=MUTED, align="center")
     d.text(590, 200, 34, 24, "no", g, color=MUTED); d.text(786, 200, 34, 24, "no", g, color=MUTED)
-    write(d, OUT / "Fig14.drawio")
+    write(d, OUT / "Fig15.drawio")
 
 
-# ============================================================================== Fig S27 models and training
+# ============================================================================== Fig 4 models and training
 def schedule_plot(height: int) -> bytes:
     """Learning-rate schedule (the code's cosine_with_warmup, per stage) and stopping epochs from the committed histories.
 
@@ -526,9 +525,9 @@ def schedule_plot(height: int) -> bytes:
     return buf.getvalue()
 
 
-def figS_models():
+def fig_models():
     comp = pd.read_csv(R / "table_compute.csv").set_index("model")
-    d = Diagram("FigS27_models", 1044, 1190)
+    d = Diagram("Fig4_models", 1044, 1190)
     B, H = STAGE["models"], STAGE["ext"]
     d.label("a", f"Custom CNN: trained from scratch, {comp.loc['custom_cnn', 'params_M']:.2f} M parameters", 2)
     yc = 134
@@ -570,10 +569,10 @@ def figS_models():
     y = 754
     d.label("d", "Learning-rate schedule and the epoch where each run stopped (three seeds)", y)
     d.svg(4, y + 34, 1036, 400, schedule_plot(400))
-    write(d, SUPP_OUT / "figS_models.drawio")
+    write(d, OUT / "Fig4.drawio")
 
 
-FIGS = {"workflow": fig_overview, "data": fig_data, "prep": fig_prep, "webapp": fig_webapp, "models": figS_models}
+FIGS = {"workflow": fig_overview, "data": fig_data, "prep": fig_prep, "webapp": fig_webapp, "models": fig_models}
 
 if __name__ == "__main__":
     for k in sys.argv[1:] or FIGS:
