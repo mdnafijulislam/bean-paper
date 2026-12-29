@@ -294,6 +294,9 @@ def t_webapp():
     kinds = {k.split()[0]: v for k, v in sc.items()}
     own, leaf, rest = kinds.pop("bean"), kinds.pop("single"), list(kinds.values())
     n, ok = lambda k: k["photos"], lambda k: k.get("ok", 0)  # noqa: E731
+    ans = pd.read_csv(R / "webapp" / "scope_predictions.csv"); ans = ans[ans["kind"].str.startswith("bean or")]
+    right = sum(p in f for f, p in zip(ans["file"], ans["app_pred"].where(ans["state"] == "ok", "none")))
+    small = json.loads((R / "webapp" / "labelled.json").read_text())["small plant on dark cloth, test"]
     rows = [
         every("Model file (MB)", "ONNX file with the LayerCAM step", f"{sp['model_file_MB']:.1f}"),
         every("First download (MB)", "all files of the app, compressed", f"{sp['all_files_gzip_MB']:.1f}"),
@@ -308,7 +311,8 @@ def t_webapp():
         comp("Correct class", "590 test photos sent through the app", share(acc["app_correct"], acc["photos"])),
         comp("Same class as in the notebook", "590 test photos, saved test predictions", share(acc["same_class_as_notebook"], acc["photos"])),
         comp("Class shown", "590 test photos; every class shown is right", share(acc["shown"], acc["photos"])),
-        comp("Class shown, other groups", "48 photos of the four external sets (three used in training)", share(ok(own), n(own))),
+        comp("Correct class shown, small plants", f"{small['photos']} test photos, plant made small on dark cloth; {small['wrong name']} got a wrong class", share(small["right"], small["photos"])),
+        comp("Correct class shown, other groups", f"48 photos of the four external sets (three used in training); {ok(own) - right} got a wrong class", share(right, n(own))),
         comp("Class shown, leaves of other plants", "238 single leaves on white (Flavia)", share(ok(leaf), n(leaf))),
         comp("Class shown, other photos", f"{sum(map(n, rest)):,} photos: other plants, vegetables, scenes, drawings, people, animals, objects", share(sum(map(ok, rest)), sum(map(n, rest)))),
         comp("Works without internet", "second visit with the server switched off", "yes" if off["works_without_network"] else "no"),
