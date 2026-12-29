@@ -1,0 +1,7 @@
+Training procedure,Seed,Our test photographs,Sirajganj,"Sirajganj, class of highest probability"
+first,42,99.8 / 0.0 / 0.2,65.5 / 9.2 / 25.3,84.2
+first,123,98.3 / 0.0 / 1.7,69.2 / 4.5 / 26.3,87.8
+first,2025,99.8 / 0.0 / 0.2,79.7 / 6.3 / 14.0,84.6
+"second, ImageNet-22k weights",42 (application),99.5 / 0.0 / 0.5,76.7 / 6.3 / 17.0,87.4
+"second, ImageNet-22k weights",123,99.8 / 0.0 / 0.2,82.0 / 7.7 / 10.3,90.6
+"second, ImageNet-22k weights",2025,99.3 / 0.0 / 0.7,83.7 / 7.5 / 8.8,90.8

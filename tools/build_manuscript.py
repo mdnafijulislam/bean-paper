@@ -281,7 +281,8 @@ VALUES = {"metadata_only (size, bytes, format, EXIF)": "file metadata", "border_
 
 def si_table(tid: str) -> pd.DataFrame:
     """Result table with reader-friendly headers and values."""
-    d = pd.read_csv(FT / f"{tid}.csv").drop(columns=["ok", "threshold"], errors="ignore")
+    asis = tid in {f"TS{k}" for k in range(21, 27)}                  # values already have the right number of decimals
+    d = pd.read_csv(FT / f"{tid}.csv", dtype=str if asis else None).drop(columns=["ok", "threshold"], errors="ignore")
     if "label" in d and d["label"].isin(NAME.values()).any():        # some files call the model 'label'
         d = d.rename(columns={"label": "Model"}).drop(columns=["model"], errors="ignore")
     if tid == "T3":                                                  # keep the underscores of the timm names

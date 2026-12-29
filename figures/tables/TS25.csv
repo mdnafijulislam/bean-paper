@@ -1,0 +1,10 @@
+Dataset,True class,Photographs,First procedure,"First, crop named",Application model,"Application model, crop named"
+Hasan,gourd downy mildew,684,328 / 37 / 319,490 / 96 / 98,348 / 104 / 232,396 / 186 / 102
+Hasan,gourd healthy leaf,517,368 / 0 / 149,464 / 0 / 53,489 / 0 / 28,499 / 0 / 18
+BG-8,gourd downy mildew,278,197 / 9 / 72,223 / 11 / 44,172 / 26 / 80,185 / 35 / 58
+BG-8,gourd healthy leaf,245,18 / 32 / 195,129 / 14 / 102,41 / 35 / 169,118 / 5 / 122
+EWU,bean healthy leaf,549,546 / 0 / 3,549 / 0 / 0,532 / 0 / 17,534 / 0 / 15
+EWU,bean yellow mosaic,559,108 / 127 / 324,303 / 12 / 244,362 / 2 / 195,426 / 0 / 133
+Sirajganj,bean healthy leaf,300,258 / 7 / 35,282 / 3 / 15,279 / 2 / 19,291 / 3 / 6
+Sirajganj,bean yellow mosaic,300,135 / 48 / 117,196 / 53 / 51,181 / 36 / 83,222 / 36 / 42
+all,all,3432,1958 / 260 / 1214,2636 / 189 / 607,2404 / 205 / 823,2671 / 265 / 496
