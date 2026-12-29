@@ -1,0 +1,18 @@
+{
+ "run": "final__convnext_tiny__sirajganj2025__swap0.4__seed123",
+ "model": "convnext_tiny",
+ "seed": 123,
+ "held_out": "sirajganj2025",
+ "final": true,
+ "swap": 0.4,
+ "best_epoch": 2,
+ "val_score": 0.9929850798450658,
+ "minutes": 6.09701118071874,
+ "held_out_accuracy": 0.8633333333333333,
+ "held_out_accuracy_groups": 0.8756073858114674,
+ "held_out_recall_Bean_Healthy": 0.9466666666666667,
+ "held_out_recall_Bean_Yellow_Mosaic": 0.78,
+ "swapped_accuracy": 0.980701754385965,
+ "test_accuracy": 0.9966101694915255,
+ "val_accuracy": 0.9951503394762367
+}

@@ -1,106 +1,167 @@
 {
  "animals, test": {
   "photos": 120,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 2,
+  "and_sure_enough_for_a_name": 1
  },
  "animals, train": {
   "photos": 90,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 1,
+  "and_sure_enough_for_a_name": 1
  },
  "art, test": {
   "photos": 120,
-  "taken_for_bean_or_gourd": 1
+  "taken_for_bean_or_gourd": 1,
+  "and_sure_enough_for_a_name": 0
  },
  "art, train": {
   "photos": 90,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
+ },
+ "bg8, train": {
+  "photos": 443,
+  "taken_for_bean_or_gourd": 443,
+  "and_sure_enough_for_a_name": 432
+ },
+ "bg8, val": {
+  "photos": 80,
+  "taken_for_bean_or_gourd": 79,
+  "and_sure_enough_for_a_name": 75
  },
  "cassava, test": {
   "photos": 150,
-  "taken_for_bean_or_gourd": 1
+  "taken_for_bean_or_gourd": 2,
+  "and_sure_enough_for_a_name": 1
  },
  "cassava, train": {
   "photos": 150,
-  "taken_for_bean_or_gourd": 1
+  "taken_for_bean_or_gourd": 1,
+  "and_sure_enough_for_a_name": 1
  },
  "everyday, test": {
   "photos": 200,
-  "taken_for_bean_or_gourd": 1
+  "taken_for_bean_or_gourd": 1,
+  "and_sure_enough_for_a_name": 0
  },
  "everyday, train": {
   "photos": 600,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
+ },
+ "ewu2024, train": {
+  "photos": 943,
+  "taken_for_bean_or_gourd": 943,
+  "and_sure_enough_for_a_name": 943
+ },
+ "ewu2024, val": {
+  "photos": 165,
+  "taken_for_bean_or_gourd": 165,
+  "and_sure_enough_for_a_name": 165
  },
  "greenery, test": {
   "photos": 120,
-  "taken_for_bean_or_gourd": 1
+  "taken_for_bean_or_gourd": 1,
+  "and_sure_enough_for_a_name": 0
  },
  "greenery, train": {
   "photos": 90,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
+ },
+ "hasan2024, train": {
+  "photos": 1031,
+  "taken_for_bean_or_gourd": 1031,
+  "and_sure_enough_for_a_name": 1031
+ },
+ "hasan2024, val": {
+  "photos": 170,
+  "taken_for_bean_or_gourd": 170,
+  "and_sure_enough_for_a_name": 170
  },
  "landscape, test": {
   "photos": 120,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
  },
  "landscape, train": {
   "photos": 90,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
  },
  "leaves, test": {
   "photos": 238,
-  "taken_for_bean_or_gourd": 22
+  "taken_for_bean_or_gourd": 7,
+  "and_sure_enough_for_a_name": 6
  },
  "leaves, train": {
   "photos": 238,
-  "taken_for_bean_or_gourd": 1
+  "taken_for_bean_or_gourd": 11,
+  "and_sure_enough_for_a_name": 11
  },
  "nature, test": {
   "photos": 600,
-  "taken_for_bean_or_gourd": 3
+  "taken_for_bean_or_gourd": 2,
+  "and_sure_enough_for_a_name": 2
  },
  "nature, train": {
   "photos": 667,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 1,
+  "and_sure_enough_for_a_name": 1
  },
  "outside, test": {
   "photos": 48,
-  "taken_for_bean_or_gourd": 45
+  "taken_for_bean_or_gourd": 48,
+  "and_sure_enough_for_a_name": 48
  },
  "own, test": {
   "photos": 590,
-  "taken_for_bean_or_gourd": 589
+  "taken_for_bean_or_gourd": 589,
+  "and_sure_enough_for_a_name": 586
  },
  "own, train": {
   "photos": 1095,
-  "taken_for_bean_or_gourd": 1095
+  "taken_for_bean_or_gourd": 1095,
+  "and_sure_enough_for_a_name": 1093
  },
  "own, val": {
   "photos": 616,
-  "taken_for_bean_or_gourd": 613
+  "taken_for_bean_or_gourd": 615,
+  "and_sure_enough_for_a_name": 613
  },
  "people, test": {
   "photos": 120,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
  },
  "people, train": {
   "photos": 90,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
+ },
+ "sirajganj2025, locked": {
+  "photos": 600,
+  "taken_for_bean_or_gourd": 560,
+  "and_sure_enough_for_a_name": 493
  },
  "text, test": {
   "photos": 120,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
  },
  "text, train": {
   "photos": 90,
-  "taken_for_bean_or_gourd": 0
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
  },
  "vegetables, test": {
   "photos": 120,
-  "taken_for_bean_or_gourd": 9
+  "taken_for_bean_or_gourd": 9,
+  "and_sure_enough_for_a_name": 5
  },
  "vegetables, train": {
   "photos": 48,
-  "taken_for_bean_or_gourd": 1
+  "taken_for_bean_or_gourd": 0,
+  "and_sure_enough_for_a_name": 0
  }
 }

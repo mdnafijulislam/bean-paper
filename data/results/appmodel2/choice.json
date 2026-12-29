@@ -1,0 +1,35 @@
+{
+ "rule": {
+  "gain": 0.03,
+  "own_loss": 0.01
+ },
+ "scores": {
+  "present": {
+   "limit": 0.7,
+   "right": 0.5138,
+   "wrong": 0.0524,
+   "no_name": 0.4338,
+   "ours_right": 0.9913
+  },
+  "new": {
+   "limit": 0.77,
+   "right": 0.6095,
+   "wrong": 0.0521,
+   "no_name": 0.3383,
+   "ours_right": 0.994,
+   "gain": 0.0957,
+   "passes": true
+  },
+  "new_22k": {
+   "limit": 0.81,
+   "right": 0.6901,
+   "wrong": 0.0495,
+   "no_name": 0.2605,
+   "ours_right": 0.9949,
+   "gain": 0.1763,
+   "passes": true
+  }
+ },
+ "app_model": "new_22k",
+ "best_new": "new_22k"
+}

@@ -1,0 +1,9 @@
+model,crop_named,percent,names,right
+present,False,70-89,1622,1409
+present,False,90-100,596,549
+present,True,70-89,1003,867
+present,True,90-100,1822,1769
+new_22k,False,81-89,597,449
+new_22k,False,90-100,2012,1955
+new_22k,True,81-89,352,280
+new_22k,True,90-100,2584,2391
